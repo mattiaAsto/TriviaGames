@@ -11,7 +11,7 @@ public class Bishop extends Piece {
 
 
     @Override
-    public void move(int[]target) {
+    public void move(int[]target,Piece [] board) {
 
 
     }

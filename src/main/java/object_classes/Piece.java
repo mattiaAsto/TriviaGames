@@ -11,5 +11,5 @@ public abstract class Piece {
         this.position = position;
     }
 
-    public abstract void move(int []target);
+    public abstract void move(int []target, Piece [] board);
 }

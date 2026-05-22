@@ -1,7 +1,5 @@
 package object_classes;
 
-
-
 public abstract class Piece {
 
     public int x_position;

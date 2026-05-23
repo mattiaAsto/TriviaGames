@@ -1,15 +1,22 @@
 package object_classes;
-import java.lang.reflect.Array;
 
 public abstract class Piece {
-    public String color;
-    public  int[] position = new int [2];
 
+    public int x_position;
+    public int y_position;
+    public String color; // can ONLY be
 
-    public Piece(String color, int[] position) {
+    public Piece(int x, int y, String color){
+        x_position = x;
+        y_position = y;
         this.color = color;
-        this.position = position;
     }
 
-    public abstract void move(int []target, Piece [] board);
+
+    public boolean sameColor(String otherPieceColor){
+        return otherPieceColor == this.color;
+    }
+
+
+
 }

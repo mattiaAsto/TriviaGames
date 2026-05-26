@@ -13,7 +13,7 @@ public class Pawn extends Piece {
     public void checkPossibilities(Piece [][] board) {
         this.possibilities.clear();
 
-// gère les cas des pièces blanches noirs
+// handles cases involving white and black pieces
         int max;
         int min;
         int init;
@@ -28,7 +28,7 @@ public class Pawn extends Piece {
             init = 1;
         }
 
-        //gère l'avancé du piont : +1 ou +2
+        //pawn avanced
         if(board[this.position[0] + min ][this.position[1]] == null){
             if( this.position[0] == init && board[this.position[0]+ max][this.position[1]] == null ){
                 this.possibilities.add(new int[]{this.position[0] + min, this.position[1]});
@@ -38,12 +38,12 @@ public class Pawn extends Piece {
             }
         }
 
-        // gère la case de droite
+        // right case
         if(this.position[1] != 7 && board[this.position[0]+min ][this.position[1]+1] != null && board[this.position[0]+min][this.position[1]+1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]+1});
         }
 
-        // gère la case de gauche
+        // left case
         if(this.position[1] != 0 && board[this.position[0]+min][this.position[1]-1] != null && board[this.position[0]+min][this.position[1]-1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
         }

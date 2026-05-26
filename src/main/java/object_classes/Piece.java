@@ -31,16 +31,12 @@ public abstract class Piece {
 
     // move fonction, reset the position and uptade the board
     public void move(Piece[][] board, int[] target){
-
         if (containsTarget(target)){
-
-            board[position[0]][this.position[1]] = null;
-            this.position = target;
+            board[this.position[0]][this.position[1]] = null;
+            this.position = new int[]{target[0], target[1]};
             board[target[0]][target[1]] = this;
 
-
             System.out.println("move done");
-
         } else {
             System.out.println("Impossible move");
         }

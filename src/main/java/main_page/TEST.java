@@ -3,98 +3,50 @@ package main_page;
 import object_classes.Board;
 import object_classes.Piece;
 import object_classes.pieces.Rook;
+
+import object_classes.pieces.King;
 import object_classes.pieces.Bishop;
 import object_classes.pieces.Queen;
 import object_classes.pieces.Knight;
 import object_classes.pieces.Pawn;
 
 import java.util.ArrayList;
+public static void testEchecSimple() {
+    System.out.println("--- TEST : DÉTECTION D'ÉCHEC SIMPLE ---");
 
-public class TEST {
+    Piece[][] board = new Piece[8][8];
 
-    public static void main(String[] args) {
-        System.out.println("=== LE GRAND TEST DES PIECES ===\n");
+    // 1. On place le Roi Blanc au centre (ligne 4, colonne 4)
+    // (Assure-toi que l'import de la classe King est bien présent en haut de ton fichier TEST)
+    King whiteKing = new King("white", new int[]{4, 4});
+    board[4][4] = whiteKing;
 
-        testVisionReine();
-        testDeplacementReel();
-    }
+    // 2. On place une Tour Noire sur la même ligne (ligne 4, colonne 7)
+    // Elle a donc une ligne de tir directe sur le Roi Blanc !
+    Rook blackRook = new Rook("black", new int[]{4, 7});
+    board[4][7] = blackRook;
 
-    // =========================================================================
-    // 1. TEST DE VISION (Amis, Ennemis, Blocages avec la Reine)
-    // =========================================================================
-    public static void testVisionReine() {
-        System.out.println("--- 1. TEST DE VISION (Blocages et Captures) ---");
+    System.out.println("Situation : Roi Blanc en [4][4], Tour Noire en [4][7].\n");
 
-        Board board = new Board();
-        if (board.boardPiecesPositions == null) {
-            board.boardPiecesPositions = new Piece[8][8];
+    // 3. On appelle TA fonction pour voir si elle détecte le danger
+
+
+    ArrayList<Piece> menaces = Piece.checkUnderCheck(board, "white");
+
+    // 4. On analyse le résultat
+    if (menaces.isEmpty()) {
+        System.out.println("❌ ÉCHEC DU TEST : Le Roi blanc est censé être en danger, mais le code ne voit rien !");
+    } else {
+        System.out.println("✅ SUCCÈS DU TEST : Le Roi blanc est bien détecté en ÉCHEC !");
+        System.out.println("Il est attaqué par " + menaces.size() + " pièce(s) :");
+
+        for (Piece menace : menaces) {
+            String type = menace.getClass().getSimpleName();
+            System.out.println(" -> " + type + " " + menace.color + " en position [" + menace.position[0] + "][" + menace.position[1] + "]");
         }
-
-        // On place la Reine blanche au centre
-        Queen queen = new Queen("white", new int[]{4, 4});
-        board.boardPiecesPositions[4][4] = queen;
-
-        // Obstacle ALLIE 1 (Haut) : La Reine doit s'arrêter juste avant
-        board.boardPiecesPositions[2][4] = new Rook("white", new int[]{2, 4});
-
-        // Obstacle ALLIE 2 (Diagonale Bas-Droite)
-        board.boardPiecesPositions[6][6] = new Bishop("white", new int[]{6, 6});
-
-        // Cible ENNEMIE 1 (Gauche) : La Reine DOIT pouvoir la manger ([X] sur sa case)
-        board.boardPiecesPositions[4][1] = new Pawn("black", new int[]{4, 1});
-
-        // Cible ENNEMIE 2 (Diagonale Haut-Gauche)
-        board.boardPiecesPositions[1][1] = new Knight("black", new int[]{1, 1});
-
-        // On calcule et on affiche
-        queen.checkPossibilities(board.boardPiecesPositions);
-        printBoardWithPossibilities(board.boardPiecesPositions, queen);
-        System.out.println("\n");
     }
-
-    // =========================================================================
-    // 2. TEST DU MOUVEMENT PHYSIQUE (Capture d'un ennemi)
-    // =========================================================================
-    public static void testDeplacementReel() {
-        System.out.println("--- 2. TEST DU MOUVEMENT (Le Cavalier capture) ---");
-
-        Board board = new Board();
-        if (board.boardPiecesPositions == null) {
-            board.boardPiecesPositions = new Piece[8][8];
-        }
-
-        // On place un Cavalier blanc
-        Knight knight = new Knight("white", new int[]{4, 4});
-        board.boardPiecesPositions[4][4] = knight;
-
-        // On place un Pion noir exactement là où le cavalier va atterrir (Cible : [2, 5])
-        board.boardPiecesPositions[2][5] = new Pawn("black", new int[]{2, 5});
-
-        System.out.println("ETAT INITIAL (Avant le move) :");
-        printBoardSimple(board.boardPiecesPositions);
-
-        // 1. Toujours calculer les possibilités avant de bouger !
-        knight.checkPossibilities(board.boardPiecesPositions);
-
-        // 2. Coordonnées de destination en dur
-        int[] target = new int[]{2, 5};
-
-        System.out.println("\n--> Execution du mouvement vers [2, 5]...\n");
-
-        // 3. Exécution de TA fonction
-        knight.move(board.boardPiecesPositions, target, board.whiteCheck, board.blackCheck);
-
-        System.out.println("NOUVEL ETAT (Apres le move) :");
-        printBoardSimple(board.boardPiecesPositions);
-
-        System.out.println("\nCoordonnées internes du Cavalier après : [" + knight.position[0] + ", " + knight.position[1] + "]");
-    }
-
-    // =========================================================================
-    // OUTILS D'AFFICHAGE (Adaptés sans le système d'ID)
-    // =========================================================================
-
-    private static void printBoardWithPossibilities(Piece[][] boardArray, Piece currentPiece) {
+}
+    private static void printBoard(Piece[][] boardArray, Piece currentPiece) {
         System.out.println("Légende : [P]=Pièce testée | [X]=Mouvement valide | [A]=Allié | [E]=Ennemi");
 
         for (int i = 0; i < 8; i++) {

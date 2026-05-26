@@ -36,4 +36,24 @@ public class MainPageController {
             System.out.println("Something went wrong" + e.getMessage());
         }
     }
+
+    @FXML
+    protected void handleAddUser(){
+        System.out.println("handleAddUser");
+    }
+
+    @FXML
+    protected void handleShowStats(){
+        System.out.println("handleShowStats");
+    }
+
+    @FXML
+    protected void handleGame1(){
+        System.out.println("handleGame1");
+    }
+
+    @FXML
+    protected void handleGame2(){
+        System.out.println("handleGame2");
+    }
 }

@@ -13,6 +13,7 @@ public class MainPageApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("main-page-scene-1.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         stage.setTitle("Hello!");
+        scene.getStylesheets().add(getClass().getResource("/main_page/style.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }

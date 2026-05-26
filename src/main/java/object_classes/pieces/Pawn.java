@@ -6,8 +6,8 @@ import object_classes.Piece;
 public class Pawn extends Piece {
 
 
-    public Pawn(String color, int[]position, String id){
-        super(color,position, id);
+    public Pawn(String color, int[]position){
+        super(color,position);
     }
 
     public void checkPossibilities(Piece [][] board) {

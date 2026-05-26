@@ -5,8 +5,8 @@ import object_classes.Piece;
 public class Knight extends Piece {
     //
 
-    public Knight(String color, int[]position, String id){
-        super(color,position, id);
+    public Knight(String color, int[]position){
+        super(color,position);
     }
 
 

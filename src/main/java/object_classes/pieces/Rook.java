@@ -8,8 +8,8 @@ import java.util.ArrayList;
 public class Rook extends Piece{
 
 
-    public Rook(String color, int[]position, String id){
-        super(color,position, id);
+    public Rook(String color, int[]position){
+        super(color,position);
     }
 
     public void checkPossibilities(Piece [][] board) {

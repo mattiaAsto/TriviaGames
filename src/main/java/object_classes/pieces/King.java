@@ -8,8 +8,8 @@ import java.util.Arrays;
 public class King extends Piece{
 
 
-    public King(String color, int[]position, String id){
-        super(color,position, id);
+    public King(String color, int[]position){
+        super(color,position);
     }
 
     public void checkPossibilities(Piece [][] board) {

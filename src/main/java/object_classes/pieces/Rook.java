@@ -9,14 +9,6 @@ public class Rook extends Piece {
         super(x, y, color);
     }
 
-    public Rook(String color, int[] position){
-        super (color,position);
-    }
 
 
-    @Override
-    public void move(int[]target) {
-
-
-    }
 }

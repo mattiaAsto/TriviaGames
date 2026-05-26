@@ -9,14 +9,10 @@ public class Pawn extends Piece {
         super(x, y, color);
     }
 
-    public Pawn(String color, int[] position){
-        super (color,position);
-    }
 
 
-    @Override
-    public void move(int[]target) {
 
 
-    }
+
+
 }

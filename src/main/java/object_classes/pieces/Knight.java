@@ -9,14 +9,10 @@ public class Knight extends Piece {
         super(x, y, color);
     }
 
-    public Knight(String color, int[] position){
-        super (color,position);
-    }
 
 
-    @Override
-    public void move(int[]target) {
 
 
-    }
+
+
 }

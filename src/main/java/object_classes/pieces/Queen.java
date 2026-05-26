@@ -9,15 +9,8 @@ public class Queen extends Piece {
         super(x, y, color);
     }
 
-    public Queen(String color, int[] position){
-        super (color,position);
-    }
 
 
-    @Override
-    public void move(int[]target) {
 
-
-    }
 
 }

@@ -14,8 +14,8 @@ public class Queen extends Piece {
 
         this.possibilities.clear();
 
-        this.possibilities.addAll(Bishop.possibilitiesBishop(board, this.color, this.position));
-        this.possibilities.addAll(Rook.possibilitiesRook(board, this.color, this.position));
+        this.possibilities.addAll(Bishop.possibilitiesBishop(board, this));
+        this.possibilities.addAll(Rook.possibilitiesRook(board, this));
     }
 
 

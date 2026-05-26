@@ -13,20 +13,20 @@ public class Bishop extends Piece {
     public void checkPossibilities(Piece[][] board) {
         this.possibilities.clear();
 
-        this.possibilities.addAll(possibilitiesBishop(board, this.color, this.position));
+        this.possibilities.addAll(possibilitiesBishop(board,this));
     }
 
-    protected static ArrayList<int[]> possibilitiesBishop(Piece[][] board, String color, int[] position){
+    protected static ArrayList<int[]> possibilitiesBishop(Piece[][] board, Piece piece){
         ArrayList<int[]> BishopPossibilities = new ArrayList<>();
-        int r = position[0];
-        int c = position[1];
+        int r = piece.position[0];
+        int c = piece.position[1];
 
         // Diagonale Haut-Droite (i--, j++)
         for (int i = r - 1, j = c + 1; i >= 0 && j < 8; i--, j++) {
             if (board[i][j] == null) {
                 BishopPossibilities.add(new int[]{i, j});
             } else {
-                if (!board[i][j].color.equals(color)) {
+                if (!board[i][j].color.equals(piece.color)) {
                     BishopPossibilities.add(new int[]{i, j});
                 }
                 break;
@@ -38,7 +38,7 @@ public class Bishop extends Piece {
             if (board[i][j] == null) {
                 BishopPossibilities.add(new int[]{i, j});
             } else {
-                if (!board[i][j].color.equals(color)) {
+                if (!board[i][j].color.equals(piece.color)) {
                     BishopPossibilities.add(new int[]{i, j});
                 }
                 break;
@@ -50,7 +50,7 @@ public class Bishop extends Piece {
             if (board[i][j] == null) {
                 BishopPossibilities.add(new int[]{i, j});
             } else {
-                if (!board[i][j].color.equals(color)) {
+                if (!board[i][j].color.equals(piece.color)) {
                     BishopPossibilities.add(new int[]{i, j});
                 }
                 break;
@@ -62,13 +62,13 @@ public class Bishop extends Piece {
             if (board[i][j] == null) {
                 BishopPossibilities.add(new int[]{i, j});
             } else {
-                if (!board[i][j].color.equals(color)) {
+                if (!board[i][j].color.equals(piece.color)) {
                     BishopPossibilities.add(new int[]{i, j});
                 }
                 break;
             }
         }
-
+        BishopPossibilities = legalMove(BishopPossibilities,board,piece);
         return BishopPossibilities;
     }
 }

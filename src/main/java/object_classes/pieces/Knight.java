@@ -92,6 +92,8 @@ public class Knight extends Piece {
                 }
         }
 
+        this.possibilities = legalMove(this.possibilities,board,this);
+
     }
 }
 

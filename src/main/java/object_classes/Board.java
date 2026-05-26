@@ -16,7 +16,9 @@ public class Board {
     public ArrayList<Piece> blackEatenPieces = new ArrayList<>();
 
     public String whitePlayer;
+    public boolean whiteCheck = false;
     public String blackPlayer;
+    public boolean blackCheck = false;
 
     public Board(){
 

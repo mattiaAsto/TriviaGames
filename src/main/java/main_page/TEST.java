@@ -82,7 +82,7 @@ public class TEST {
         System.out.println("\n--> Execution du mouvement vers [2, 5]...\n");
 
         // 3. Exécution de TA fonction
-        knight.move(board.boardPiecesPositions, target);
+        knight.move(board.boardPiecesPositions, target, board.whiteCheck, board.blackCheck);
 
         System.out.println("NOUVEL ETAT (Apres le move) :");
         printBoardSimple(board.boardPiecesPositions);

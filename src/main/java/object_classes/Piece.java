@@ -1,7 +1,11 @@
 package object_classes;
+import object_classes.Board;
+
 import java.lang.reflect.Array;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+
 
 public abstract class Piece {
     public String color;
@@ -30,16 +34,33 @@ public abstract class Piece {
     }
 
     // move fonction, reset the position and uptade the board
-    public void move(Piece[][] board, int[] target){
+    public void move(Piece[][] board, int[] target, boolean whiteCheck, boolean blackCheck){
+
         if (containsTarget(target)){
+
             board[this.position[0]][this.position[1]] = null;
             this.position = new int[]{target[0], target[1]};
             board[target[0]][target[1]] = this;
-
             System.out.println("move done");
         } else {
             System.out.println("Impossible move");
         }
+
+
+        // check player check
+        if(checkUnderCheck(board ,"white")!= null){
+            whiteCheck = true;
+        }else{
+            whiteCheck = false;
+        }
+        if(checkUnderCheck(board ,"black")!= null){
+            blackCheck = true;
+        }else{
+            blackCheck = false;
+        }
+
+
+
     }
 
     public void getInfo(){
@@ -57,7 +78,48 @@ public abstract class Piece {
             }
         }
         return false;
+    }
+    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Piece [][]board, Piece piece){
+        ArrayList<int[]>returnPossibilities = new ArrayList<>();
+        for(int[]move: possibilities){
+            Piece [][] temporyBoard = board.clone();
+            temporyBoard[piece.position[0]][piece.position[1]] = null;
+            temporyBoard[move[0]][move[1]] = piece;
+            if(checkUnderCheck(temporyBoard, piece.color)!= null){
+                returnPossibilities.add(new int[]{move[0],move[1]});
+            }
+        }
+        return returnPossibilities;
+    }
 
+
+    public static ArrayList<int[]> checkUnderCheck(Piece[][] board, String color) {
+        ArrayList dangerousPiece = new ArrayList<>();
+        int[] kingPosition = null;
+
+
+        for (Piece[] row : board) {
+            for (Piece piece : row) {
+                if (piece != null && piece.getClass().getSimpleName().equalsIgnoreCase("King") && piece.color.equals(color)){
+                    kingPosition = piece.position;
+                }
+            }
+        }
+
+        for (Piece[] row : board) {
+            for (Piece piece : row) {
+                if (piece != null && !piece.color.equals(color)) {
+                    piece.checkPossibilities(board);
+                    for (int[] move : piece.possibilities) {
+                        if (Arrays.equals(move, kingPosition)) {
+                            dangerousPiece.add(piece);
+                        }
+                    }
+                }
+            }
+        }
+
+        return dangerousPiece;
     }
 
 

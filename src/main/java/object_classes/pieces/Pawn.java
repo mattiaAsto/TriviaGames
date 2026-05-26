@@ -47,6 +47,9 @@ public class Pawn extends Piece {
         if(this.position[1] != 0 && board[this.position[0]+min][this.position[1]-1] != null && board[this.position[0]+min][this.position[1]-1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
         }
+
+
+        this.possibilities = legalMove(this.possibilities,board,this);
     }
 }
 

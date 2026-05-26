@@ -2,18 +2,91 @@ package object_classes.pieces;
 
 import object_classes.Piece;
 
+import java.util.ArrayList;
+
 public class Bishop extends Piece {
 
-
-    public Bishop(int x, int y, String color){
-        super(x, y, color);
+    public Bishop(Piece [][] board,String color, int[]position){
+        super(board,color,position);
     }
 
+    public void checkPossibilities(Piece [][] board) {
+        this.possibilities.clear();
+        this.possibilities=possibilitiesBishop(board,this.color,this.position);
+
+    }
+
+    protected static ArrayList<int[]> possibilitiesBishop(Piece [][] board, String color, int[]position){
+        ArrayList<int[]> possibilities = new ArrayList<>();
+        int j;
+
+        // 1+1
+        if(position[0]!= 0 && position[1] != 7){
+            j = position[1];
+            for(int i = position[0]-1;i >= 0 && j < 7;i--){
+                j++;
+                if(board[i][j] == null){
+                    possibilities.add(new int[]{i,j});
+                }else if(board[i][j].color != color) {
+                    possibilities.add(new int[]{i,j});
+                    break;
+                }else{
+                    break;
+                }
+            }
+        }
+
+        // 1-1
+        if(position[0]!= 0 && position[1] != 0){
+            j = position[1];
+            for(int i = position[0]-1;i >= 0 && j > 0;i--){
+                j--;
+                if(board[i][j] == null){
+                    possibilities.add(new int[]{i,j});
+                }else if(board[i][j].color != color) {
+                    possibilities.add(new int[]{i,j});
+                    break;
+                }else{
+                    break;
+                }
+            }
+        }
+
+        // -1+1
+
+        if(position[0]!= 7 && position[1] != 7){
+            j = position[1];
+            for(int i = position[0]+1;i < 7 && j < 7;i++){
+                j++;
+                if(board[i][j] == null){
+                    possibilities.add(new int[]{i,j});
+                }else if(board[i][j].color != color) {
+                    possibilities.add(new int[]{i,j});
+                    break;
+                }else{
+                    break;
+                }
+            }
+        }
 
 
 
-
-
-
+        // -1-1
+        if(position[0]!= 7 && position[1] != 0){
+            j = position[1];
+            for(int i = position[0]+1;i < 7 && j > 0;i++){
+                j--;
+                if(board[i][j] == null){
+                    possibilities.add(new int[]{i,j});
+                }else if(board[i][j].color != color) {
+                    possibilities.add(new int[]{i,j});
+                    break;
+                }else{
+                    break;
+                }
+            }
+        }
+        return possibilities;
+    }
 
 }

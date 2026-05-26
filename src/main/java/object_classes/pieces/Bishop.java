@@ -15,73 +15,71 @@ public class Bishop extends Piece {
         this.possibilities=possibilitiesBishop(board,this.color,this.position);
 
     }
-
     protected static ArrayList<int[]> possibilitiesBishop(Piece [][] board, String color, int[]position){
         ArrayList<int[]> possibilities = new ArrayList<>();
         int j;
 
-        // 1+1
+        // Diagonale Haut-Droite (i--, j++)
         if(position[0]!= 0 && position[1] != 7){
             j = position[1];
-            for(int i = position[0]-1;i >= 0 && j < 7;i--){
+            for(int i = position[0]-1; i >= 0 && j < 7; i--){
                 j++;
                 if(board[i][j] == null){
                     possibilities.add(new int[]{i,j});
-                }else if(board[i][j].color != color) {
+                } else if(!board[i][j].color.equals(color)) {
                     possibilities.add(new int[]{i,j});
                     break;
-                }else{
+                } else {
                     break;
                 }
             }
         }
 
-        // 1-1
+        // Diagonale Haut-Gauche (i--, j--)
         if(position[0]!= 0 && position[1] != 0){
             j = position[1];
-            for(int i = position[0]-1;i >= 0 && j > 0;i--){
+            for(int i = position[0]-1; i >= 0 && j > 0; i--){
                 j--;
                 if(board[i][j] == null){
                     possibilities.add(new int[]{i,j});
-                }else if(board[i][j].color != color) {
+                } else if(!board[i][j].color.equals(color)) {
                     possibilities.add(new int[]{i,j});
                     break;
-                }else{
+                } else {
                     break;
                 }
             }
         }
 
-        // -1+1
-
+        // Diagonale Bas-Droite (i++, j++)
         if(position[0]!= 7 && position[1] != 7){
             j = position[1];
-            for(int i = position[0]+1;i < 7 && j < 7;i++){
+
+            for(int i = position[0]+1; i < 8 && j < 7; i++){
                 j++;
                 if(board[i][j] == null){
                     possibilities.add(new int[]{i,j});
-                }else if(board[i][j].color != color) {
+                } else if(!board[i][j].color.equals(color)) {
                     possibilities.add(new int[]{i,j});
                     break;
-                }else{
+                } else {
                     break;
                 }
             }
         }
 
-
-
-        // -1-1
+        // Diagonale Bas-Gauche (i++, j--)
         if(position[0]!= 7 && position[1] != 0){
             j = position[1];
-            for(int i = position[0]+1;i < 7 && j > 0;i++){
+
+            for(int i = position[0]+1; i < 8 && j > 0; i++){
                 j--;
                 if(board[i][j] == null){
                     possibilities.add(new int[]{i,j});
-                }else if(board[i][j].color != color) {
+                } else if(!board[i][j].color.equals(color)) {
                     possibilities.add(new int[]{i,j});
                     break;
-                }else{
+                } else {
                     break;
                 }
             }

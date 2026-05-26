@@ -12,7 +12,7 @@ public class King extends Piece{
         super(color,position, id);
     }
 
-    public void checkPossibilities(Piece [][] board) {
+    public void checkPossibilities(Piece[][] board) {
         this.possibilities.clear();
         int[][] kingPossibilities = {{1, 1}, {1, 0}, {1, -1}, {0, 1}, {0, -1}, {-1, 1}, {-1, 0}, {-1, -1}};
         for (int[] direction : kingPossibilities) {

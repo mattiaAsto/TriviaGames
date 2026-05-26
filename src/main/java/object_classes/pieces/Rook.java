@@ -45,12 +45,13 @@ public class Rook extends Piece{
             }
         }
 
+
         // same line +
         for(int i = position[1] + 1 ; i<8;i++){
             if(board[position[0]][i] == null){
                 possibilities.add(new int[]{position[0], i});
-            }else if(board[i][position[1]].color != color) {
-                possibilities.add(new int[]{i, position[1]});
+            } else if (!board[position[0]][i].color.equals(color)) {
+                possibilities.add(new int[]{position[0], i});
                 break;
             }else{
                 break;
@@ -61,8 +62,8 @@ public class Rook extends Piece{
         for(int i = position[1] - 1 ; i>=0;i--){
             if(board[position[0]][i] == null){
                 possibilities.add(new int[]{position[0], i});
-            }else if(board[i][position[1]].color != color) {
-                possibilities.add(new int[]{i, position[1]});
+            } else if (!board[position[0]][i].color.equals(color)) {
+                possibilities.add(new int[]{position[0], i});
                 break;
             }else{
                 break;

@@ -6,8 +6,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class King extends Piece{
-    public King(Piece [][] board,String color, int[]position){
-        super(board,color,position);
+
+
+    public King(String color, int[]position, String id){
+        super(color,position, id);
     }
 
     public void checkPossibilities(Piece [][] board) {

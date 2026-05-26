@@ -6,13 +6,14 @@ public abstract class Piece {
     public String color;
     public  int[] position = new int [2];
     public ArrayList<int[]> possibilities = new ArrayList<>();
+    public String pieceId;
 
 
-    public Piece(Piece [][] board,String color, int[]position){
+    public Piece(String color, int[] position, String pieceId){
         this.color = color;
         this.position = position;
         this.possibilities = new ArrayList<>();
-        board[this.position[0]][this.position[1]] = this;
+        this.pieceId = pieceId;
     }
 
     public abstract void checkPossibilities(Piece[][] board);
@@ -25,7 +26,7 @@ public abstract class Piece {
     }
 
     // move fonction, reset the position and uptade the board
-    public void move(Piece[][] board,int[] target){
+    public void move(Piece[][] board, int[] target){
 
         if (possibilities.contains(target)){
 

@@ -1,7 +1,9 @@
 package main_page;
 
-import object_classes.Piece;
-import object_classes.pieces.Bishop;
+import object_classes.pieces.Rook;
+import object_classes.*;
+
+
 
 public class TEST {
     public static void main(String[] args) {
@@ -9,13 +11,14 @@ public class TEST {
         //
 
 
-        Piece[][] board = new Piece[8][8];
-        printBoard(board);
+        Board board = new Board();
+        printBoard(board.boardPiecesPositions);
 
-        Bishop bishop = new Bishop(board,"white",new int[]{7,3});
-        printBoard(board);
+        Rook bishop = new Rook("white",new int[]{7,3}, "bishop2");
+        board.boardPiecesPositions[7][3] = bishop;
+        printBoard(board.boardPiecesPositions);
         bishop.getInfo();
-        bishop.checkPossibilities(board);
+        bishop.checkPossibilities(board.boardPiecesPositions);
         bishop.getInfo();
         /*
         knight knight1 = new knight(board,"white",new int[]{2,4});

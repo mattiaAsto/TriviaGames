@@ -6,8 +6,8 @@ import java.util.ArrayList;
 
 public class Bishop extends Piece {
 
-    public Bishop(Piece [][] board,String color, int[]position){
-        super(board,color,position);
+    public Bishop(String color, int[]position, String id){
+        super(color,position, id);
     }
 
     public void checkPossibilities(Piece [][] board) {

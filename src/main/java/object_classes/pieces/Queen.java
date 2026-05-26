@@ -6,8 +6,8 @@ import java.util.ArrayList;
 
 public class Queen extends Piece {
 
-    public Queen(Piece [][] board,String color, int[]position){
-        super(board,color,position);
+    public Queen(String color, int[]position, String id){
+        super(color,position, id);
     }
 
     public void checkPossibilities(Piece [][] board) {

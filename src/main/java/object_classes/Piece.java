@@ -23,10 +23,10 @@ public abstract class Piece {
     public abstract void checkPossibilities(Piece[][] board,boolean legalCheck);
 
     public int get_x(){
-        return position[0];
+        return this.position[1];
     }
     public int get_y(){
-        return position[1];
+        return this.position[0];
     }
 
     public String getFormattedName(){
@@ -47,8 +47,8 @@ public abstract class Piece {
         }
 
         if(movePossibilities){
-            board.lastMoves.put(this, new int[]{get_y(), get_x()});
 
+            board.lastMoves.put(this, new int[]{get_y(), get_x()});
             board.boardPiecesPositions[get_y()][get_x()] = null;
 
             this.position = new int[]{target[0], target[1]};

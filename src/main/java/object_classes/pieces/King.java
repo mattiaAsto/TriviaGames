@@ -2,58 +2,36 @@ package object_classes.pieces;
 
 import object_classes.Piece;
 
-import java.util.ArrayList;
-import java.util.Arrays;
+public class King extends Piece {
 
-public class King extends Piece{
-
-
-    public King(String color, int[]position){
-        super(color,position);
+    public King(Piece[][] board,String color, int[] position){
+        super(board,color, position);
     }
 
-    public void checkPossibilities(Piece[][] board) {
+    @Override
+    public void checkPossibilities(Piece[][] board, boolean legalCheck) {
+
         this.possibilities.clear();
         int[][] kingPossibilities = {{1, 1}, {1, 0}, {1, -1}, {0, 1}, {0, -1}, {-1, 1}, {-1, 0}, {-1, -1}};
+
         for (int[] direction : kingPossibilities) {
-            int x = position[0] + direction[0];
-            int y = position[1] + direction[1];
-            if(x>=0){
-
-            }
-            possibilities.add(new int[]{x, y});
-        }
-
-        /* for piece in board:
-         *   if piece.checkpossibilities.contains() this. */
+            int x = this.position[0] + direction[0];
+            int y = this.position[1] + direction[1];
 
 
+            if (x >= 0 && x < 8 && y >= 0 && y < 8) {
 
-    }
+                Piece targetPiece = board[x][y];
 
 
-    public  boolean checkUnderCheck(Piece [][] board , ArrayList<int[]> positionPossible){
-        ArrayList<int[]> allPossibilities = new ArrayList<>();
-        boolean chess = false;
-        // check dangerous case
-        for (Piece[] row : board) {
-            for (Piece piece : row) {
-                if (piece != null && piece.color.equalsIgnoreCase(this.color)) {
-                    piece.checkPossibilities(board);
-                    allPossibilities.addAll(piece.possibilities);
+                if (targetPiece == null || !targetPiece.color.equals(this.color)) {
+
+                    this.possibilities.add(new int[]{x, y});
                 }
             }
         }
-
-        // check if the case is menaced
-        for (int[] position : positionPossible) {
-            for(int[] dangerousPosition : allPossibilities){
-                if(Arrays.equals(position,dangerousPosition));
-                chess = true;
-            }
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
         }
-        return chess;
     }
-
 }
-

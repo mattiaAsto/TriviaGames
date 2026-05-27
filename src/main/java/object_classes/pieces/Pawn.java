@@ -6,11 +6,12 @@ import object_classes.Piece;
 public class Pawn extends Piece {
 
 
-    public Pawn(String color, int[]position){
-        super(color,position);
+    public Pawn(Piece[][] board,String color, int[]position){
+
+        super(board,color,position);
     }
 
-    public void checkPossibilities(Piece [][] board) {
+    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
         this.possibilities.clear();
 
 // handles cases involving white and black pieces
@@ -46,6 +47,11 @@ public class Pawn extends Piece {
         // left case
         if(this.position[1] != 0 && board[this.position[0]+min][this.position[1]-1] != null && board[this.position[0]+min][this.position[1]-1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
+        }
+
+
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
         }
     }
 }

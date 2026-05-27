@@ -6,16 +6,19 @@ import java.util.ArrayList;
 
 public class Queen extends Piece {
 
-    public Queen(String color, int[]position){
-        super(color,position);
+    public Queen(Piece[][] board,String color, int[]position){
+        super(board,color,position);
     }
 
-    public void checkPossibilities(Piece [][] board) {
+    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
 
         this.possibilities.clear();
 
-        this.possibilities.addAll(Bishop.possibilitiesBishop(board, this.color, this.position));
-        this.possibilities.addAll(Rook.possibilitiesRook(board, this.color, this.position));
+        this.possibilities.addAll(Bishop.possibilitiesBishop(board, this));
+        this.possibilities.addAll(Rook.possibilitiesRook(board, this));
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
+        }
     }
 
 

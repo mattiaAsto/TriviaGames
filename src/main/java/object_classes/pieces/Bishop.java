@@ -1,90 +1,77 @@
 package object_classes.pieces;
 
 import object_classes.Piece;
-
 import java.util.ArrayList;
 
 public class Bishop extends Piece {
 
-    public Bishop(String color, int[]position){
-        super(color,position);
+    public Bishop(Piece[][] board,String color, int[] position){
+        super(board,color, position);
     }
 
-    public void checkPossibilities(Piece [][] board) {
+    @Override
+    public void checkPossibilities(Piece[][] board,boolean legalCheck) {
         this.possibilities.clear();
-        this.possibilities=possibilitiesBishop(board,this.color,this.position);
 
+        this.possibilities.addAll(possibilitiesBishop(board,this));
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
+        }
     }
-    protected static ArrayList<int[]> possibilitiesBishop(Piece [][] board, String color, int[]position){
-        ArrayList<int[]> possibilities = new ArrayList<>();
-        int j;
+
+    protected static ArrayList<int[]> possibilitiesBishop(Piece[][] board, Piece piece){
+        ArrayList<int[]> BishopPossibilities = new ArrayList<>();
+        int r = piece.position[0];
+        int c = piece.position[1];
 
         // Diagonale Haut-Droite (i--, j++)
-        if(position[0]!= 0 && position[1] != 7){
-            j = position[1];
-            for(int i = position[0]-1; i >= 0 && j < 7; i--){
-                j++;
-                if(board[i][j] == null){
-                    possibilities.add(new int[]{i,j});
-                } else if(!board[i][j].color.equals(color)) {
-                    possibilities.add(new int[]{i,j});
-                    break;
-                } else {
-                    break;
+        for (int i = r - 1, j = c + 1; i >= 0 && j < 8; i--, j++) {
+            if (board[i][j] == null) {
+                BishopPossibilities.add(new int[]{i, j});
+            } else {
+                if (!board[i][j].color.equals(piece.color)) {
+                    BishopPossibilities.add(new int[]{i, j});
                 }
+                break;
             }
         }
 
         // Diagonale Haut-Gauche (i--, j--)
-        if(position[0]!= 0 && position[1] != 0){
-            j = position[1];
-            for(int i = position[0]-1; i >= 0 && j > 0; i--){
-                j--;
-                if(board[i][j] == null){
-                    possibilities.add(new int[]{i,j});
-                } else if(!board[i][j].color.equals(color)) {
-                    possibilities.add(new int[]{i,j});
-                    break;
-                } else {
-                    break;
+        for (int i = r - 1, j = c - 1; i >= 0 && j >= 0; i--, j--) {
+            if (board[i][j] == null) {
+                BishopPossibilities.add(new int[]{i, j});
+            } else {
+                if (!board[i][j].color.equals(piece.color)) {
+                    BishopPossibilities.add(new int[]{i, j});
                 }
+                break;
             }
         }
 
         // Diagonale Bas-Droite (i++, j++)
-        if(position[0]!= 7 && position[1] != 7){
-            j = position[1];
-
-            for(int i = position[0]+1; i < 8 && j < 7; i++){
-                j++;
-                if(board[i][j] == null){
-                    possibilities.add(new int[]{i,j});
-                } else if(!board[i][j].color.equals(color)) {
-                    possibilities.add(new int[]{i,j});
-                    break;
-                } else {
-                    break;
+        for (int i = r + 1, j = c + 1; i < 8 && j < 8; i++, j++) {
+            if (board[i][j] == null) {
+                BishopPossibilities.add(new int[]{i, j});
+            } else {
+                if (!board[i][j].color.equals(piece.color)) {
+                    BishopPossibilities.add(new int[]{i, j});
                 }
+                break;
             }
         }
 
         // Diagonale Bas-Gauche (i++, j--)
-        if(position[0]!= 7 && position[1] != 0){
-            j = position[1];
-
-            for(int i = position[0]+1; i < 8 && j > 0; i++){
-                j--;
-                if(board[i][j] == null){
-                    possibilities.add(new int[]{i,j});
-                } else if(!board[i][j].color.equals(color)) {
-                    possibilities.add(new int[]{i,j});
-                    break;
-                } else {
-                    break;
+        for (int i = r + 1, j = c - 1; i < 8 && j >= 0; i++, j--) {
+            if (board[i][j] == null) {
+                BishopPossibilities.add(new int[]{i, j});
+            } else {
+                if (!board[i][j].color.equals(piece.color)) {
+                    BishopPossibilities.add(new int[]{i, j});
                 }
+                break;
             }
         }
-        return possibilities;
-    }
 
+        return BishopPossibilities;
+    }
 }

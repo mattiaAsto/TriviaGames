@@ -5,12 +5,12 @@ import object_classes.Piece;
 public class Knight extends Piece {
     //
 
-    public Knight(String color, int[]position){
-        super(color,position);
+    public Knight(Piece[][] board,String color, int[]position){
+        super(board,color,position);
     }
 
 
-    public void checkPossibilities(Piece [][] board) {
+    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
         this.possibilities.clear();
 
         int j =0;
@@ -38,7 +38,7 @@ public class Knight extends Piece {
             case 2:
                 // move x+2 ; y-1
                 j++;
-                if(this.position[1] !=6 && this.position[1]!= 7){
+                if(this.position[0] != 0 && this.position[1] !=6 && this.position[1]!= 7){
                     if(board[this.position[0]-1][this.position[1]+2] == null || board[this.position[0]-1][this.position[1]+2].color != this.color) {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] + 2});
                     }
@@ -70,7 +70,7 @@ public class Knight extends Piece {
             case 5:
                 // move x-1 ; y+2
                 j++;
-                if(this.position[1]!=0){
+                if(this.position[1]!=0 && this.position[0] + 2 < 8){
                     if(board[this.position[0]+2][this.position[1]-1] == null || board[this.position[0]+2][this.position[1]-1].color != this.color) {
                         this.possibilities.add(new int[]{this.position[0] + 2, this.position[1] - 1});
                     }
@@ -90,7 +90,14 @@ public class Knight extends Piece {
                         this.possibilities.add(new int[]{this.position[0] + 1, this.position[1] - 2});
                     }
                 }
+
+
         }
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
+        }
+
+
 
     }
 }

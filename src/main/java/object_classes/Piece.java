@@ -47,10 +47,14 @@ public abstract class Piece {
         }
 
         if(movePossibilities){
+            int[] copyPosition = new int[]{this.position[0], this.position[1]};
+            Object[] saveMove = new Object[]{this, copyPosition, board.boardPiecesPositions[target[0]][target[1]]};
+            board.lastMoves.add(saveMove);
+            if(board.lastMoves.size()>8){
+                board.lastMoves.remove(0);
+            }
 
-            board.lastMoves.put(this, new int[]{get_y(), get_x()});
             board.boardPiecesPositions[get_y()][get_x()] = null;
-
             this.position = new int[]{target[0], target[1]};
             board.boardPiecesPositions[target[0]][target[1]] = this;
 
@@ -85,15 +89,7 @@ public abstract class Piece {
         }
     }
 
-    private boolean containsTarget(int[] target){
 
-        for (int i = 0; i < possibilities.size(); i++){
-            if (Arrays.equals(possibilities.get(i), target)){
-                return true;
-            }
-        }
-        return false;
-    }
 
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Piece[][] board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
@@ -153,5 +149,14 @@ public abstract class Piece {
     }
 
 
+
+
+
+
+
+
+
+
 }
+
 

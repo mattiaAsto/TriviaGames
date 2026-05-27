@@ -29,7 +29,7 @@ public class Bishop extends Piece {
 
     /**
      * static and  protected methode  so that it can be used by the queen.
-     * @param board : 8×8 array containing all the pieces on the chessboard; see board
+     * @param board : 8×8 array containing all the pieces on the chessboard
      * @param piece : contains piece : color, position ...
      * @return : return an Arraylist with the possibilities move of the piece
      */

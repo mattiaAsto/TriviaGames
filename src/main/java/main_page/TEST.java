@@ -19,9 +19,6 @@ public class TEST {
         Board board = new Board();
         printBoard(board.boardPiecesPositions);
 
-        System.out.println("=== PLATEAU INITIAL ===");
-        printBoard(board.boardPiecesPositions);
-
         System.out.println("\n==========================================");
         System.out.println(" DÉBUT DE LA PARTIE (5 COUPS) ");
         System.out.println("==========================================");

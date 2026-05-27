@@ -33,6 +33,7 @@ public class Pawn extends Piece {
             init = 1;
         }
 
+
         //pawn avanced
         if(board[this.position[0] + min ][this.position[1]] == null){
             if( this.position[0] == init && board[this.position[0]+ max][this.position[1]] == null ){

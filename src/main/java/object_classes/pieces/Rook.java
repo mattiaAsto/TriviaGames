@@ -69,7 +69,7 @@ public class Rook extends Piece{
                 break;
             }
         }
-        possibilities = legalMove(possibilities,board,piece);
+
         return possibilities;
     }
 

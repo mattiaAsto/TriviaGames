@@ -68,7 +68,7 @@ public class Bishop extends Piece {
                 break;
             }
         }
-        BishopPossibilities = legalMove(BishopPossibilities,board,piece);
+
         return BishopPossibilities;
     }
 }

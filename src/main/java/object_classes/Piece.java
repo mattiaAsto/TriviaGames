@@ -36,15 +36,21 @@ public abstract class Piece {
     // move fonction, reset the position and uptade the board
     public void move(Piece[][] board, int[] target, boolean whiteCheck, boolean blackCheck){
 
-        if (containsTarget(target)){
+        this.possibilities = legalMove(this.possibilities,board,this);
+        this.getInfo();
+        for (int[] move : this.possibilities) {
+            if (Arrays.equals(move, target)) {
 
-            board[this.position[0]][this.position[1]] = null;
-            this.position = new int[]{target[0], target[1]};
-            board[target[0]][target[1]] = this;
-            System.out.println("move done");
-        } else {
-            System.out.println("Impossible move");
+                board[this.position[0]][this.position[1]] = null;
+                this.position = new int[]{target[0], target[1]};
+                board[target[0]][target[1]] = this;
+
+                System.out.println("move done");
+
+                break;
+            }
         }
+
 
 
         // check player check
@@ -79,22 +85,41 @@ public abstract class Piece {
         }
         return false;
     }
-    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Piece [][]board, Piece piece){
-        ArrayList<int[]>returnPossibilities = new ArrayList<>();
-        for(int[]move: possibilities){
-            Piece [][] temporyBoard = board.clone();
-            temporyBoard[piece.position[0]][piece.position[1]] = null;
-            temporyBoard[move[0]][move[1]] = piece;
-            if(checkUnderCheck(temporyBoard, piece.color)!= null){
-                returnPossibilities.add(new int[]{move[0],move[1]});
+
+    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Piece[][] board, Piece piece) {
+        ArrayList<int[]> returnPossibilities = new ArrayList<>();
+
+
+        for (int[] move : possibilities) {
+
+
+            int originalX = piece.position[0];
+            int originalY = piece.position[1];
+            Piece capturedPiece = board[move[0]][move[1]];
+
+
+            board[originalX][originalY] = null;
+            board[move[0]][move[1]] = piece;
+            piece.position = new int[]{move[0], move[1]};
+
+
+            if (checkUnderCheck(board, piece.color).isEmpty()) {
+                returnPossibilities.add(new int[]{move[0], move[1]});
             }
+
+
+            board[originalX][originalY] = piece;
+            board[move[0]][move[1]] = capturedPiece;
+            piece.position = new int[]{originalX, originalY};
         }
+        System.out.println(returnPossibilities);
         return returnPossibilities;
     }
 
 
-    public static ArrayList<int[]> checkUnderCheck(Piece[][] board, String color) {
-        ArrayList dangerousPiece = new ArrayList<>();
+
+    public static ArrayList<Piece> checkUnderCheck(Piece[][] board, String color) {
+        ArrayList<Piece> dangerousPiece = new ArrayList<>();
         int[] kingPosition = null;
 
 
@@ -104,6 +129,9 @@ public abstract class Piece {
                     kingPosition = piece.position;
                 }
             }
+        }
+        if (kingPosition == null){
+            System.out.println("roi introuvable");
         }
 
         for (Piece[] row : board) {
@@ -118,7 +146,8 @@ public abstract class Piece {
                 }
             }
         }
-
+        System.out.println("dangerous piece");
+        System.out.println(dangerousPiece);
         return dangerousPiece;
     }
 

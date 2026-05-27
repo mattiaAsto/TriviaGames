@@ -99,26 +99,20 @@ public abstract class Piece {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
 
         for (int[] move : possibilities) {
+            int originalX = piece.position[1];
+            int originalY = piece.position[0];
 
-
-            int originalX = piece.position[0];
-            int originalY = piece.position[1];
-            Piece capturedPiece = board[move[0]][move[1]];
-
-
-            board[originalX][originalY] = null;
-            board[move[0]][move[1]] = piece;
-            piece.position = new int[]{move[0], move[1]};
+            board[originalY][originalX] = null;
+            piece.position = null;
 
 
             if (checkUnderCheck(board, piece.color).isEmpty()) {
                 returnPossibilities.add(new int[]{move[0], move[1]});
             }
 
+            piece.position = new int[]{originalY,originalX};
+            board[originalY][originalX] = piece;
 
-            board[originalX][originalY] = piece;
-            board[move[0]][move[1]] = capturedPiece;
-            piece.position = new int[]{originalX, originalY};
         }
 
         return returnPossibilities;

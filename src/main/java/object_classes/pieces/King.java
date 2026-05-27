@@ -2,6 +2,8 @@ package object_classes.pieces;
 
 import object_classes.Piece;
 
+import java.util.ArrayList;
+
 public class King extends Piece {
 
     public King(Piece[][] board,String color, int[] position){
@@ -34,4 +36,27 @@ public class King extends Piece {
             this.possibilities = legalMove(this.possibilities,board,this);
         }
     }
+/*
+    private void castleCheck(Piece [][] board){
+        if(this.castle){
+            if(this.color.equalsIgnoreCase("white")){
+
+                // check rookright
+
+
+
+                if(board[this.position[0]][this.position[1]+1] == null && board [this.position[0]][this.position[1]+ 2] == null){
+
+                    if(board[this.position[0]][this.position[1]+3] != null && board[this.position[0]][this.position[1]+3] instanceof Rook){
+
+                    }
+
+                }
+
+            }
+
+        }
+    }
+
+ */
 }

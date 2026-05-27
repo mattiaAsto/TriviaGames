@@ -19,8 +19,12 @@ public class Board {
 
     public String whitePlayer;
     public boolean whiteCheck = false;
+    public int[] whiteKingPos = new int[2];
     public String blackPlayer;
     public boolean blackCheck = false;
+    public int[] blackKingPos = new int[2];
+
+
 
     // saves last 8 moves, 4w, 4b, in the following format: 'getFormattedName__yx'
     public ArrayList<Object[]> lastMoves = new ArrayList<>();

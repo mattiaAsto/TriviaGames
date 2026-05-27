@@ -1,22 +1,23 @@
 package main_page;
 
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 
 
 public class MainPageController {
 
-    private Stage stage = new Stage();
-
-    @FXML
-    private Label welcomeText;
+    @FXML private Label welcomeText;
+    @FXML private Button addUserButton;
 
     @FXML
     protected void onHelloButtonClick() {
@@ -24,23 +25,29 @@ public class MainPageController {
     }
 
     @FXML
-    protected void changeScene(){
-        System.out.println("ciao");
-        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-1.fxml"));
+    protected void handleAddUser(){
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/user_management/user-management-scene-1.fxml"));
         try {
+
+            Stage stage = (Stage) addUserButton.getScene().getWindow();
             Scene scene = new Scene(fxmlLoader.load());
+
+            scene.getStylesheets().add(getClass().getResource("/user_management/style1.css").toExternalForm());
+
             stage.setScene(scene);
-            stage.setTitle("Change scene");
+            stage.setTitle("Add user scene");
+            stage.setMaximized(false);
+            stage.setMaximized(true);//change to false to have it small version
+
             stage.show();
         }catch (IOException e) {
-            System.out.println("Something went wrong" + e.getMessage());
+            e.printStackTrace();
         }
     }
 
-    @FXML
-    protected void handleAddUser(){
-        System.out.println("handleAddUser");
-    }
+
+
+
 
     @FXML
     protected void handleShowStats(){

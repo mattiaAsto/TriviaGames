@@ -1,0 +1,59 @@
+#addUserTitleLabel {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+#addUserSubtitleLabel {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6a8faf;
+}
+
+.form-field {
+    -fx-background-color: #f8fbff;
+    -fx-border-color: #90b8d8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #1a3a5c;
+    -fx-font-size: 14px;
+    -fx-padding: 6 10 6 10;
+    -fx-max-width: 300px;
+}
+
+.form-field:focused {
+    -fx-border-color: #2e6094;
+}
+
+.confirm-button {
+    -fx-background-color: #ddeeff;
+    -fx-text-fill: #1a3a5c;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: #5a9fd4;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.confirm-button:hover {
+    -fx-background-color: #bbd6f0;
+
+}.util-button {
+     -fx-background-color: #ddeeff;
+     -fx-text-fill: #1a3a5c;
+     -fx-font-size: 14px;
+     -fx-font-weight: bold;
+     -fx-border-color: #5a9fd4;
+     -fx-border-radius: 8;
+     -fx-background-radius: 8;
+     -fx-cursor: hand;
+ }
+
+.util-button:hover {
+    -fx-background-color: #bbd6f0;
+}
+
+.error-label {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 12px;
+}

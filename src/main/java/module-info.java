@@ -3,6 +3,7 @@ module main_page {
     requires javafx.fxml;
 
     requires org.kordamp.bootstrapfx.core;
+    requires java.desktop;
 
     opens main_page to javafx.fxml;
     exports main_page;
@@ -12,4 +13,7 @@ module main_page {
 
     opens game_2 to javafx.fxml;
     exports game_2;
+
+    opens user_management to javafx.fxml;
+    exports  user_management;
 }

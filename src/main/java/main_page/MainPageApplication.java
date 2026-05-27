@@ -11,10 +11,15 @@ public class MainPageApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("main-page-scene-1.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+
+        Scene scene = new Scene(fxmlLoader.load());
+
         scene.getStylesheets().add(getClass().getResource("/main_page/style.css").toExternalForm());
+
         stage.setScene(scene);
+        stage.setTitle("Main page!");
+        stage.setMaximized(true); //change to false to have it small version
+
         stage.show();
     }
 }

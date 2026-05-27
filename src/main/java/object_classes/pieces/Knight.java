@@ -1,19 +1,25 @@
 package object_classes.pieces;
-
 import object_classes.Piece;
 
+/**
+ * Knight: managing the knight's possible moves
+ */
 public class Knight extends Piece {
-    //
 
     public Knight(Piece[][] board,String color, int[]position){
         super(board,color,position);
     }
 
 
+    /**
+     * checkPossibilities function is used to find all possible moves for the pawn
+     * @param board : 8×8 array containing all the pieces on the chessboard;
+     * @param legalCheck: legalCheck allows you to test a chess move
+     */
     public void checkPossibilities(Piece [][] board,boolean legalCheck) {
         this.possibilities.clear();
-
         int j =0;
+
         switch (j){
             case 0:
                 // move x+1 ; y-2
@@ -27,6 +33,7 @@ public class Knight extends Piece {
                         }
                     }
                 }
+
             case 1:
                 // move x-1 ; y-2
                 j++;
@@ -35,6 +42,7 @@ public class Knight extends Piece {
                         this.possibilities.add(new int[]{this.position[0] - 2, this.position[1] - 1});
                     }
                 }
+
             case 2:
                 // move x+2 ; y-1
                 j++;
@@ -43,6 +51,7 @@ public class Knight extends Piece {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] + 2});
                     }
                 }
+
             case 3:
                 // move x-2 ; y-1
                 j++;
@@ -51,6 +60,7 @@ public class Knight extends Piece {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] - 2});
                     }
                 }
+
             case 4:
                 // move x+1 ; y+2
                 if(this.position[0] == 7){
@@ -67,6 +77,7 @@ public class Knight extends Piece {
                         }
                     }
                 }
+
             case 5:
                 // move x-1 ; y+2
                 j++;
@@ -75,6 +86,7 @@ public class Knight extends Piece {
                         this.possibilities.add(new int[]{this.position[0] + 2, this.position[1] - 1});
                     }
                 }
+
             case 6:
                 // move x+2 ; y+1
                 j++;
@@ -83,6 +95,7 @@ public class Knight extends Piece {
                         this.possibilities.add(new int[]{this.position[0] + 1, this.position[1] + 2});
                     }
                 }
+
             case 7:
                 // move x-2 ; y+1
                 if(this.position[1]!= 0 && this.position[1] != 1){
@@ -91,14 +104,11 @@ public class Knight extends Piece {
                     }
                 }
 
-
         }
+
         if(legalCheck == true){
             this.possibilities = legalMove(this.possibilities,board,this);
         }
-
-
-
     }
 }
 

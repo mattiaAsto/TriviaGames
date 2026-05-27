@@ -24,7 +24,8 @@ public class TEST {
         System.out.println("======================================================");
         System.out.println(" TEST 1 : LE PION (Avancée double, simple et capture) ");
         System.out.println("======================================================");
-        Piece[][] board1 = new Piece[8][8];
+        Board brd = new Board();
+        Piece[][] board1 = brd.boardPiecesPositions;
         new King(board1, "white", new int[]{7,4}); // Toujours placer les Rois pour éviter les NullPointerException !
         new King(board1, "black", new int[]{0,4});
 

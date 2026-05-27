@@ -1,9 +1,10 @@
-package com.example.triviagames;
+package main_page;
 
 import javafx.application.Application;
 
+
 public class Launcher {
     public static void main(String[] args) {
-        Application.launch(HelloApplication.class, args);
+        Application.launch(MainPageApplication.class, args);
     }
 }

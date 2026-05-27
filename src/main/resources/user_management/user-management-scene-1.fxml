@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="user_management.UserManagementAddUser"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="340"
+      prefHeight="260"
+      style="-fx-padding: 30;">
+
+    <Label fx:id="addUserTitleLabel" text="➕ Add User"/>
+    <Label fx:id="addUserSubtitleLabel" text="Create a new player profile"/>
+
+    <VBox spacing="6" alignment="CENTER">
+        <Label text="Username" styleClass="section-label"/>
+        <TextField fx:id="usernameField"
+                   promptText="Enter username..."
+                   prefWidth="280"
+                   styleClass="form-field"/>
+        <Label fx:id="errorLabel"
+               text=""
+               styleClass="error-label"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="cancelButton"
+                text="Cancel"
+                styleClass="util-button"
+                prefWidth="120"
+                onAction="#handleCancel"/>
+        <Button fx:id="confirmButton"
+                text="Confirm"
+                styleClass="confirm-button"
+                prefWidth="120"
+                onAction="#handleConfirm"/>
+    </HBox>
+
+</VBox>

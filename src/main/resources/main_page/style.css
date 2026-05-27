@@ -1,0 +1,73 @@
+.root {
+    -fx-background-color: #f0f4f8;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+#titleLabel {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+#subtitleLabel {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6a8faf;
+}
+
+.section-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e6094;
+    -fx-padding: 0 0 4 0;
+}
+
+.row-label {
+    -fx-text-fill: #2c4a6e;
+    -fx-font-size: 14px;
+}
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #90b8d8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #1a3a5c;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #1a3a5c;
+    -fx-background-color: #ffffff;
+}
+
+.util-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #2e6094;
+    -fx-border-color: #90b8d8;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.util-button:hover {
+    -fx-background-color: #ddeeff;
+}
+
+.game-button {
+    -fx-background-color: #ddeeff;
+    -fx-text-fill: #1a3a5c;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-border-color: #5a9fd4;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.game-button:hover {
+    -fx-background-color: #bbd6f0;
+}
+
+.separator .line {
+    -fx-border-color: #c0d8ee;
+}

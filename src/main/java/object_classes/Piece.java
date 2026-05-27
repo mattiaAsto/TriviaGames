@@ -96,7 +96,6 @@ public abstract class Piece {
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Piece[][] board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
 
-
         for (int[] move : possibilities) {
 
 

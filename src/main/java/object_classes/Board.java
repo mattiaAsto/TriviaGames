@@ -143,11 +143,23 @@ public class Board {
      * Herlper for endGame
      * @return true if the king is dead
      */
-    private boolean kingDead(){
+    private static boolean kingDead(String color){
+        /* activé que si echec : regarde si le roi est menacé : checkundercheck, si oui récupéré le dangerous case et regarder
+        si on peut la manger, (sauf si cavalier) regarder si on peut bloquer cette piece avec une pièce entre 2
+         */
+
         return true;
     }
 
 
+
+
+    /**
+     * this methode can check if a player can nobody real move do.
+     * @param color : controle if this player color is Pat
+     * @param board :
+     * @return : return true, if Pat
+     */
     // regarder si le roi est en échec avant de tester cela
     public static boolean draw(String color, Board board) {
         for (Piece[] row : board.boardPiecesPositions) {

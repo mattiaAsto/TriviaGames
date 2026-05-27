@@ -3,6 +3,7 @@ package object_classes;
 import object_classes.pieces.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
@@ -145,5 +146,22 @@ public class Board {
     private boolean kingDead(){
         return true;
     }
+
+
+    // regarder si le roi est en échec avant de tester cela
+    public static boolean draw(String color, Board board) {
+        for (Piece[] row : board.boardPiecesPositions) {
+            for (Piece piece : row) {
+                if (piece != null && piece.color.equalsIgnoreCase(color)) {
+                    piece.checkPossibilities(board.boardPiecesPositions, true);
+                    if (!piece.possibilities.isEmpty()) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
 
 }

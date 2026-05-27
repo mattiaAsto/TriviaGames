@@ -3,9 +3,11 @@ package object_classes;
 import object_classes.pieces.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Class to have control of the whole board, stores pieces positions
+ *
  */
 
 public class Board {
@@ -20,6 +22,13 @@ public class Board {
     public String blackPlayer;
     public boolean blackCheck = false;
 
+    // saves last 8 moves, 4w, 4b, in the following format: 'getFormattedName__yx'
+    public HashMap<Piece, int[]> lastMoves = new HashMap<>();
+
+
+    /**
+     * Constructor for the class, calls board initialization by default
+     */
     public Board(){
 
         whitePlayer = "Marco";
@@ -28,11 +37,22 @@ public class Board {
         initializeBoard();
     }
 
+    /**
+     *
+     * @param y row number
+     * @param x column number
+     * @return the piece in the demanded position
+     *
+     */
     public Piece getPceFromPosition(int y, int x){
+
         return boardPiecesPositions[y][x];
     }
 
-
+    /**
+     * Method to fill the board at the beginning of each game
+     * Called in the constructor of the class
+     */
     public void initializeBoard(){
 
         Rook blackRook1 = new Rook(boardPiecesPositions, "black", new int[]{0,0});
@@ -77,12 +97,18 @@ public class Board {
 
     }
 
-    // helper for endGame
+    /**
+     * helper for endGame
+     * @return true if the players played same moves three times
+      */
     private boolean tripleSameMove(){
         return true;
     }
 
-    // helper for endGame
+    /**
+     * Herlper for endGame
+     * @return true if the king is dead
+     */
     private boolean kingDead(){
         return true;
     }

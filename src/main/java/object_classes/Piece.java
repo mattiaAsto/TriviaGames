@@ -36,22 +36,24 @@ public abstract class Piece {
     }
 
     // move fonction, reset the position and uptade the board
-    public void move(Piece[][] board, int[] target, boolean whiteCheck, boolean blackCheck){
+    public void move(Board board, int[] target){
 
         boolean movePossibilities = false;
         for (int[] move : this.possibilities) {
             if (Arrays.equals(move, target)) {
                 movePossibilities = true;
-                                break;
+                break;
             }
         }
 
         if(movePossibilities){
-            board[this.position[0]][this.position[1]] = null;
-            this.position = new int[]{target[0], target[1]};
-            board[target[0]][target[1]] = this;
+            board.lastMoves.put(this, new int[]{get_y(), get_x()});
 
-            System.out.println("move done");
+            board.boardPiecesPositions[get_y()][get_x()] = null;
+
+            this.position = new int[]{target[0], target[1]};
+            board.boardPiecesPositions[target[0]][target[1]] = this;
+
 
         }else{
             System.out.println("move impossible, check situation");
@@ -61,15 +63,15 @@ public abstract class Piece {
 
 
         // check player check
-        if(checkUnderCheck(board ,"white")!= null){
-            whiteCheck = true;
+        if(checkUnderCheck(board.boardPiecesPositions ,"white")!= null){
+            board.whiteCheck = true;
         }else{
-            whiteCheck = false;
+            board.whiteCheck = false;
         }
-        if(checkUnderCheck(board ,"black")!= null){
-            blackCheck = true;
+        if(checkUnderCheck(board.boardPiecesPositions ,"black")!= null){
+            board.blackCheck = true;
         }else{
-            blackCheck = false;
+            board.blackCheck = false;
         }
 
 

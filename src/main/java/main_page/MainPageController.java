@@ -18,6 +18,7 @@ public class MainPageController {
 
     @FXML private Label welcomeText;
     @FXML private Button addUserButton;
+    @FXML private Button game1Button;
 
     @FXML
     protected void onHelloButtonClick() {
@@ -56,7 +57,23 @@ public class MainPageController {
 
     @FXML
     protected void handleGame1(){
-        System.out.println("handleGame1");
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-1.fxml"));
+        try {
+
+            Stage stage = (Stage) game1Button.getScene().getWindow();
+            Scene scene = new Scene(fxmlLoader.load());
+
+            scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+
+            stage.setScene(scene);
+            stage.setTitle("Game 1 scene");
+            stage.setMaximized(false);
+            stage.setMaximized(true);//change to false to have it small version
+
+            stage.show();
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

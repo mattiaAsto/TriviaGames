@@ -1,20 +1,24 @@
 package object_classes.pieces;
-
 import object_classes.Piece;
 
-
+/**
+ * Pawn: managing the pawn's possible moves
+ */
 public class Pawn extends Piece {
 
-
     public Pawn(Piece[][] board,String color, int[]position){
-
         super(board,color,position);
     }
 
+    /**
+     * checkPossibilities function is used to find all possible moves for the pawn
+     * @param board : 8×8 array containing all the pieces on the chessboard;
+     * @param legalCheck: legalCheck allows you to test a chess move
+     */
     public void checkPossibilities(Piece [][] board,boolean legalCheck) {
         this.possibilities.clear();
 
-// handles cases involving white and black pieces
+        // handles cases involving white and black pieces
         int max;
         int min;
         int init;
@@ -48,7 +52,6 @@ public class Pawn extends Piece {
         if(this.position[1] != 0 && board[this.position[0]+min][this.position[1]-1] != null && board[this.position[0]+min][this.position[1]-1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
         }
-
 
         if(legalCheck == true){
             this.possibilities = legalMove(this.possibilities,board,this);

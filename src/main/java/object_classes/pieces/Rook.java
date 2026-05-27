@@ -8,13 +8,17 @@ import java.util.ArrayList;
 public class Rook extends Piece{
 
 
-    public Rook(String color, int[]position){
-        super(color,position);
+    public Rook(Piece[][] board,String color, int[]position){
+
+        super(board,color,position);
     }
 
-    public void checkPossibilities(Piece [][] board) {
+    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
         this.possibilities.clear();
         this.possibilities = possibilitiesRook(board,this);
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
+        }
 
 
     }

@@ -4,12 +4,12 @@ import object_classes.Piece;
 
 public class King extends Piece {
 
-    public King(String color, int[] position){
-        super(color, position);
+    public King(Piece[][] board,String color, int[] position){
+        super(board,color, position);
     }
 
     @Override
-    public void checkPossibilities(Piece[][] board) {
+    public void checkPossibilities(Piece[][] board, boolean legalCheck) {
 
         this.possibilities.clear();
         int[][] kingPossibilities = {{1, 1}, {1, 0}, {1, -1}, {0, 1}, {0, -1}, {-1, 1}, {-1, 0}, {-1, -1}};
@@ -29,6 +29,9 @@ public class King extends Piece {
                     this.possibilities.add(new int[]{x, y});
                 }
             }
+        }
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
         }
     }
 }

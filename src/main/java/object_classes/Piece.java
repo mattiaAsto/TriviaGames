@@ -13,12 +13,14 @@ public abstract class Piece {
     public ArrayList<int[]> possibilities = new ArrayList<>();
 
 
-    public Piece(String color, int[] position){
+    public Piece(Piece [][] board, String color, int[] position){
         this.color = color;
         this.position = position;
+        board[position[0]][position[1]] = this;
+
     }
 
-    public abstract void checkPossibilities(Piece[][] board);
+    public abstract void checkPossibilities(Piece[][] board,boolean legalCheck);
 
     public int get_x(){
         return position[0];
@@ -36,20 +38,25 @@ public abstract class Piece {
     // move fonction, reset the position and uptade the board
     public void move(Piece[][] board, int[] target, boolean whiteCheck, boolean blackCheck){
 
-        this.possibilities = legalMove(this.possibilities,board,this);
-        this.getInfo();
+        boolean movePossibilities = false;
         for (int[] move : this.possibilities) {
             if (Arrays.equals(move, target)) {
-
-                board[this.position[0]][this.position[1]] = null;
-                this.position = new int[]{target[0], target[1]};
-                board[target[0]][target[1]] = this;
-
-                System.out.println("move done");
-
-                break;
+                movePossibilities = true;
+                                break;
             }
         }
+
+        if(movePossibilities){
+            board[this.position[0]][this.position[1]] = null;
+            this.position = new int[]{target[0], target[1]};
+            board[target[0]][target[1]] = this;
+
+            System.out.println("move done");
+
+        }else{
+            System.out.println("move impossible, check situation");
+        }
+
 
 
 
@@ -112,7 +119,7 @@ public abstract class Piece {
             board[move[0]][move[1]] = capturedPiece;
             piece.position = new int[]{originalX, originalY};
         }
-        System.out.println(returnPossibilities);
+
         return returnPossibilities;
     }
 
@@ -137,7 +144,7 @@ public abstract class Piece {
         for (Piece[] row : board) {
             for (Piece piece : row) {
                 if (piece != null && !piece.color.equals(color)) {
-                    piece.checkPossibilities(board);
+                    piece.checkPossibilities(board,false);
                     for (int[] move : piece.possibilities) {
                         if (Arrays.equals(move, kingPosition)) {
                             dangerousPiece.add(piece);
@@ -146,8 +153,7 @@ public abstract class Piece {
                 }
             }
         }
-        System.out.println("dangerous piece");
-        System.out.println(dangerousPiece);
+
         return dangerousPiece;
     }
 

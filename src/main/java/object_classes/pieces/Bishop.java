@@ -5,15 +5,18 @@ import java.util.ArrayList;
 
 public class Bishop extends Piece {
 
-    public Bishop(String color, int[] position){
-        super(color, position);
+    public Bishop(Piece[][] board,String color, int[] position){
+        super(board,color, position);
     }
 
     @Override
-    public void checkPossibilities(Piece[][] board) {
+    public void checkPossibilities(Piece[][] board,boolean legalCheck) {
         this.possibilities.clear();
 
         this.possibilities.addAll(possibilitiesBishop(board,this));
+        if(legalCheck == true){
+            this.possibilities = legalMove(this.possibilities,board,this);
+        }
     }
 
     protected static ArrayList<int[]> possibilitiesBishop(Piece[][] board, Piece piece){

@@ -2,13 +2,46 @@ package object_classes.pieces;
 import object_classes.Board;
 import object_classes.Piece;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 /**
  * Pawn: managing the pawn's possible moves
  */
 public class Pawn extends Piece {
+    ArrayList<int[]> enPasssantPossibilities = new ArrayList<>();
 
     public Pawn(Piece[][] board,String color, int[]position){
         super(board,color,position);
+    }
+
+    @Override
+    public void move(Board board, int[] target) {
+        int[] copyPosition;
+        Object[] saveMove;
+
+        boolean classicMove = true;
+        for (int[] move : this.enPasssantPossibilities) {
+            if (Arrays.equals(move, target)) {
+                if(board.boardPiecesPositions[this.position[0]][target[1]].color.equalsIgnoreCase("white")){
+                    board.whiteEatenPieces.add(board.boardPiecesPositions[this.position[0]][target[1]]);
+                }else{
+                    board.blackEatenPieces.add(board.boardPiecesPositions[this.position[0]][target[1]]);
+                }
+
+                board.boardPiecesPositions[this.position[0]][target[1]] = null;
+
+                doneMove(board,this, target);
+
+                classicMove = false;
+
+            }
+        }
+
+        if(classicMove) {
+            super.move(board, target);
+        }
+
     }
 
     /**
@@ -57,7 +90,51 @@ public class Pawn extends Piece {
 
         if(legalCheck == true){
             this.possibilities = legalMove(this.possibilities,board,this);
+            enPassant(board);
+            this.possibilities.addAll(this.enPasssantPossibilities);
         }
     }
+
+
+
+
+    private void enPassant(Board board) {
+        this.enPasssantPossibilities.clear();
+        int max = 0;
+        boolean enPassantPossible = false;
+
+        if (board.lastMoves != null && !board.lastMoves.isEmpty()) {
+            if (this.position[0] == 3 && this.color.equalsIgnoreCase("white")) {
+                max = -1;
+                enPassantPossible = true;
+            } else if (this.position[0] == 4 && this.color.equalsIgnoreCase("black")) {
+                max = +1;
+                enPassantPossible= true;
+            }
+
+            System.out.println(board.lastMoves);
+            Object[] lastMove = board.lastMoves.get(board.lastMoves.size() - 1);
+            Piece piece = (Piece) lastMove[0];
+            int[] startPos = (int[]) lastMove[1];
+            int[] target = piece.position;
+
+            if (enPassantPossible && piece instanceof Pawn && piece.color != this.color && Math.abs(target[0] - startPos[0]) == 2) {
+
+                if (this.position[1] == startPos[1] + 1 || this.position[1] == startPos[1] - 1) {
+
+                    this.enPasssantPossibilities.add(new int[]{this.position[0] + max, target[1]});
+                }
+                System.out.println("enPassant possibilities:");
+                for (int[] move : this.enPasssantPossibilities) {
+                    System.out.println(Arrays.toString(move));
+                }
+
+
+            }
+        }
+    }
+
+
+
 }
 

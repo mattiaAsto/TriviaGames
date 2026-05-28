@@ -25,19 +25,22 @@ public class TEST {
         System.out.println("==========================================");
 
         // 1. Pion Blanc e4
-        playMove(board, 6, 4, 4, 4, "1. Pion Blanc avance (e2 -> e4)");
+        playMove(board, 1, 4, 3, 4, "2. Pion Noir avance (e7 -> e5)");
+        playMove(board, 3, 4, 4, 4, "2. Pion Noir avance (e7 -> e5)");
+
+        playMove(board, 6, 3, 4, 3, "1. Pion Blanc avance (e2 -> e4)");
+
 
         // 2. Pion Noir e5
-        playMove(board, 1, 4, 3, 4, "2. Pion Noir avance (e7 -> e5)");
+        playMove(board, 4, 4, 5, 3, "2. Pion Noir avance (e7 -> e5)");
 
-        playMove(board, 0, 3, 4, 7, "3. dame attack");
-        playMove(board, 7, 6, 5, 5, "3. Cavalier Blanc sort (g1 -> f3)");
-        playMove(board, 7, 5, 5, 3, "3. Fou Blanc sort (g1 -> f3)");
+        playMove(board, 3, 3, 2, 4, "1. Pion Blanc avance (e2 -> e4)");
 
-        board.boardPiecesPositions[7][4].checkPossibilities(board,true);
 
-        //System.out.println();
-        playMove(board, 7, 4, 7, 6, "3. test rook");
+        printBoard(board.boardPiecesPositions);
+
+
+
 
         //System.out.println("print king position: "+ board.whiteKingPos[0]+ board.whiteKingPos[1]);
 

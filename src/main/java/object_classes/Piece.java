@@ -45,18 +45,7 @@ public abstract class Piece {
         }
 
         if(movePossibilities){
-            int[] copyPosition = new int[]{this.position[0], this.position[1]};
-            Object[] saveMove = new Object[]{this, copyPosition, board.boardPiecesPositions[target[0]][target[1]]};
-            board.lastMoves.add(saveMove);
-            if(board.lastMoves.size()>8){
-                board.lastMoves.remove(0);
-            }
-
-            board.boardPiecesPositions[get_y()][get_x()] = null;
-            this.position = new int[]{target[0], target[1]};
-            board.boardPiecesPositions[target[0]][target[1]] = this;
-
-
+            doneMove(board,this, target);
         }else{
             System.out.println("move impossible, check situation");
         }
@@ -137,6 +126,32 @@ public abstract class Piece {
         }
 
         return dangerousPiece;
+    }
+
+    protected static void doneMove(Board board,Piece piece, int[]target){
+        int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
+
+        // eat
+        if(board.boardPiecesPositions[target[0]][target[1]] == null){
+        } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")){
+
+            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+
+        }else if(board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")){
+
+            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+        }
+
+
+        Object[] saveMove = new Object[]{piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]]};
+        board.lastMoves.add(saveMove);
+        if(board.lastMoves.size()>8){
+            board.lastMoves.remove(0);
+        }
+
+        board.boardPiecesPositions[piece.position[0]][piece.position[1]] = null;
+        piece.position = new int[]{target[0], target[1]};
+        board.boardPiecesPositions[target[0]][target[1]] = piece;
     }
 
 

@@ -7,7 +7,7 @@ import java.util.Arrays;
 
 public abstract class Piece {
     public String color;
-    public  int[] position = new int [2];
+    public  int[] position;
     public ArrayList<int[]> possibilities = new ArrayList<>();
 
 
@@ -25,6 +25,13 @@ public abstract class Piece {
     }
     public int get_y(){
         return this.position[0];
+    }
+
+    public void set_x(int x){
+        this.position[1] = x;
+    }
+    public void set_y(int y){
+        this.position[0] = y;
     }
 
     public String getFormattedName(){

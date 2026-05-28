@@ -1,42 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.geometry.Insets?>
 
-<HBox alignment="CENTER" spacing="30.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="game_1.Game_1_Controller" style="-fx-background-color: #2b2b2b;">
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox alignment="CENTER" spacing="30.0" style="-fx-background-color: #2b2b2b;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="game_1.Game_1_Controller">
     <padding>
-        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
     <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
-        <GridPane fx:id="chessBoard" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity"
-                  prefHeight="640.0" prefWidth="640.0"
-                  style="-fx-border-color: black; -fx-border-width: 2px; -fx-background-color: white;">
+        <GridPane fx:id="chessBoard" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="640.0" prefWidth="640.0" style="-fx-border-color: black; -fx-border-width: 2px; -fx-background-color: white;">
         </GridPane>
     </VBox>
 
-    <VBox alignment="TOP_CENTER" spacing="30.0" prefWidth="400.0" minWidth="400.0"
-          style="-fx-background-color: #3c3f41; -fx-padding: 20; -fx-background-radius: 10;">
+    <VBox alignment="TOP_CENTER" minWidth="400.0" prefWidth="400.0" spacing="30.0" style="-fx-background-color: #3c3f41; -fx-padding: 20; -fx-background-radius: 10;">
 
-        <Label fx:id="turnLabel" text="Player Turn: White"
-               style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Label fx:id="turnLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;" text="Player Turn: White" />
 
-        <Label fx:id="checkLabel" text="White is checked"
-               style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Label fx:id="checkLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;" text="White is checked" />
 
-        <VBox spacing="15.0" alignment="CENTER">
-            <Button text="Undo" prefWidth="250.0" prefHeight="50.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" onAction="#handleUndo"/>
-            <Button text="Tie" prefWidth="250.0" prefHeight="50.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" onAction="#handleTie"/>
-            <Button text="Forfeit" prefWidth="250.0" prefHeight="50.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" onAction="#handleForfeit"/>
+        <VBox alignment="CENTER" spacing="15.0">
+            <Button onAction="#handleUndo" prefHeight="50.0" prefWidth="250.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Undo" />
+            <Button onAction="#handleTie" prefHeight="50.0" prefWidth="250.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Tie" />
+            <Button onAction="#handleForfeit" prefHeight="50.0" prefWidth="250.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Forfeit" />
         </VBox>
 
-        <VBox spacing="10.0" VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
-            <Label text="Captured White Pieces (WD)" style="-fx-text-fill: lightgray; -fx-font-size: 16px;"/>
-            <FlowPane fx:id="whiteDeadBox" prefHeight="150.0" style="-fx-background-color: #1e1e1e; -fx-border-color: #555555; -fx-padding: 10;"/>
+        <VBox alignment="CENTER_LEFT" spacing="10.0" VBox.vgrow="ALWAYS">
+            <Label style="-fx-text-fill: lightgray; -fx-font-size: 16px;" text="Captured White Pieces (WD)" />
+            <FlowPane fx:id="whiteDeadBox" prefHeight="150.0" style="-fx-background-color: #1e1e1e; -fx-border-color: #555555; -fx-padding: 10;" />
 
-            <Label text="Captured Black Pieces (BD)" style="-fx-text-fill: lightgray; -fx-font-size: 16px;"/>
-            <FlowPane fx:id="blackDeadBox" prefHeight="150.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #555555; -fx-padding: 10;"/>
+            <Label style="-fx-text-fill: lightgray; -fx-font-size: 16px;" text="Captured Black Pieces (BD)" />
+            <FlowPane fx:id="blackDeadBox" prefHeight="150.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #555555; -fx-padding: 10;" />
         </VBox>
 
     </VBox>

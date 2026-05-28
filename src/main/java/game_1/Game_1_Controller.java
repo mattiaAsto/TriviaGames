@@ -26,11 +26,13 @@ public class Game_1_Controller {
     @FXML private Label turnLabel;
     @FXML private FlowPane whiteDeadBox;
     @FXML private FlowPane blackDeadBox;
+    @FXML private Label checkLabel;
 
     // --- State Variables ---
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
+    private boolean boardFlipped = false;
 
     // white always plays first
     private String lastPlayingColor = "black";
@@ -93,6 +95,18 @@ public class Game_1_Controller {
 
         //resetBoardStyle();
 
+        String colorTurn = (lastPlayingColor.equals("white")) ? "Player turn: Black" : "Player turn: White";
+        turnLabel.setText(colorTurn);
+
+        checkLabel.setText(board.whiteCheck + " " + board.blackCheck);
+
+        if (false){
+            checkLabel.setText("White is checked");
+        }
+        if (false){
+            checkLabel.setText("Black is checked");
+        }
+
         for (int i = 0; i < BOARD_SIZE; i++){
             for (int j = 0; j < BOARD_SIZE; j++){
 
@@ -106,9 +120,6 @@ public class Game_1_Controller {
 
     }
 
-    private void NEWhandleSquareClick(StackPane clickedSquare){
-
-    }
 
 
     /**
@@ -131,7 +142,7 @@ public class Game_1_Controller {
     }
 
     /**
-     *
+     * Handles the user inputs on the board
      */
     private void handleSquareClick(StackPane clickedSquare) {
         // CASE 1: No piece is currently selected, highlight border and possible positions
@@ -146,6 +157,7 @@ public class Game_1_Controller {
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
                 if (selectedPiece.color.equals(lastPlayingColor)){
+                    selectedSquare = null;
                     return;
                 }
 
@@ -154,8 +166,10 @@ public class Game_1_Controller {
 
                 // make the square border green
                 String currentStyle = (String) clickedSquare.getUserData();
-                clickedSquare.setStyle(currentStyle + "-fx-border-color: #00FF00; -fx-border-width: 3px;");
-
+                clickedSquare.setStyle(currentStyle +
+                        "-fx-border-color: #e0e0e0, #00FF00; " +
+                        "-fx-border-width: 1px, 3px; " +
+                        "-fx-border-insets: 0px, 5px;");
 
 
                 ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
@@ -166,7 +180,15 @@ public class Game_1_Controller {
 
                     StackPane squareToHiglight = squares[y_square][x_square];
 
-                    squareToHiglight.setStyle(currentStyle + "-fx-border-color: #00FF00; -fx-border-width: 3px;");
+                    String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
+                            ? "#FFFFFF" : "#808080";
+
+                    squareToHiglight.setStyle(
+                            "-fx-background-color: " + bgColor + "; " +
+                                    "-fx-border-color: #e0e0e0, #00FF00; " +
+                                    "-fx-border-width: 1px, 3px; " +
+                                    "-fx-border-insets: 0px, 5px;"
+                    );
                 }
 
             }
@@ -206,10 +228,41 @@ public class Game_1_Controller {
 
                 if (targetIsAcceptable) {
                     selectedPiece.move(board, target);
+
+                    //flip the board for the player, still in developement
+                    if (false) {
+                        boardFlipped = (boardFlipped) ? false : true;
+                        StackPane[][] newSquares = new StackPane[8][8];
+                        for (int i = 0; i < 8; i++){
+                            for (int j = 0; j < 8; j++){
+                                newSquares[7-j][7-i] = squares[j][i];
+                            }
+                        }
+                    }
+
                     lastPlayingColor = selectedPiece.color;
+
+                    if (!clickedSquare.getChildren().isEmpty()){
+                        ImageView capturedPieceView = (ImageView) clickedSquare.getChildren().get(0);
+                        clickedSquare.getChildren().clear();
+
+                        capturedPieceView.setFitWidth(35);
+                        capturedPieceView.setFitHeight(35);
+
+                        // Route to the correct graveyard based on the image filename
+                        String imageUrl = capturedPieceView.getImage() != null ? capturedPieceView.getImage().getUrl() : "";
+                        if (lastPlayingColor.equals("black")) {
+                            whiteDeadBox.getChildren().add(capturedPieceView);
+                        } else {
+                            blackDeadBox.getChildren().add(capturedPieceView);
+                        }
+                    }
+
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
+
                     selectedSquare = null;
+
                 }else{
                     selectedSquare = null;
                     resetBoardStyle();
@@ -220,14 +273,6 @@ public class Game_1_Controller {
         }
     }
 
-    /**
-     * Restores the original CSS background and border colors for a deselected square.
-     */
-    private void clearSelection() {
-        if (selectedSquare != null) {
-            String baseStyle = (String) selectedSquare.getUserData();
-            selectedSquare.setStyle(baseStyle);
-            selectedSquare = null;
-        }
-    }
+
+
 }

@@ -34,7 +34,7 @@ public class King extends Piece {
                 }
 
                 if(target[1] == 1) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][1], new int[]{this.position[0],2},true);
+                    doneMove(board,board.boardPiecesPositions[target[0]][0], new int[]{this.position[0],3},true);
                 }
 
                 classicMove = false;
@@ -113,7 +113,7 @@ public class King extends Piece {
                 }
 
                 // left castle
-                for(int i = -3 ; i< 0; i++){
+                for(int i = -2 ; i< 0; i++){
                     if (board.boardPiecesPositions[this.position[0]][this.position[1]+i] != null || !checkUnderCheck(board, this.color, new int[] {this.position[0],this.position[1]+i}).isEmpty() ){
                         leftCastle = false;
                         break;
@@ -123,7 +123,7 @@ public class King extends Piece {
 
                 if( leftCastle && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){
 
-                    this.castlePossibilities.add(new int[]{this.position[0],1});
+                    this.castlePossibilities.add(new int[]{this.position[0],2});
                 }
         }
 

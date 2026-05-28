@@ -1,9 +1,14 @@
-{
-  "MattiaAstori":{
-    "wins": 10,
-    "losses": 4,
-    "ties": 3
-  }
-
-
-}
+[
+    {
+        "wins": 0,
+        "ties": 0,
+        "losses": 0,
+        "username": "Orane"
+    },
+    {
+        "wins": 0,
+        "ties": 0,
+        "losses": 0,
+        "username": "Mattia"
+    }
+]

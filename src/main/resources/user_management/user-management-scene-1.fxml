@@ -31,7 +31,7 @@
 
     <HBox spacing="10" alignment="CENTER">
         <Button fx:id="cancelButton"
-                text="Cancel"
+                text="Back to home"
                 styleClass="util-button"
                 prefWidth="120"
                 onAction="#handleCancel"/>

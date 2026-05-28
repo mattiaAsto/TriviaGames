@@ -88,7 +88,6 @@ public class Board {
         Bishop blackBishop1 = new Bishop(boardPiecesPositions, "black", new int[]{0,2});
         Queen blackQueen = new Queen(boardPiecesPositions, "black", new int[]{0,3});
         King blackKing = new King(boardPiecesPositions, "black", new int[]{0,4});
-        blackKingPos = blackKing.position;
         Bishop blackBishop2 = new Bishop(boardPiecesPositions, "black", new int[]{0,5});
         Knight blackKnight2 = new Knight(boardPiecesPositions, "black", new int[]{0,6});
         Rook blackRook2 = new Rook(boardPiecesPositions, "black", new int[]{0,7});

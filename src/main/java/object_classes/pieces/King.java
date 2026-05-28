@@ -24,16 +24,17 @@ public class King extends Piece {
         boolean classicMove = true;
         for (int[] move : this.castlePossibilities) {
             if (Arrays.equals(move, target)) {
-                doneMove(board,this, target);
+                doneMove(board,this, target,true);
 
 
 
                 if(target[1] == 6) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],5});
+
+                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],5}, true);
                 }
 
                 if(target[1] == 1) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],2});
+                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],2},true);
                 }
 
                 classicMove = false;

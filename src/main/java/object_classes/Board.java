@@ -43,10 +43,29 @@ public class Board {
             int[] startPos = (int[]) lastMove[1];
             int[] target = piece.position;
             Piece capturedPiece = (Piece) lastMove[2];
+            String infoMove = (String) lastMove[3];
 
-            board.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
-            piece.position = new int[]{startPos[0], startPos[1]};
-            board.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
+            if(infoMove.equalsIgnoreCase("enPassant")){
+                // position
+                board.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
+                piece.position = new int[]{startPos[0], startPos[1]};
+                board.boardPiecesPositions[target[0]][target[1]] = null;
+
+                board.boardPiecesPositions[capturedPiece.position[0]][capturedPiece.position[1]] = capturedPiece;
+
+
+            } else if (infoMove.equalsIgnoreCase("promotion")) {
+                // normalement c'est bon
+                board.boardPiecesPositions[startPos[0]][startPos[1]] = capturedPiece;
+                capturedPiece.position = new int[]{startPos[0], startPos[1]};
+                board.boardPiecesPositions[target[0]][target[1]] = null;
+
+
+            }else {
+                board.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
+                piece.position = new int[]{startPos[0], startPos[1]};
+                board.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
+            }
         }
     }
 

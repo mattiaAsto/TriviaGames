@@ -29,11 +29,14 @@ public class TEST {
 
         playMove(board, 6, 3, 4, 3, "1. Pion Blanc avance (e2 -> e4)");
 
+        playMove(board, 4, 4, 5, 3, "1. Pion Blanc avance (e2 -> e4)");
+
 
         // 2. Pion Noir e5
-        playMove(board, 4, 4, 5, 3, "2. Pion Noir avance (e7 -> e5)");
 
-        playMove(board, 3, 3, 2, 4, "1. Pion Blanc avance (e2 -> e4)");
+
+
+        board.ReturnMove(board);
 
 
         printBoard(board.boardPiecesPositions);

@@ -22,7 +22,6 @@ public class Board {
     public String blackPlayer;
     public boolean blackCheck = false;
 
-    // saves last 8 moves, 4w, 4b, in the following format: 'getFormattedName__yx'
     public HashMap<Piece, int[]> lastMoves = new HashMap<>();
 
 

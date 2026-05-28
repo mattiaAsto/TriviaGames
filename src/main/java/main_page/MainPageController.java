@@ -2,6 +2,7 @@ package main_page;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 
@@ -9,21 +10,60 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.collections.FXCollections;
 
 import java.awt.event.ActionEvent;
 import java.io.IOException;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import user_management.UserManagementStatistics;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class MainPageController {
 
     @FXML private Label welcomeText;
     @FXML private Button addUserButton;
     @FXML private Button game1Button;
+    @FXML private ComboBox player1ComboBox;
+    @FXML private ComboBox player2ComboBox;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    protected void initialize(){
+        try {
+            String content = new String(Files.readAllBytes(Paths.get("src/main/databases/stats.json")));
+            JSONArray users = new JSONArray(content);
+
+            for (int i = 0; i < users.length(); i++) {
+                String username = users.getJSONObject(i).getString("username");
+                player1ComboBox.getItems().add(username);
+                player2ComboBox.getItems().add(username);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        player1ComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            player2ComboBox.getItems().remove(newVal);
+            if (oldVal != null) {
+                player2ComboBox.getItems().add(oldVal);
+                FXCollections.sort(player1ComboBox.getItems());
+            }
+        });
+
+        player2ComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            player1ComboBox.getItems().remove(newVal);
+            if (oldVal != null) {
+                player1ComboBox.getItems().add(oldVal);
+                FXCollections.sort(player2ComboBox.getItems());
+
+            }
+        });
     }
+
 
     @FXML
     protected void handleAddUser(){
@@ -47,12 +87,35 @@ public class MainPageController {
     }
 
 
-
-
-
     @FXML
     protected void handleShowStats(){
-        System.out.println("handleShowStats");
+
+        String playerSelected = player1ComboBox.getValue().toString();
+
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/user_management/user-management-scene-2.fxml"));
+
+
+        try {
+
+            Stage stage = (Stage) addUserButton.getScene().getWindow();
+            Scene scene = new Scene(fxmlLoader.load());
+
+            UserManagementStatistics ctrler = fxmlLoader.getController();
+            ctrler.setPlayerUsername(playerSelected);
+
+            scene.getStylesheets().add(getClass().getResource("/user_management/style2.css").toExternalForm());
+
+            stage.setScene(scene);
+            stage.setTitle("User stats");
+            stage.setMaximized(false);
+            stage.setMaximized(true);//change to false to have it small version
+
+            stage.show();
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
     }
 
     @FXML

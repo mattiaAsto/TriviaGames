@@ -1,0 +1,74 @@
+#statsTitleLabel {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+.player-name-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e6094;
+}
+
+.stat-card {
+    -fx-background-color: #f0f4f8;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+    -fx-alignment: CENTER;
+    -fx-spacing: 6;
+}
+
+.stat-card-highlight {
+    -fx-background-color: #ddeeff;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+    -fx-alignment: CENTER;
+    -fx-spacing: 6;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6a8faf;
+}
+
+.stat-label-highlight {
+    -fx-font-size: 12px;
+    -fx-text-fill: #2e6094;
+}
+
+.stat-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+
+.util-button {
+     -fx-background-color: #ddeeff;
+     -fx-text-fill: #1a3a5c;
+     -fx-font-size: 14px;
+     -fx-font-weight: bold;
+     -fx-border-color: #5a9fd4;
+     -fx-border-radius: 8;
+     -fx-background-radius: 8;
+     -fx-cursor: hand;
+ }
+
+.util-button:hover {
+    -fx-background-color: #bbd6f0;
+}
+
+.delete-button {
+    -fx-background-color: #fdecea;
+    -fx-text-fill: #922b21;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: #e74c3c;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #f5b7b1;
+}

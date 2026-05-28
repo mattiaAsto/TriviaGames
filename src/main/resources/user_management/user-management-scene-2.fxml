@@ -1,13 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="user_management.UserManagementStatistics"
-            prefHeight="400.0" prefWidth="600.0">
-</AnchorPane>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="user_management.UserManagementStatistics"
+      alignment="CENTER"
+      spacing="20"
+      style="-fx-padding: 40;">
+
+    <Label fx:id="statsTitleLabel" text="📊 Player Statistics"/>
+    <Label fx:id="playerNameLabel" text="" styleClass="player-name-label"/>
+
+    <GridPane fx:id="statsGrid"
+              hgap="12"
+              vgap="12"
+              alignment="CENTER">
+
+        <columnConstraints>
+            <ColumnConstraints minWidth="160" prefWidth="160"/>
+            <ColumnConstraints minWidth="160" prefWidth="160"/>
+        </columnConstraints>
+
+        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Games Played" styleClass="stat-label"/>
+            <Label fx:id="gamesPlayedValue" text="0" styleClass="stat-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Wins" styleClass="stat-label"/>
+            <Label fx:id="winsValue" text="0" styleClass="stat-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="Losses" styleClass="stat-label"/>
+            <Label fx:id="lossesValue" text="0" styleClass="stat-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card-highlight" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="Win Rate" styleClass="stat-label-highlight"/>
+            <Label fx:id="winRateValue" text="0%" styleClass="stat-value"/>
+        </VBox>
+
+    </GridPane>
+
+    <Button fx:id="backButton"
+            text="← Back"
+            styleClass="util-button"
+            prefWidth="160"
+            onAction="#handleBack"/>
+
+    <Button fx:id="deletUserButton"
+            text="delete user"
+            styleClass="delete-button"
+            prefWidth="160"
+            onAction="#handleDelete"/>
+
+</VBox>

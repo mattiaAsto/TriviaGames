@@ -56,12 +56,16 @@ public class Board {
     /**
      * Constructor for the class, calls board initialization by default
      */
-    public Board(){
+    public Board(boolean default_){
 
         whitePlayer = "Marco";
         blackPlayer = "Amaury";
 
-        initializeBoard();
+        if (default_){
+            initializeBoard();
+        }else{
+            System.out.println("Choosing a randon");
+        }
     }
 
     /**

@@ -126,7 +126,7 @@ public class MainPageController {
             Stage stage = (Stage) game1Button.getScene().getWindow();
             Scene scene = new Scene(fxmlLoader.load());
 
-            scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
 
             stage.setScene(scene);
             stage.setTitle("Game 1 scene");

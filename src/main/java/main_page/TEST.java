@@ -16,7 +16,7 @@ public class TEST {
 
     public static void main(String[] args) {
 
-        Board board = new Board();
+        Board board = new Board(true);
         printBoard(board.boardPiecesPositions);
 
         System.out.println("\n==========================================");

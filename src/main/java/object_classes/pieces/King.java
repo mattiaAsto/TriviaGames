@@ -14,6 +14,7 @@ public class King extends Piece {
         super(board,color, position);
         this.castle = true;
 
+
     }
 
     @Override

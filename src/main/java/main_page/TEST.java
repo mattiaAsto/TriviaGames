@@ -16,8 +16,9 @@ public class TEST {
 
     public static void main(String[] args) {
 
-        Board board = new Board();
+        Board board = new Board(true);
         printBoard(board.boardPiecesPositions);
+
 
         System.out.println("\n==========================================");
         System.out.println(" DÉBUT DE LA PARTIE (5 COUPS) ");
@@ -45,7 +46,6 @@ public class TEST {
 
 
         //System.out.println("print king position: "+ board.whiteKingPos[0]+ board.whiteKingPos[1]);
-
 
         /*
         // 3. Cavalier Blanc f3
@@ -75,9 +75,8 @@ public class TEST {
 
 
 
-
-
     }
+
     public static void playMove(Board board, int startY, int startX, int endY, int endX, String desc) {
         System.out.println("\n=== " + desc + " ===");
 

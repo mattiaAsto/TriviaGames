@@ -18,26 +18,24 @@ public class King extends Piece {
 
     @Override
     public void move(Board board, int[] target) {
+        int[] copyPosition;
+        Object[] saveMove;
 
         boolean classicMove = true;
         for (int[] move : this.castlePossibilities) {
             if (Arrays.equals(move, target)) {
+                doneMove(board,this, target);
 
-                board.boardPiecesPositions[this.position[0]][this.position[1]] = null;
-                this.position = new int[]{target[0], target[1]};
-                board.boardPiecesPositions[target[0]][target[1]] = this;
+
 
                 if(target[1] == 6) {
-                    board.boardPiecesPositions[target[0]][7].position = new int[]{target[0], 5};
-                    board.boardPiecesPositions[target[0]][5] = board.boardPiecesPositions[target[0]][7];
-                    board.boardPiecesPositions[target[0]][7] = null;
+                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],5});
                 }
 
                 if(target[1] == 1) {
-                    board.boardPiecesPositions[target[0]][0].position = new int[]{target[0], 2};
-                    board.boardPiecesPositions[target[0]][2] = board.boardPiecesPositions[target[0]][0];
-                    board.boardPiecesPositions[target[0]][0] = null;
+                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],2});
                 }
+
                 classicMove = false;
 
             }
@@ -110,7 +108,6 @@ public class King extends Piece {
                     }
                 }
                 if(rightCastle && board.boardPiecesPositions[this.position[0]][7]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][7].color.equalsIgnoreCase(this.color)){
-
                     this.castlePossibilities.add(new int[]{this.position[0],6});
                 }
 
@@ -124,14 +121,11 @@ public class King extends Piece {
 
 
                 if( leftCastle && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){
-                    System.out.println("hello");
+
                     this.castlePossibilities.add(new int[]{this.position[0],1});
                 }
         }
-        System.out.println("print king possibilities");
-        for (int[] element : castlePossibilities) {
-            System.out.println(Arrays.toString(element));
-        }
+
     }
 
 }

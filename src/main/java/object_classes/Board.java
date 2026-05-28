@@ -27,6 +27,7 @@ public class Board {
 
 
 
+
     // saves last 8 moves, 4w, 4b, in the following format: 'getFormattedName__yx'
     public ArrayList<Object[]> lastMoves = new ArrayList<>();
     /**
@@ -35,7 +36,7 @@ public class Board {
      * @param board: 8×8 array containing all the pieces on the chessboard;
      */
     public static void ReturnMove(Board board){
-        if (board.lastMoves != null) {
+        if (board.lastMoves != null && !board.lastMoves.isEmpty()) {
             Object[] lastMove = board.lastMoves.remove(board.lastMoves.size() - 1);
 
             Piece piece = (Piece) lastMove[0];
@@ -164,17 +165,20 @@ public class Board {
      */
     // regarder si le roi est en échec avant de tester cela
     public static boolean draw(String color, Board board) {
-        for (Piece[] row : board.boardPiecesPositions) {
-            for (Piece piece : row) {
-                if (piece != null && piece.color.equalsIgnoreCase(color)) {
-                    piece.checkPossibilities(board, true);
-                    if (!piece.possibilities.isEmpty()) {
-                        return false;
+        if(color.equalsIgnoreCase("white") && !board.whiteCheck || color.equalsIgnoreCase("black") && !board.blackCheck) {
+            for (Piece[] row : board.boardPiecesPositions) {
+                for (Piece piece : row) {
+                    if (piece != null && piece.color.equalsIgnoreCase(color)) {
+                        piece.checkPossibilities(board, true);
+                        if (!piece.possibilities.isEmpty()) {
+                            return false;
+                        }
                     }
                 }
             }
+            return true;
         }
-        return true;
+        return false;
     }
 
 

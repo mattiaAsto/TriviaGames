@@ -1,4 +1,5 @@
 package object_classes.pieces;
+import object_classes.Board;
 import object_classes.Piece;
 import java.util.ArrayList;
 
@@ -14,10 +15,10 @@ public class Rook extends Piece{
     /**
      * checkPossibilities function is used to find all possible moves for the rook
      */
-    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
+    public void checkPossibilities(Board board, boolean legalCheck) {
         this.possibilities.clear();
 
-        this.possibilities = possibilitiesRook(board,this);
+        this.possibilities = possibilitiesRook(board.boardPiecesPositions,this);
 
         if(legalCheck == true){
             this.possibilities = legalMove(this.possibilities,board,this);

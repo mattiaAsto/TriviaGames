@@ -1,8 +1,6 @@
 package object_classes;
 import object_classes.Board;
-
 import java.lang.reflect.Array;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -20,7 +18,7 @@ public abstract class Piece {
 
     }
 
-    public abstract void checkPossibilities(Piece[][] board,boolean legalCheck);
+    public abstract void checkPossibilities(Board board,boolean legalCheck);
 
     public int get_x(){
         return this.position[1];
@@ -47,10 +45,14 @@ public abstract class Piece {
         }
 
         if(movePossibilities){
+            int[] copyPosition = new int[]{this.position[0], this.position[1]};
+            Object[] saveMove = new Object[]{this, copyPosition, board.boardPiecesPositions[target[0]][target[1]]};
+            board.lastMoves.add(saveMove);
+            if(board.lastMoves.size()>8){
+                board.lastMoves.remove(0);
+            }
 
-            board.lastMoves.put(this, new int[]{get_y(), get_x()});
             board.boardPiecesPositions[get_y()][get_x()] = null;
-
             this.position = new int[]{target[0], target[1]};
             board.boardPiecesPositions[target[0]][target[1]] = this;
 
@@ -63,12 +65,12 @@ public abstract class Piece {
 
 
         // check player check
-        if(checkUnderCheck(board.boardPiecesPositions ,"white")!= null){
+        if(checkUnderCheck(board, "white", board.whiteKingPos)!= null){
             board.whiteCheck = true;
         }else{
             board.whiteCheck = false;
         }
-        if(checkUnderCheck(board.boardPiecesPositions ,"black")!= null){
+        if(checkUnderCheck(board, "black", board.blackKingPos)!= null){
             board.blackCheck = true;
         }else{
             board.blackCheck = false;
@@ -85,33 +87,30 @@ public abstract class Piece {
         }
     }
 
-    private boolean containsTarget(int[] target){
 
-        for (int i = 0; i < possibilities.size(); i++){
-            if (Arrays.equals(possibilities.get(i), target)){
-                return true;
-            }
-        }
-        return false;
-    }
 
-    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Piece[][] board, Piece piece) {
+    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
 
         for (int[] move : possibilities) {
             int originalX = piece.position[1];
             int originalY = piece.position[0];
 
-            board[originalY][originalX] = null;
+            board.boardPiecesPositions[originalY][originalX] = null;
             piece.position = null;
 
-
-            if (checkUnderCheck(board, piece.color).isEmpty()) {
-                returnPossibilities.add(new int[]{move[0], move[1]});
+            if(piece.color.equalsIgnoreCase("white")){
+                if (checkUnderCheck(board, "white", board.whiteKingPos).isEmpty()) {
+                    returnPossibilities.add(new int[]{move[0], move[1]});
+                }
+            }else{
+                if (checkUnderCheck(board, "black", board.blackKingPos).isEmpty()) {
+                    returnPossibilities.add(new int[]{move[0], move[1]});
+            }
             }
 
             piece.position = new int[]{originalY,originalX};
-            board[originalY][originalX] = piece;
+            board.boardPiecesPositions[originalY][originalX] = piece;
 
         }
 
@@ -120,23 +119,11 @@ public abstract class Piece {
 
 
 
-    public static ArrayList<Piece> checkUnderCheck(Piece[][] board, String color) {
+    public static ArrayList<Piece> checkUnderCheck(Board board, String color, int[] kingPosition) {
         ArrayList<Piece> dangerousPiece = new ArrayList<>();
-        int[] kingPosition = null;
 
 
-        for (Piece[] row : board) {
-            for (Piece piece : row) {
-                if (piece != null && piece.getClass().getSimpleName().equalsIgnoreCase("King") && piece.color.equals(color)){
-                    kingPosition = piece.position;
-                }
-            }
-        }
-        if (kingPosition == null){
-            System.out.println("roi introuvable");
-        }
-
-        for (Piece[] row : board) {
+        for (Piece[] row : board.boardPiecesPositions) {
             for (Piece piece : row) {
                 if (piece != null && !piece.color.equals(color)) {
                     piece.checkPossibilities(board,false);
@@ -153,5 +140,14 @@ public abstract class Piece {
     }
 
 
+
+
+
+
+
+
+
+
 }
+
 

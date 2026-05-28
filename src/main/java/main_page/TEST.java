@@ -20,64 +20,58 @@ public class TEST {
         printBoard(board.boardPiecesPositions);
 
         System.out.println("\n==========================================");
-        System.out.println(" DÉBUT DE LA PARTIE TEST (13 COUPS COMPLETS) ");
+        System.out.println(" DÉBUT DE LA PARTIE (5 COUPS) ");
         System.out.println("==========================================");
 
-        // --- COUP 1 ---
-        playMove(board, 6, 4, 4, 4, "1. Pion Blanc e4");
-        playMove(board, 1, 4, 3, 4, "1... Pion Noir e5");
+        // 1. Pion Blanc e4
+        playMove(board, 6, 4, 4, 4, "1. Pion Blanc avance (e2 -> e4)");
 
-        // --- COUP 2 ---
-        playMove(board, 7, 6, 5, 5, "2. Cavalier Blanc f3");
-        playMove(board, 1, 3, 2, 3, "2... Pion Noir d6");
+        // 2. Pion Noir e5
+        playMove(board, 1, 4, 3, 4, "2. Pion Noir avance (e7 -> e5)");
 
-        // --- COUP 3 ---
-        playMove(board, 7, 5, 4, 2, "3. Fou Blanc c4");
-        playMove(board, 0, 2, 4, 6, "3... Fou Noir g4 (Clouage)");
+        playMove(board, 0, 3, 4, 7, "3. dame attack");
+        playMove(board, 7, 6, 5, 5, "3. Cavalier Blanc sort (g1 -> f3)");
+        playMove(board, 7, 5, 5, 3, "3. Fou Blanc sort (g1 -> f3)");
 
-        // --- COUP 4 ---
-        playMove(board, 7, 1, 5, 2, "4. Cavalier Blanc c3");
-        playMove(board, 1, 7, 2, 7, "4... Pion Noir h6");
+        board.boardPiecesPositions[7][4].checkPossibilities(board,true);
 
-        // --- COUP 5 ---
-        playMove(board, 6, 3, 5, 3, "5. Pion Blanc d3");
-        playMove(board, 0, 6, 2, 5, "5... Cavalier Noir f6");
+        //System.out.println();
+        playMove(board, 7, 4, 7, 6, "3. test rook");
 
-        // --- COUP 6 ---
-        playMove(board, 7, 2, 5, 4, "6. Fou Blanc e3");
-        playMove(board, 0, 1, 2, 2, "6... Cavalier Noir c6");
+        //System.out.println("print king position: "+ board.whiteKingPos[0]+ board.whiteKingPos[1]);
 
-        // --- COUP 7 ---
-        playMove(board, 6, 7, 5, 7, "7. Pion Blanc h3 (Attaque le Fou)");
-        playMove(board, 4, 6, 3, 7, "7... Fou Noir h5 (Se replie)");
 
-        // --- COUP 8 ---
-        playMove(board, 6, 6, 4, 6, "8. Pion Blanc g4");
-        playMove(board, 3, 7, 2, 6, "8... Fou Noir g6");
+        /*
+        // 3. Cavalier Blanc f3
+        playMove(board, 7, 6, 5, 5, "3. Cavalier Blanc sort (g1 -> f3)");
 
-        // --- COUP 9 : Les hostilités commencent ---
-        playMove(board, 5, 5, 4, 7, "9. Cavalier Blanc h4");
-        playMove(board, 2, 5, 4, 4, "9... Cavalier Noir prend Pion e4 (Capture)");
+        // 4. Cavalier Noir c6
+        playMove(board, 0, 1, 2, 2, "4. Cavalier Noir sort (b8 -> c6)");
 
-        // --- COUP 10 : Échanges multiples ---
-        playMove(board, 4, 7, 2, 6, "10. Cavalier Blanc prend Fou g6 (Capture)");
-        playMove(board, 4, 4, 5, 2, "10... Cavalier Noir prend Cavalier c3 (Capture)");
+        // 5. CAPTURE : Le Cavalier Blanc attaque le Pion Noir !
+        playMove(board, 5, 5, 3, 4, "5. CAPTURE : Cavalier Blanc mange Pion Noir (f3 -> e5)");
 
-        // --- COUP 11 : Préparation du mat ---
-        playMove(board, 7, 3, 5, 5, "11. Reine Blanche f3 (Menace Mat sur f7)");
-        playMove(board, 2, 3, 3, 3, "11... Pion Noir d5 (Bloque la diagonale)");
 
-        // --- COUP 12 : Chaos sur le plateau ---
-        playMove(board, 2, 6, 0, 7, "12. Cavalier Blanc prend Tour h8 (Capture)");
-        playMove(board, 3, 3, 4, 2, "12... Pion Noir prend Fou c4 (Capture)");
+        System.out.println("\n==========================================");
+        System.out.println(" ⏪ TEST DU RETOUR EN ARRIÈRE (CTRL+Z) ⏪ ");
+        System.out.println("==========================================");
 
-        // --- COUP 13 : Le Mat ---
-        playMove(board, 5, 5, 1, 5, "13. Reine Blanche prend f7 -> ÉCHEC ET MAT !");
+        // On annule le coup n°5
+        board.ReturnMove(board);
+        board.ReturnMove(board);
+        board.ReturnMove(board);
+        board.ReturnMove(board);
+
+         */
+
+        // On affiche le plateau pour vérifier la magie
+        //printBoard(board.boardPiecesPositions);
+
+
+
+
+
     }
-
-    /**
-     * Fonction Helper pour automatiser les tests de mouvements.
-     */
     public static void playMove(Board board, int startY, int startX, int endY, int endX, String desc) {
         System.out.println("\n=== " + desc + " ===");
 
@@ -88,10 +82,12 @@ public class TEST {
             return;
         }
 
-        piece.checkPossibilities(board.boardPiecesPositions, true);
+        piece.checkPossibilities(board, true);
         piece.move(board, new int[]{endY, endX});
         printBoard(board.boardPiecesPositions);
     }
+
+
 
     public static void printBoard(Piece[][] board) {
 

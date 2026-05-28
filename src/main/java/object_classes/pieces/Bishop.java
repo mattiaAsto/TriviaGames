@@ -1,4 +1,5 @@
 package object_classes.pieces;
+import object_classes.Board;
 import object_classes.Piece;
 import java.util.ArrayList;
 
@@ -16,10 +17,10 @@ public class Bishop extends Piece {
     /**
      * checkPossibilities function is used to find all possible moves for the Bishop
      */
-    public void checkPossibilities(Piece[][] board,boolean legalCheck) {
+    public void checkPossibilities(Board board, boolean legalCheck) {
         this.possibilities.clear();
 
-        this.possibilities.addAll(possibilitiesBishop(board,this));
+        this.possibilities.addAll(possibilitiesBishop(board.boardPiecesPositions,this));
 
         // legalCheck allows you to test a chess move
         if(legalCheck == true){
@@ -29,7 +30,7 @@ public class Bishop extends Piece {
 
     /**
      * static and  protected methode  so that it can be used by the queen.
-     * @param board : 8×8 array containing all the pieces on the chessboard; see board
+     * @param board : 8×8 array containing all the pieces on the chessboard
      * @param piece : contains piece : color, position ...
      * @return : return an Arraylist with the possibilities move of the piece
      */

@@ -92,9 +92,9 @@ public class Pawn extends Piece {
         }
 
         if(legalCheck == true){
-            this.possibilities = legalMove(this.possibilities,board,this);
             enPassant(board);
             this.possibilities.addAll(this.enPasssantPossibilities);
+            this.possibilities = legalMove(this.possibilities,board,this);
         }
     }
 

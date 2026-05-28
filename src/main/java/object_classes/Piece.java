@@ -73,8 +73,51 @@ public abstract class Piece {
             System.out.println(java.util.Arrays.toString(possibilities.get(i)));
         }
     }
+    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
+        ArrayList<int[]> returnPossibilities = new ArrayList<>();
+
+        int originalY = piece.position[0];
+        int originalX = piece.position[1];
+
+        // On vérifie le nom de la classe au lieu d'utiliser instanceof
+        boolean isKing = piece.getClass().getSimpleName().equals("King");
+
+        for (int[] move : possibilities) {
+            int targetY = move[0];
+            int targetX = move[1];
+
+            // 1. Sauvegarde de la pièce éventuellement mangée
+            Piece capturedPiece = board.boardPiecesPositions[targetY][targetX];
+
+            // 2. Déplacement virtuel (la simulation)
+            board.boardPiecesPositions[originalY][originalX] = null;
+            board.boardPiecesPositions[targetY][targetX] = piece;
+            piece.position = new int[]{targetY, targetX};
+
+            
+            int[] kingPosToCheck;
+            if (isKing) {
+
+                kingPosToCheck = new int[]{targetY, targetX};
+            } else {
+
+                kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
+            }
 
 
+            if (checkUnderCheck(board, piece.color, kingPosToCheck).isEmpty()) {
+                returnPossibilities.add(new int[]{targetY, targetX});
+            }
+
+            piece.position = new int[]{originalY, originalX};
+            board.boardPiecesPositions[originalY][originalX] = piece;
+            board.boardPiecesPositions[targetY][targetX] = capturedPiece;
+        }
+
+        return returnPossibilities;
+    }
+
+/*
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
 
@@ -102,6 +145,8 @@ public abstract class Piece {
 
         return returnPossibilities;
     }
+
+ */
 
 
     public static ArrayList<Piece> checkUnderCheck(Board board, String color, int[] kingPosition) {

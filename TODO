@@ -7,16 +7,23 @@ Write DONE before a task but don't erase it !! ( DONE - Create bla bla bla )
 **********  MATTIA  **********
  - Commentaire javadoc sur les classes dans main_page
  - Structure classe Piece
+ - Javadoc Player and Board
 
 **********  MARCO  ***********
  - Commentaire javadoc sur les classes dans game_1
- - Structure classe Player
 
 
 
 **********  MAURICIO  ********
  - Commentaire javadoc sur les classes dans game_2
  - Structure classe Board
+ - Javadoc Piece and all pieces
+ - rook
+ - prise en passant ….
+ - promotion pièce
+ - return fonction : ok
+-  pat fonction : ok !! regarder si pate que si pas en échec
+-  echec et mat
 
 
 

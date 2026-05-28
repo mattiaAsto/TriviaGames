@@ -1,30 +1,39 @@
 package object_classes.pieces;
-
+import object_classes.Board;
 import object_classes.Piece;
-
 import java.util.ArrayList;
 
-
+/**
+ * rook: managing the rook's possible moves
+ */
 public class Rook extends Piece{
 
-
     public Rook(Piece[][] board,String color, int[]position){
-
         super(board,color,position);
     }
 
-    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
+    /**
+     * checkPossibilities function is used to find all possible moves for the rook
+     */
+    public void checkPossibilities(Board board, boolean legalCheck) {
         this.possibilities.clear();
-        this.possibilities = possibilitiesRook(board,this);
+
+        this.possibilities = possibilitiesRook(board.boardPiecesPositions,this);
+
         if(legalCheck == true){
             this.possibilities = legalMove(this.possibilities,board,this);
         }
-
-
     }
 
+    /**
+     * static and  protected methode  so that it can be used by the queen.
+     * @param board : 8×8 array containing all the pieces on the chessboard; see board
+     * @param piece : contains piece : color, position ...
+     * @return : return an Arraylist with the possibilities move of the piece
+     */
     protected static ArrayList<int[]> possibilitiesRook(Piece [][] board, Piece piece){
         ArrayList<int[]> possibilities = new ArrayList<>();
+
         //same colum +
         for(int i = piece.position[0] +1; i<8;i++){
             if(board[i][piece.position[1]] == null){
@@ -76,8 +85,6 @@ public class Rook extends Piece{
 
         return possibilities;
     }
-
-
 }
 
 

@@ -1,8 +1,8 @@
 {
-  "Mattia Astori":{
-    "id": 1,
+  "MattiaAstori":{
     "wins": 10,
-    "losses": 4
+    "losses": 4,
+    "ties": 3
   }
 
 

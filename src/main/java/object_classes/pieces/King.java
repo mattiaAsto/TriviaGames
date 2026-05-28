@@ -114,12 +114,16 @@ public class King extends Piece {
                 }
 
                 // left castle
-                for(int i = -2 ; i< 0; i++){
-                    if (board.boardPiecesPositions[this.position[0]][this.position[1]+i] != null || !checkUnderCheck(board, this.color, new int[] {this.position[0],this.position[1]+i}).isEmpty() ){
+            if(board.boardPiecesPositions[this.position[0]][2]== null) {
+                for (int i = -2; i < 0; i++) {
+                    if (board.boardPiecesPositions[this.position[0]][this.position[1] + i] != null || !checkUnderCheck(board, this.color, new int[]{this.position[0], this.position[1] + i}).isEmpty()) {
                         leftCastle = false;
                         break;
                     }
                 }
+            }else{
+                leftCastle = false;
+            }
 
 
                 if( leftCastle && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){

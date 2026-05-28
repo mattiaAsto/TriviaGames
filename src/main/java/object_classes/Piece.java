@@ -8,7 +8,6 @@ import java.util.Arrays;
 public abstract class Piece {
     public String color;
     public int[] position = new int[2];
-    public  int[] position;
     public ArrayList<int[]> possibilities = new ArrayList<>();
 
 

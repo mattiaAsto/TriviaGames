@@ -107,11 +107,8 @@ public class Game_1_Controller {
             for (int j = 0; j < BOARD_SIZE; j++){
 
                 if (piecesPositions[i][j] != null){
-                    System.out.print("Piece ");
-                    addPieceToSquare(i, j, piecesPositions[i][j].getFormattedName());
-                }else{
-                    System.out.print("nopiece ");
-
+                    String imagePath = piecesPositions[i][j].getFormattedName() + ".png";
+                    addPieceToSquare(i, j, imagePath);
                 }
 
             }

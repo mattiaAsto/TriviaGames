@@ -1,4 +1,5 @@
 package object_classes.pieces;
+import object_classes.Board;
 import object_classes.Piece;
 
 /**
@@ -15,7 +16,7 @@ public class Pawn extends Piece {
      * @param board : 8×8 array containing all the pieces on the chessboard;
      * @param legalCheck: legalCheck allows you to test a chess move
      */
-    public void checkPossibilities(Piece [][] board,boolean legalCheck) {
+    public void checkPossibilities(Board board, boolean legalCheck) {
         this.possibilities.clear();
 
         // handles cases involving white and black pieces
@@ -35,8 +36,8 @@ public class Pawn extends Piece {
 
 
         //pawn avanced
-        if(board[this.position[0] + min ][this.position[1]] == null){
-            if( this.position[0] == init && board[this.position[0]+ max][this.position[1]] == null ){
+        if(board.boardPiecesPositions[this.position[0] + min ][this.position[1]] == null){
+            if( this.position[0] == init && board.boardPiecesPositions[this.position[0]+ max][this.position[1]] == null ){
                 this.possibilities.add(new int[]{this.position[0] + min, this.position[1]});
                 this.possibilities.add(new int[]{this.position[0] + max, this.position[1]});
             }else{
@@ -45,12 +46,12 @@ public class Pawn extends Piece {
         }
 
         // right case
-        if(this.position[1] != 7 && board[this.position[0]+min ][this.position[1]+1] != null && board[this.position[0]+min][this.position[1]+1].color != this.color  ){
+        if(this.position[1] != 7 && board.boardPiecesPositions[this.position[0]+min ][this.position[1]+1] != null && board.boardPiecesPositions[this.position[0]+min][this.position[1]+1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]+1});
         }
 
         // left case
-        if(this.position[1] != 0 && board[this.position[0]+min][this.position[1]-1] != null && board[this.position[0]+min][this.position[1]-1].color != this.color  ){
+        if(this.position[1] != 0 && board.boardPiecesPositions[this.position[0]+min][this.position[1]-1] != null && board.boardPiecesPositions[this.position[0]+min][this.position[1]-1].color != this.color  ){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
         }
 

@@ -87,6 +87,7 @@ public class Board {
         Bishop blackBishop1 = new Bishop(boardPiecesPositions, "black", new int[]{0,2});
         Queen blackQueen = new Queen(boardPiecesPositions, "black", new int[]{0,3});
         King blackKing = new King(boardPiecesPositions, "black", new int[]{0,4});
+        blackKingPos = blackKing.position;
         Bishop blackBishop2 = new Bishop(boardPiecesPositions, "black", new int[]{0,5});
         Knight blackKnight2 = new Knight(boardPiecesPositions, "black", new int[]{0,6});
         Rook blackRook2 = new Rook(boardPiecesPositions, "black", new int[]{0,7});
@@ -114,6 +115,7 @@ public class Board {
         Bishop whiteBishop1 = new Bishop(boardPiecesPositions, "white", new int[]{7,2});
         Queen whiteQueen = new Queen(boardPiecesPositions, "white", new int[]{7,3});
         King whiteKing = new King(boardPiecesPositions, "white", new int[]{7,4});
+        whiteKingPos = whiteKing.position;
         Bishop whiteBishop2 = new Bishop(boardPiecesPositions, "white", new int[]{7,5});
         Knight whiteKnight2 = new Knight(boardPiecesPositions, "white", new int[]{7,6});
         Rook whiteRook2 = new Rook(boardPiecesPositions, "white", new int[]{7,7});
@@ -140,7 +142,7 @@ public class Board {
     }
 
     /**
-     * Herlper for endGame
+     * Helper for endGame
      * @return true if the king is dead
      */
     private static boolean kingDead(String color){
@@ -165,7 +167,7 @@ public class Board {
         for (Piece[] row : board.boardPiecesPositions) {
             for (Piece piece : row) {
                 if (piece != null && piece.color.equalsIgnoreCase(color)) {
-                    piece.checkPossibilities(board.boardPiecesPositions, true);
+                    piece.checkPossibilities(board, true);
                     if (!piece.possibilities.isEmpty()) {
                         return false;
                     }

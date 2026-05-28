@@ -29,6 +29,19 @@ public class TEST {
         // 2. Pion Noir e5
         playMove(board, 1, 4, 3, 4, "2. Pion Noir avance (e7 -> e5)");
 
+        playMove(board, 0, 3, 4, 7, "3. dame attack");
+        playMove(board, 7, 6, 5, 5, "3. Cavalier Blanc sort (g1 -> f3)");
+        playMove(board, 7, 5, 5, 3, "3. Fou Blanc sort (g1 -> f3)");
+
+        board.boardPiecesPositions[7][4].checkPossibilities(board,true);
+
+        //System.out.println();
+        playMove(board, 7, 4, 7, 6, "3. test rook");
+
+        //System.out.println("print king position: "+ board.whiteKingPos[0]+ board.whiteKingPos[1]);
+
+
+        /*
         // 3. Cavalier Blanc f3
         playMove(board, 7, 6, 5, 5, "3. Cavalier Blanc sort (g1 -> f3)");
 
@@ -49,8 +62,10 @@ public class TEST {
         board.ReturnMove(board);
         board.ReturnMove(board);
 
+         */
+
         // On affiche le plateau pour vérifier la magie
-        printBoard(board.boardPiecesPositions);
+        //printBoard(board.boardPiecesPositions);
 
 
 
@@ -67,7 +82,7 @@ public class TEST {
             return;
         }
 
-        piece.checkPossibilities(board.boardPiecesPositions, true);
+        piece.checkPossibilities(board, true);
         piece.move(board, new int[]{endY, endX});
         printBoard(board.boardPiecesPositions);
     }

@@ -34,7 +34,7 @@ public class King extends Piece {
                 }
 
                 if(target[1] == 1) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],2},true);
+                    doneMove(board,board.boardPiecesPositions[target[0]][1], new int[]{this.position[0],2},true);
                 }
 
                 classicMove = false;

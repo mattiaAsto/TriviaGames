@@ -1,6 +1,5 @@
 package game_1;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
@@ -8,30 +7,13 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Objects;
-
-import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import javafx.collections.FXCollections;
-
-import java.io.IOException;
 
 import object_classes.Board;
 import object_classes.Piece;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import user_management.UserManagementStatistics;
-
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
 /**
  * Controller class for the JavaFX Chess Game.
@@ -50,12 +32,15 @@ public class Game_1_Controller {
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
 
+    // white always plays first
+    private String lastPlayingColor = "black";
+
     Board board = new Board(true);
 
     @FXML
     public void initialize() {
 
-        createBoard();
+        resetBoardStyle();
 
         renderBoard(board.boardPiecesPositions);
 
@@ -75,7 +60,7 @@ public class Game_1_Controller {
     /**
      * Dynamically generates the 64 chessboard squares and adds them to the FXML GridPane.
      */
-    private void createBoard() {
+    private void resetBoardStyle() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
                 StackPane square = new StackPane();
@@ -100,8 +85,13 @@ public class Game_1_Controller {
         }
     }
 
+    /**
+     * Method to render the pieces on the board
+     * @param piecesPositions 2d table with the positions
+     */
     private void renderBoard(Piece [][] piecesPositions){
 
+        //resetBoardStyle();
 
         for (int i = 0; i < BOARD_SIZE; i++){
             for (int j = 0; j < BOARD_SIZE; j++){
@@ -112,35 +102,13 @@ public class Game_1_Controller {
                 }
 
             }
-            System.out.println("\n");
         }
 
     }
 
-    private void handleSquareClick(StackPane clickedSquare){
-        String y;
+    private void NEWhandleSquareClick(StackPane clickedSquare){
+
     }
-
-
-
-    /**
-     * Visually places the 32 standard chess pieces in their correct starting positions.
-     */
-    /*
-    private void setupFullBoardUI() {
-        String[] backRank = {"rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"};
-
-        for (int col = 0; col < BOARD_SIZE; col++) {
-            // --- BLACK PIECES (Top) ---
-            addPieceToSquare(0, col, "black_" + backRank[col] + ".png"); // Row 0
-            addPieceToSquare(1, col, "black_pawn.png");                 // Row 1
-
-            // --- WHITE PIECES (Bottom) ---
-            addPieceToSquare(6, col, "white_pawn.png");                 // Row 6
-            addPieceToSquare(7, col, "white_" + backRank[col] + ".png"); // Row 7
-        }
-    }
-    */
 
 
     /**
@@ -163,52 +131,92 @@ public class Game_1_Controller {
     }
 
     /**
-     * Core UI logic for user interaction (select, move, capture).
+     *
      */
-    private void oldhandleSquareClick(StackPane clickedSquare) {
-
-        // CASE 1: No piece is currently selected
+    private void handleSquareClick(StackPane clickedSquare) {
+        // CASE 1: No piece is currently selected, highlight border and possible positions
         if (selectedSquare == null) {
+            System.out.println("First selection");
             if (!clickedSquare.getChildren().isEmpty()) {
+
                 selectedSquare = clickedSquare;
+
+                int y = GridPane.getRowIndex(clickedSquare);
+                int x = GridPane.getColumnIndex(clickedSquare);
+
+                Piece selectedPiece = board.getPceFromPosition(y, x);
+                if (selectedPiece.color.equals(lastPlayingColor)){
+                    return;
+                }
+
+
+                selectedPiece.checkPossibilities(board, true);
+
+                // make the square border green
                 String currentStyle = (String) clickedSquare.getUserData();
                 clickedSquare.setStyle(currentStyle + "-fx-border-color: #00FF00; -fx-border-width: 3px;");
+
+
+
+                ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
+
+                for (int i = 0; i < piecePossibilities.size(); i++){
+                    int y_square = piecePossibilities.get(i)[0];
+                    int x_square = piecePossibilities.get(i)[1];
+
+                    StackPane squareToHiglight = squares[y_square][x_square];
+
+                    squareToHiglight.setStyle(currentStyle + "-fx-border-color: #00FF00; -fx-border-width: 3px;");
+                }
+
             }
         }
         // CASE 2: A piece is already selected
         else {
             // Action A: Cancel selection
             if (clickedSquare == selectedSquare) {
-                clearSelection();
+                selectedSquare = null;
+                resetBoardStyle();
+                renderBoard(board.boardPiecesPositions);
+
             }
             // Action B: Move / Capture
             else {
-                ImageView pieceToMove = (ImageView) selectedSquare.getChildren().get(0);
 
-                // --- CAPTURE LOGIC (THE GRAVEYARD) ---
-                if (!clickedSquare.getChildren().isEmpty()) {
+                int y_target = GridPane.getRowIndex(clickedSquare);
+                int x_target = GridPane.getColumnIndex(clickedSquare);
 
-                    ImageView capturedPieceView = (ImageView) clickedSquare.getChildren().get(0);
-                    clickedSquare.getChildren().clear();
+                int[] target = new int[]{y_target, x_target};
 
-                    capturedPieceView.setFitWidth(35);
-                    capturedPieceView.setFitHeight(35);
+                int y = GridPane.getRowIndex(selectedSquare);
+                int x = GridPane.getColumnIndex(selectedSquare);
 
-                    // Route to the correct graveyard based on the image filename
-                    String imageUrl = capturedPieceView.getImage() != null ? capturedPieceView.getImage().getUrl() : "";
-                    if (imageUrl != null && imageUrl.toLowerCase().contains("white")) {
-                        whiteDeadBox.getChildren().add(capturedPieceView);
-                    } else {
-                        blackDeadBox.getChildren().add(capturedPieceView);
+                Piece selectedPiece = board.getPceFromPosition(y, x);
+
+                selectedPiece.checkPossibilities(board, true);
+
+                ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
+
+                boolean targetIsAcceptable = false;
+                for (int i = 0; i < piecePossibilities.size(); i++){
+                    if (Arrays.equals(target, piecePossibilities.get(i))){
+                        targetIsAcceptable = true;
                     }
                 }
 
-                // --- MOVE LOGIC ---
-                selectedSquare.getChildren().remove(pieceToMove);
-                clickedSquare.getChildren().add(pieceToMove);
-
-                clearSelection();
+                if (targetIsAcceptable) {
+                    selectedPiece.move(board, target);
+                    lastPlayingColor = selectedPiece.color;
+                    resetBoardStyle();
+                    renderBoard(board.boardPiecesPositions);
+                    selectedSquare = null;
+                }else{
+                    selectedSquare = null;
+                    resetBoardStyle();
+                    renderBoard(board.boardPiecesPositions);
+                }
             }
+
         }
     }
 

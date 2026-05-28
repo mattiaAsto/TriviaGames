@@ -14,6 +14,7 @@ public class King extends Piece {
         super(board,color, position);
         this.castle = true;
 
+
     }
 
     @Override
@@ -24,16 +25,17 @@ public class King extends Piece {
         boolean classicMove = true;
         for (int[] move : this.castlePossibilities) {
             if (Arrays.equals(move, target)) {
-                doneMove(board,this, target);
+                doneMove(board,this, target,true);
 
 
 
                 if(target[1] == 6) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],5});
+
+                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],5}, true);
                 }
 
-                if(target[1] == 1) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],2});
+                if(target[1] == 2) {
+                    doneMove(board,board.boardPiecesPositions[target[0]][0], new int[]{this.position[0],3},true);
                 }
 
                 classicMove = false;
@@ -112,7 +114,7 @@ public class King extends Piece {
                 }
 
                 // left castle
-                for(int i = -3 ; i< 0; i++){
+                for(int i = -2 ; i< 0; i++){
                     if (board.boardPiecesPositions[this.position[0]][this.position[1]+i] != null || !checkUnderCheck(board, this.color, new int[] {this.position[0],this.position[1]+i}).isEmpty() ){
                         leftCastle = false;
                         break;
@@ -122,7 +124,7 @@ public class King extends Piece {
 
                 if( leftCastle && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){
 
-                    this.castlePossibilities.add(new int[]{this.position[0],1});
+                    this.castlePossibilities.add(new int[]{this.position[0],2});
                 }
         }
 

@@ -43,10 +43,29 @@ public class Board {
             int[] startPos = (int[]) lastMove[1];
             int[] target = piece.position;
             Piece capturedPiece = (Piece) lastMove[2];
+            String infoMove = (String) lastMove[3];
 
-            board.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
-            piece.position = new int[]{startPos[0], startPos[1]};
-            board.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
+            if(infoMove.equalsIgnoreCase("enPassant")){
+                // position
+                board.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
+                piece.position = new int[]{startPos[0], startPos[1]};
+                board.boardPiecesPositions[target[0]][target[1]] = null;
+
+                board.boardPiecesPositions[capturedPiece.position[0]][capturedPiece.position[1]] = capturedPiece;
+
+
+            } else if (infoMove.equalsIgnoreCase("promotion")) {
+                // normalement c'est bon
+                board.boardPiecesPositions[startPos[0]][startPos[1]] = capturedPiece;
+                capturedPiece.position = new int[]{startPos[0], startPos[1]};
+                board.boardPiecesPositions[target[0]][target[1]] = null;
+
+
+            }else {
+                board.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
+                piece.position = new int[]{startPos[0], startPos[1]};
+                board.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
+            }
         }
     }
 
@@ -92,6 +111,7 @@ public class Board {
         Bishop blackBishop1 = new Bishop(boardPiecesPositions, "black", new int[]{0,2});
         Queen blackQueen = new Queen(boardPiecesPositions, "black", new int[]{0,3});
         King blackKing = new King(boardPiecesPositions, "black", new int[]{0,4});
+        blackKingPos = blackKing.position;
         Bishop blackBishop2 = new Bishop(boardPiecesPositions, "black", new int[]{0,5});
         Knight blackKnight2 = new Knight(boardPiecesPositions, "black", new int[]{0,6});
         Rook blackRook2 = new Rook(boardPiecesPositions, "black", new int[]{0,7});

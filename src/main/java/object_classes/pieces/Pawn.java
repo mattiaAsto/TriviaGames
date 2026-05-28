@@ -23,18 +23,21 @@ public class Pawn extends Piece {
         boolean classicMove = true;
         for (int[] move : this.enPasssantPossibilities) {
             if (Arrays.equals(move, target)) {
-                if(board.boardPiecesPositions[this.position[0]][target[1]].color.equalsIgnoreCase("white")){
-                    board.whiteEatenPieces.add(board.boardPiecesPositions[this.position[0]][target[1]]);
-                }else{
-                    board.blackEatenPieces.add(board.boardPiecesPositions[this.position[0]][target[1]]);
+                int eatRow = this.position[0];
+
+                if (board.boardPiecesPositions[eatRow][target[1]].color.equalsIgnoreCase("white")) {
+                    board.whiteEatenPieces.add(board.boardPiecesPositions[eatRow][target[1]]);
+                } else {
+                    board.blackEatenPieces.add(board.boardPiecesPositions[eatRow][target[1]]);
                 }
 
-                board.boardPiecesPositions[this.position[0]][target[1]] = null;
+                saveMove(board, this, target, board.boardPiecesPositions[eatRow][target[1]], "enPassant");
+                doneMove(board, this, target, false);
 
-                doneMove(board,this, target);
+                board.boardPiecesPositions[eatRow][target[1]] = null;
 
                 classicMove = false;
-
+                break;
             }
         }
 
@@ -89,9 +92,9 @@ public class Pawn extends Piece {
         }
 
         if(legalCheck == true){
-            this.possibilities = legalMove(this.possibilities,board,this);
             enPassant(board);
             this.possibilities.addAll(this.enPasssantPossibilities);
+            this.possibilities = legalMove(this.possibilities,board,this);
         }
     }
 
@@ -112,7 +115,7 @@ public class Pawn extends Piece {
                 enPassantPossible= true;
             }
 
-            System.out.println(board.lastMoves);
+
             Object[] lastMove = board.lastMoves.get(board.lastMoves.size() - 1);
             Piece piece = (Piece) lastMove[0];
             int[] startPos = (int[]) lastMove[1];
@@ -124,6 +127,7 @@ public class Pawn extends Piece {
 
                     this.enPasssantPossibilities.add(new int[]{this.position[0] + max, target[1]});
                 }
+
                 System.out.println("enPassant possibilities:");
                 for (int[] move : this.enPasssantPossibilities) {
                     System.out.println(Arrays.toString(move));

@@ -8,12 +8,16 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 
 import object_classes.Board;
 import object_classes.Piece;
+import org.json.JSONObject;
 
 /**
  * Controller class for the JavaFX Chess Game.
@@ -35,6 +39,9 @@ public class Game_1_Controller {
     private StackPane selectedSquare = null;
     private boolean boardFlipped = false;
 
+    private boolean useHelpPossibilities = true;
+    private JSONObject jsonSettings = new JSONObject();
+
     // white always plays first
     private String lastPlayingColor = "black";
 
@@ -42,6 +49,18 @@ public class Game_1_Controller {
 
     @FXML
     public void initialize() {
+
+        try {
+            String content = new String(
+                    Files.readAllBytes(
+                            Paths.get("src/main/databases/settings.json")));
+            jsonSettings = new JSONObject(content);
+
+        }catch (IOException e){
+            e.getStackTrace();
+        }
+
+        useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
 
         resetBoardStyle();
 
@@ -54,6 +73,7 @@ public class Game_1_Controller {
         lastPlayingColor = board.undoMove();
         resetBoardStyle();
         renderBoard(board.boardPiecesPositions);
+        populateGraveyard();
     }
 
     @FXML
@@ -130,6 +150,7 @@ public class Game_1_Controller {
             }
         }
 
+        populateGraveyard();
     }
 
 
@@ -147,6 +168,11 @@ public class Game_1_Controller {
             Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + imageName)));
             pieceView.setImage(img);
 
+            if (jsonSettings.getBoolean("tabletMode") && imageName.contains("b_")){
+                pieceView.setRotate(180);
+            }
+
+
             squares[row][col].getChildren().add(pieceView);
         } catch (Exception e) {
             System.out.println("Image not found: pictures/" + imageName);
@@ -159,7 +185,6 @@ public class Game_1_Controller {
     private void handleSquareClick(StackPane clickedSquare) {
         // CASE 1: No piece is currently selected, highlight border and possible positions
         if (selectedSquare == null) {
-            System.out.println("First selection");
             if (!clickedSquare.getChildren().isEmpty()) {
 
                 selectedSquare = clickedSquare;
@@ -186,23 +211,26 @@ public class Game_1_Controller {
 
                 ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
 
-                for (int i = 0; i < piecePossibilities.size(); i++){
-                    int y_square = piecePossibilities.get(i)[0];
-                    int x_square = piecePossibilities.get(i)[1];
+                // higlight possible target locations for the piece
+                if (useHelpPossibilities){
+                    for (int i = 0; i < piecePossibilities.size(); i++){
+                        int y_square = piecePossibilities.get(i)[0];
+                        int x_square = piecePossibilities.get(i)[1];
 
-                    StackPane squareToHiglight = squares[y_square][x_square];
+                        StackPane squareToHiglight = squares[y_square][x_square];
 
-                    String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
-                            ? "#FFFFFF" : "#808080";
+                        String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
+                                ? "#FFFFFF" : "#808080";
 
-                    squareToHiglight.setStyle(
-                            "-fx-background-color: " + bgColor + "; " +
-                                    "-fx-border-color: #e0e0e0, #00FF00; " +
-                                    "-fx-border-width: 1px, 3px; " +
-                                    "-fx-border-insets: 0px, 5px;"
-                    );
+                        squareToHiglight.setStyle(
+                                "-fx-background-color: " + bgColor + "; " +
+                                        "-fx-border-color: #e0e0e0, #00FF00; " +
+                                        "-fx-border-width: 1px, 3px; " +
+                                        "-fx-border-insets: 0px, 5px;"
+                        );
+                    }
+
                 }
-
             }
         }
         // CASE 2: A piece is already selected
@@ -254,22 +282,6 @@ public class Game_1_Controller {
 
                     lastPlayingColor = selectedPiece.color;
 
-                    if (!clickedSquare.getChildren().isEmpty()){
-                        ImageView capturedPieceView = (ImageView) clickedSquare.getChildren().get(0);
-                        clickedSquare.getChildren().clear();
-
-                        capturedPieceView.setFitWidth(35);
-                        capturedPieceView.setFitHeight(35);
-
-                        // Route to the correct graveyard based on the image filename
-                        String imageUrl = capturedPieceView.getImage() != null ? capturedPieceView.getImage().getUrl() : "";
-                        if (lastPlayingColor.equals("black")) {
-                            whiteDeadBox.getChildren().add(capturedPieceView);
-                        } else {
-                            blackDeadBox.getChildren().add(capturedPieceView);
-                        }
-                    }
-
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
 
@@ -283,6 +295,53 @@ public class Game_1_Controller {
             }
 
         }
+    }
+
+    private void populateGraveyard(){
+
+        whiteDeadBox.getChildren().clear();
+        blackDeadBox.getChildren().clear();
+
+        ArrayList<Piece> blackEatenPieces  = board.blackEatenPieces;
+        ArrayList<Piece> whiteEatenPieces  = board.whiteEatenPieces;
+
+        if (!blackEatenPieces.isEmpty()){
+            for (int i = 0; i < blackEatenPieces.size();i++) {
+                Piece piece = blackEatenPieces.get(i);
+
+
+                ImageView pieceView = new ImageView();
+                pieceView.setFitWidth(60);
+                pieceView.setFitHeight(60);
+                pieceView.setPreserveRatio(true);
+
+                Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() +".png")));
+                pieceView.setImage(img);
+
+                blackDeadBox.getChildren().add(pieceView);
+
+            }
+        }
+
+        if (!whiteEatenPieces.isEmpty()){
+            for (int i = 0; i < whiteEatenPieces.size();i++) {
+                Piece piece = whiteEatenPieces.get(i);
+
+
+                ImageView pieceView = new ImageView();
+                pieceView.setFitWidth(60);
+                pieceView.setFitHeight(60);
+                pieceView.setPreserveRatio(true);
+
+                Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() +".png")));
+                pieceView.setImage(img);
+
+                whiteDeadBox.getChildren().add(pieceView);
+
+            }
+        }
+
+
     }
 
 

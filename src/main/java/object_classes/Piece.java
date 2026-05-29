@@ -155,9 +155,10 @@ public abstract class Piece {
 
         // eat
         if (board.boardPiecesPositions[target[0]][target[1]] == null) {
-        } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
+        }
+        else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
 
-            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+            board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
 
         } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
 

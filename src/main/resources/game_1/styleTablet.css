@@ -1,0 +1,72 @@
+.root {
+    -fx-background-color: #2b2b2b;
+}
+
+.chess-board {
+    -fx-border-color: black;
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+}
+
+.side-panel {
+    -fx-background-color: #3c3f41;
+    -fx-padding: 20;
+    -fx-background-radius: 10;
+}
+
+.status-label {
+    -fx-font-size: 24px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.action-button {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.captured-label {
+    -fx-text-fill: lightgray;
+    -fx-font-size: 16px;
+}
+
+.dead-box {
+    -fx-border-color: #555555;
+    -fx-padding: 10;
+}
+
+.dead-box-dark {
+    -fx-background-color: #1e1e1e;
+}
+
+.dead-box-light {
+    -fx-background-color: #ffffff;
+}
+
+/*
+ * Ogni blocco è un VBox con prefWidth ~360px e un'altezza fissa.
+ * La rotazione è applicata al wrapper, non ai figli — così JavaFX
+ * ruota il contenuto già composto senza spezzare il layout interno.
+ *
+ * IMPORTANTE: -fx-rotate non cambia lo spazio occupato nel layout,
+ * quindi usiamo -fx-translate-y per compensare lo spostamento visivo
+ * dovuto alla rotazione attorno al centro del nodo.
+ */
+
+/* Blocco 1 — morti bianchi: capovolto, leggibile dal giocatore di fronte */
+.block-top {
+    -fx-rotate: 180;
+    -fx-padding: 10;
+}
+
+/* Blocco 2 — info e bottoni: ruotato 90°, leggibile di lato */
+.block-mid {
+    -fx-rotate: 90;
+    -fx-padding: 10;
+}
+
+/* Blocco 3 — morti neri: nessuna rotazione, leggibile normalmente */
+.block-bottom {
+    -fx-rotate: 0;
+    -fx-padding: 10;
+}

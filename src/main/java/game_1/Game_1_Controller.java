@@ -27,6 +27,7 @@ public class Game_1_Controller {
     @FXML private FlowPane whiteDeadBox;
     @FXML private FlowPane blackDeadBox;
     @FXML private Label checkLabel;
+    @FXML private Label checkMateLabel;
 
     // --- State Variables ---
     private static final int BOARD_SIZE = 8;
@@ -103,12 +104,19 @@ public class Game_1_Controller {
         turnLabel.setText(colorTurn);
 
         checkLabel.setText("");
-
         if (board.whiteCheck){
             checkLabel.setText("White is checked");
         }
         if (board.blackCheck){
             checkLabel.setText("Black is checked");
+        }
+
+        checkMateLabel.setText("");
+        if (board.whiteCheckMate){
+            checkMateLabel.setText("White checkmate");
+        }
+        if (board.blackCheckMate){
+            checkMateLabel.setText("Black checkmate");
         }
 
         for (int i = 0; i < BOARD_SIZE; i++){

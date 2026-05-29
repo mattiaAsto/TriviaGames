@@ -20,6 +20,8 @@
 
         <Label fx:id="checkLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;" text="White is checked" />
 
+        <Label fx:id="checkMateLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;" text="White is checked" />
+
         <VBox alignment="CENTER" spacing="15.0">
             <Button onAction="#handleUndo" prefHeight="50.0" prefWidth="250.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Undo" />
             <Button onAction="#handleTie" prefHeight="50.0" prefWidth="250.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Tie" />

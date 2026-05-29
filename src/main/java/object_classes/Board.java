@@ -20,6 +20,7 @@ public class Board {
     public boolean whiteCheck = false;
     public boolean whiteCheckMate = false;
     public int[] whiteKingPos = new int[2];
+
     public String blackPlayer;
     public boolean blackCheck = false;
     public boolean blackCheckMate = false;

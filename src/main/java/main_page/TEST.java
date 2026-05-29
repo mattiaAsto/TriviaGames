@@ -2,15 +2,6 @@ package main_page;
 
 import object_classes.Board;
 import object_classes.Piece;
-import object_classes.pieces.Rook;
-
-import object_classes.pieces.King;
-import object_classes.pieces.Bishop;
-import object_classes.pieces.Queen;
-import object_classes.pieces.Knight;
-import object_classes.pieces.Pawn;
-
-import java.util.ArrayList;
 
 public class TEST {
 
@@ -37,7 +28,7 @@ public class TEST {
 
 
 
-        board.ReturnMove(board);
+        board.undoMove();
 
 
         printBoard(board.boardPiecesPositions);

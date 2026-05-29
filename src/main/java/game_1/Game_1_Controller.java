@@ -49,7 +49,11 @@ public class Game_1_Controller {
     }
 
     @FXML
-    protected void handleUndo(){System.out.println("ciao");}
+    protected void handleUndo(){
+        lastPlayingColor = board.undoMove();
+        resetBoardStyle();
+        renderBoard(board.boardPiecesPositions);
+    }
 
     @FXML
     protected void handleTie(){System.out.println("ciao");}

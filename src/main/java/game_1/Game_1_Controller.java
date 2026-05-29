@@ -102,12 +102,12 @@ public class Game_1_Controller {
         String colorTurn = (lastPlayingColor.equals("white")) ? "Player turn: Black" : "Player turn: White";
         turnLabel.setText(colorTurn);
 
-        checkLabel.setText(board.whiteCheck + " " + board.blackCheck);
+        checkLabel.setText("");
 
-        if (false){
+        if (board.whiteCheck){
             checkLabel.setText("White is checked");
         }
-        if (false){
+        if (board.blackCheck){
             checkLabel.setText("Black is checked");
         }
 

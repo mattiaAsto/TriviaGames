@@ -62,12 +62,12 @@ public abstract class Piece {
 
 
         // check player check
-        if (checkUnderCheck(board, "white", board.whiteKingPos) != null) {
+        if (!checkUnderCheck(board, "white", board.whiteKingPos).isEmpty()) {
             board.whiteCheck = true;
         } else {
             board.whiteCheck = false;
         }
-        if (checkUnderCheck(board, "black", board.blackKingPos) != null) {
+        if (!checkUnderCheck(board, "black", board.blackKingPos).isEmpty()) {
             board.blackCheck = true;
         } else {
             board.blackCheck = false;

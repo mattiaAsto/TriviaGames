@@ -20,9 +20,11 @@ public class Board {
 
     public String whitePlayer;
     public boolean whiteCheck = false;
+    public boolean whiteCheckMate = false;
     public int[] whiteKingPos = new int[2];
     public String blackPlayer;
     public boolean blackCheck = false;
+    public boolean blackCheckMate = false;
     public int[] blackKingPos = new int[2];
 
 
@@ -96,7 +98,6 @@ public class Board {
      *
      */
     public Piece getPceFromPosition(int y, int x){
-
         return boardPiecesPositions[y][x];
     }
 
@@ -169,12 +170,36 @@ public class Board {
      * Helper for endGame
      * @return true if the king is dead
      */
-    private static boolean kingDead(String color){
-        /* activé que si echec : regarde si le roi est menacé : checkundercheck, si oui récupéré le dangerous case et regarder
-        si on peut la manger, (sauf si cavalier) regarder si on peut bloquer cette piece avec une pièce entre 2
-         */
+    private static void kingDead(Board board, String color){
+        ArrayList<Piece> dangerousPiece = new ArrayList<>();
+        boolean cheackMate = false;
+        int x ;
+        int y;
+        if(color.equalsIgnoreCase("white") && board.whiteCheck) {
+            x = board.whiteKingPos[0];
+            y = board.whiteKingPos[1];
+        }else {
+            x = board.blackKingPos[0];
+            y = board.blackKingPos[1];
+        }
 
-        return true;
+            board.boardPiecesPositions[x][y].checkPossibilities(board,true);
+            dangerousPiece = Piece.checkUnderCheck(board, "black", board.blackKingPos);
+
+            if(!board.boardPiecesPositions[x][y].possibilities.isEmpty()){
+                if(dangerousPiece.size() == 2 ){
+                    cheackMate = true;
+                } else if (!Piece.checkUnderCheck(board, dangerousPiece.get(1).color, dangerousPiece.get(1).position).isEmpty()) {
+                    if(dangerousPiece.get(1).getClass().getSimpleName().equals("Knight")){
+
+                        // check si on peut empeche cela
+                    }
+                }
+
+
+
+
+            }
     }
 
 

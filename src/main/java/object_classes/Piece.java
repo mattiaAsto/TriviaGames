@@ -88,17 +88,17 @@ public abstract class Piece {
         int originalY = piece.position[0];
         int originalX = piece.position[1];
 
-        // On vérifie le nom de la classe au lieu d'utiliser instanceof
+
         boolean isKing = piece.getClass().getSimpleName().equals("King");
 
         for (int[] move : possibilities) {
             int targetY = move[0];
             int targetX = move[1];
 
-            // 1. Sauvegarde de la pièce éventuellement mangée
+
             Piece capturedPiece = board.boardPiecesPositions[targetY][targetX];
 
-            // 2. Déplacement virtuel (la simulation)
+
             board.boardPiecesPositions[originalY][originalX] = null;
             board.boardPiecesPositions[targetY][targetX] = piece;
             piece.position = new int[]{targetY, targetX};
@@ -126,36 +126,7 @@ public abstract class Piece {
         return returnPossibilities;
     }
 
-/*
-    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
-        ArrayList<int[]> returnPossibilities = new ArrayList<>();
 
-        for (int[] move : possibilities) {
-            int originalX = piece.position[1];
-            int originalY = piece.position[0];
-
-            board.boardPiecesPositions[originalY][originalX] = null;
-            piece.position = null;
-
-            if (piece.color.equalsIgnoreCase("white")) {
-                if (checkUnderCheck(board, "white", board.whiteKingPos).isEmpty()) {
-                    returnPossibilities.add(new int[]{move[0], move[1]});
-                }
-            } else {
-                if (checkUnderCheck(board, "black", board.blackKingPos).isEmpty()) {
-                    returnPossibilities.add(new int[]{move[0], move[1]});
-                }
-            }
-
-            piece.position = new int[]{originalY, originalX};
-            board.boardPiecesPositions[originalY][originalX] = piece;
-
-        }
-
-        return returnPossibilities;
-    }
-
- */
 
 
     public static ArrayList<Piece> checkUnderCheck(Board board, String color, int[] kingPosition) {
@@ -210,18 +181,7 @@ public abstract class Piece {
             board.lastMoves.remove(0);
         }
     }
-    /*
-    public static void saveMove(Board board, Piece piece,int[] target, Piece eatpiece,  String infoMove) {
-        Object[] saveLastMove = new Object[]{piece, target, eatpiece, infoMove};
-        board.lastMoves.add(saveLastMove);
-        if (board.lastMoves.size() > 8) {
-            board.lastMoves.remove(0);
-        }
 
-
-    }
-
-     */
 }
 
 

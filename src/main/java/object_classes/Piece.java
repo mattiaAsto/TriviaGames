@@ -82,6 +82,7 @@ public abstract class Piece {
             System.out.println(java.util.Arrays.toString(possibilities.get(i)));
         }
     }
+
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
 

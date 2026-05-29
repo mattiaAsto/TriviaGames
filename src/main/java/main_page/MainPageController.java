@@ -34,6 +34,9 @@ public class MainPageController {
 
     @FXML
     protected void initialize(){
+
+        loadJson();
+
         try {
             String content = new String(Files.readAllBytes(Paths.get("src/main/databases/stats.json")));
             JSONArray users = new JSONArray(content);
@@ -46,16 +49,6 @@ public class MainPageController {
 
         } catch (IOException e) {
             e.printStackTrace();
-        }
-
-        try {
-            String content = new String(
-                    Files.readAllBytes(
-                            Paths.get("src/main/databases/settings.json")));
-            jsonSettings = new JSONObject(content);
-
-        }catch (IOException e){
-            e.getStackTrace();
         }
 
         player1ComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
@@ -74,6 +67,18 @@ public class MainPageController {
 
             }
         });
+    }
+
+    protected void loadJson(){
+        try {
+            String content = new String(
+                    Files.readAllBytes(
+                            Paths.get("src/main/databases/settings.json")));
+            jsonSettings = new JSONObject(content);
+
+        }catch (IOException e){
+            e.getStackTrace();
+        }
     }
 
 
@@ -132,10 +137,13 @@ public class MainPageController {
 
     @FXML
     protected void handleGame1(){
+        // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
+        loadJson();
+
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-1.fxml"));
         try {
 
-            Stage stage = (Stage) game1Button.getScene().getWindow();
+            Stage stage = new Stage();
             Scene scene = new Scene(fxmlLoader.load());
 
             if (!jsonSettings.getBoolean("tabletMode")){

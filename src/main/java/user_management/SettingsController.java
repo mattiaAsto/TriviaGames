@@ -36,9 +36,16 @@ public class SettingsController {
 
     private JSONObject jsonSettings = new JSONObject();
 
-
     @FXML
     protected void initialize(){
+        loadJson();
+    }
+
+
+    /**
+     * Loads json data
+     */
+    protected void loadJson(){
         try {
             String content = new String(
                     Files.readAllBytes(

@@ -3,6 +3,7 @@ package object_classes;
 import object_classes.pieces.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * Class to have control of the whole board, stores pieces positions
@@ -20,11 +21,15 @@ public class Board {
     public boolean whiteCheck = false;
     public boolean whiteCheckMate = false;
     public int[] whiteKingPos = new int[2];
+    public boolean whiteCastle = true;
 
     public String blackPlayer;
     public boolean blackCheck = false;
     public boolean blackCheckMate = false;
     public int[] blackKingPos = new int[2];
+    public boolean blackCastle = true;
+
+    public boolean draw = false;
 
 
 
@@ -37,6 +42,7 @@ public class Board {
      *
      */
     public String undoMove(){
+
         // value to return, needed in the board rendering logic to give turn to the right player
         // black by default, in case no undo is possible, the turn is white
         String colorPieceUndone = "black";
@@ -52,9 +58,10 @@ public class Board {
 
             if(infoMove.equalsIgnoreCase("enPassant")){
                 // position
+
+                this.boardPiecesPositions[target[0]][target[1]] = null;
                 this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
                 piece.position = new int[]{startPos[0], startPos[1]};
-                this.boardPiecesPositions[target[0]][target[1]] = null;
 
                 this.boardPiecesPositions[capturedPiece.position[0]][capturedPiece.position[1]] = capturedPiece;
 
@@ -65,14 +72,47 @@ public class Board {
                 capturedPiece.position = new int[]{startPos[0], startPos[1]};
                 this.boardPiecesPositions[target[0]][target[1]] = null;
 
+            }else if (infoMove.equalsIgnoreCase("castle")) {
+                this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
+                piece.position = new int[]{startPos[0], startPos[1]};
+                this.boardPiecesPositions[target[0]][target[1]] = null;
+
+
+
+                if(boardPiecesPositions[startPos[0]][startPos[1]].getClass().getSimpleName().equals("King")){
+                    piece  = boardPiecesPositions[startPos[0]][startPos[1]];
+
+                    if(boardPiecesPositions[startPos[0]][startPos[1]].color.equalsIgnoreCase("white")){
+                        whiteKingPos = piece.position;
+                        whiteCastle = true;
+                    } else if (boardPiecesPositions[startPos[0]][startPos[1]].color.equalsIgnoreCase("black")) {
+                        blackKingPos = piece.position;
+                        blackCastle = true;
+                    }
+                }
+
+                undoMove();
+
+
 
             }else {
                 this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
                 piece.position = new int[]{startPos[0], startPos[1]};
                 this.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
             }
+
+             if(capturedPiece!= null){
+                 if(capturedPiece.color.equalsIgnoreCase("white")){
+                     whiteEatenPieces.remove(whiteEatenPieces.size()-1);
+                 }else{
+                     blackEatenPieces.remove(blackEatenPieces.size()-1);
+                 }
+             }
+
             colorPieceUndone = (piece.color.equals("white")) ? "black" : "white";
         }
+
+        Board.controlCheck(this);
         return colorPieceUndone;
     }
 
@@ -151,6 +191,24 @@ public class Board {
         Rook whiteRook2 = new Rook(boardPiecesPositions, "white", new int[]{7,7});
 
     }
+    public  static void controlCheck(Board board){
+        if (!Piece.checkUnderCheck(board, "white", board.whiteKingPos).isEmpty()) {
+            board.whiteCheck = true;
+        } else {
+            board.whiteCheck = false;
+        }
+        if (!Piece.checkUnderCheck(board, "black", board.blackKingPos).isEmpty()) {
+            board.blackCheck = true;
+        } else {
+            board.blackCheck = false;
+        }
+
+        draw(board);
+
+        kingDead(board, "white");
+        kingDead(board, "black");
+
+    }
 
     public void endGame() {
 
@@ -176,36 +234,154 @@ public class Board {
      * @return true if the king is dead
      */
     private static void kingDead(Board board, String color){
+        System.out.println("hello");
+
+
         ArrayList<Piece> dangerousPiece = new ArrayList<>();
-        boolean cheackMate = false;
-        int x ;
-        int y;
+        ArrayList<int[]> protectCase = new ArrayList<>();
+
+        boolean checkMate = false;
+        int x = 0;
+        int y = 0;
+        int max;
+        int min;
+
         if(color.equalsIgnoreCase("white") && board.whiteCheck) {
             x = board.whiteKingPos[0];
             y = board.whiteKingPos[1];
-        }else {
+            board.boardPiecesPositions[x][y].checkPossibilities(board,false);
+            board.boardPiecesPositions[x][y].legalMove()
+
+            System.out.println("white");
+
+        } else if(color.equalsIgnoreCase("black") && board.blackCheck) {
             x = board.blackKingPos[0];
             y = board.blackKingPos[1];
+            board.boardPiecesPositions[x][y].checkPossibilities(board,false);
+
+            System.out.println("black");
+
+        } else {
+            return;
         }
 
-            board.boardPiecesPositions[x][y].checkPossibilities(board,true);
-            dangerousPiece = Piece.checkUnderCheck(board, "black", board.blackKingPos);
 
-            if(!board.boardPiecesPositions[x][y].possibilities.isEmpty()){
-                if(dangerousPiece.size() == 2 ){
-                    cheackMate = true;
-                } else if (!Piece.checkUnderCheck(board, dangerousPiece.get(1).color, dangerousPiece.get(1).position).isEmpty()) {
-                    if(dangerousPiece.get(1).getClass().getSimpleName().equals("Knight")){
 
-                        // check si on peut empeche cela
+        String Color = color.equalsIgnoreCase("white") ? "black" : "white";
+
+        board.boardPiecesPositions[x][y].checkPossibilities(board, false);
+        dangerousPiece = Piece.checkUnderCheck(board, Color, color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos);
+
+        // roi pas de mouv
+        for (int[] position : board.boardPiecesPositions[x][y].possibilities) {
+            System.out.println(Arrays.toString(position));
+        }
+
+        // faute car pas fait legal mouv
+
+        if(board.boardPiecesPositions[x][y].possibilities.isEmpty()){
+            System.out.println("king no mouv");
+
+            if(dangerousPiece.size() >= 2){
+                System.out.println("king no mouv");
+
+                checkMate = true;
+
+            // eat dangerous piece
+            } else if (!Piece.checkUnderCheck(board, dangerousPiece.get(0).color, dangerousPiece.get(0).position).isEmpty()) {
+                System.out.println("eat dangerous");
+
+
+
+
+                if(dangerousPiece.get(0).getClass().getSimpleName().equals("Knight")){
+
+                    checkMate = true;
+
+                } else {
+
+                    // même ligne
+                    if(dangerousPiece.get(0).position[0] == x){
+                        if(dangerousPiece.get(0).position[1] > y){
+                            min = y;
+                            max = dangerousPiece.get(0).position[1];
+                        } else {
+                            min = dangerousPiece.get(0).position[1];
+                            max = y;
+                        }
+                        for(int i = min+1; i < max; i++){
+                            protectCase.add(new int[]{x, i});
+                        }
+
+                        // même colonne
+                    } else if(dangerousPiece.get(0).position[1] == y){
+                        if(dangerousPiece.get(0).position[0] > x){
+                            min = x;
+                            max = dangerousPiece.get(0).position[0];
+                        } else {
+                            min = dangerousPiece.get(0).position[0];
+                            max = x;
+                        }
+                        for(int i = min+1; i < max; i++){
+                            protectCase.add(new int[]{i, y});
+                        }
+
+                        // diagonale
+                    } else {
+                        int dx = (dangerousPiece.get(0).position[0] > x) ? 1 : -1;
+                        int dy = (dangerousPiece.get(0).position[1] > y) ? 1 : -1;
+                        int cx = x + dx;
+                        int cy = y + dy;
+
+                        while(cx != dangerousPiece.get(0).position[0] && cy != dangerousPiece.get(0).position[1]){
+                            protectCase.add(new int[]{cx, cy});
+                            cx += dx;
+                            cy += dy;
+                        }
+                    }
+
+                    // verifie portect dangerous case
+                    if(protectCase.isEmpty()){
+                        checkMate = true;
+                    } else {
+                        checkMate = true;
+                        outer:
+                        for(Piece[] row : board.boardPiecesPositions){
+                            for(Piece piece : row){
+                                if(piece != null && piece.color.equalsIgnoreCase(color)){
+                                    piece.checkPossibilities(board, true);
+                                    for(int[] pos : protectCase){
+                                        for(int[] move : piece.possibilities){
+                                            if(move[0] == pos[0] && move[1] == pos[1]){
+                                                checkMate = false;
+                                                break outer;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
-
-
-
-
             }
+
+        }
+
+
+
+        if(checkMate){
+            if(color.equalsIgnoreCase("white")){
+
+                board.whiteCheckMate = true;
+                System.out.println(board.whiteCheckMate);
+            } else {
+                board.blackCheckMate = true;
+                System.out.println(board.blackCheckMate);
+            }
+        }
     }
+
+
 
 
 
@@ -216,22 +392,40 @@ public class Board {
      * @param board :
      * @return : return true, if Pat
      */
+
+
+
+
+
     // regarder si le roi est en échec avant de tester cela
-    public static boolean draw(String color, Board board) {
-        if(color.equalsIgnoreCase("white") && !board.whiteCheck || color.equalsIgnoreCase("black") && !board.blackCheck) {
+    public static void draw(Board board) {
+        String color = "white";
+        if(!board.whiteCheck ) {
             for (Piece[] row : board.boardPiecesPositions) {
                 for (Piece piece : row) {
                     if (piece != null && piece.color.equalsIgnoreCase(color)) {
                         piece.checkPossibilities(board, true);
                         if (!piece.possibilities.isEmpty()) {
-                            return false;
+                            board.draw = true;
                         }
                     }
                 }
             }
-            return true;
         }
-        return false;
+
+        color = "black";
+        if(!board.blackCheck) {
+            for (Piece[] row : board.boardPiecesPositions) {
+                for (Piece piece : row) {
+                    if (piece != null && piece.color.equalsIgnoreCase(color)) {
+                        piece.checkPossibilities(board, true);
+                        if (!piece.possibilities.isEmpty()) {
+                        }
+                    }
+                }
+            }
+            board.draw = true;
+        }
     }
 
 

@@ -21,6 +21,7 @@ public class Pawn extends Piece {
         Object[] saveMove;
 
         boolean classicMove = true;
+
         for (int[] move : this.enPasssantPossibilities) {
             if (Arrays.equals(move, target)) {
                 int eatRow = this.position[0];
@@ -31,7 +32,7 @@ public class Pawn extends Piece {
                     board.blackEatenPieces.add(board.boardPiecesPositions[eatRow][target[1]]);
                 }
 
-                saveMove(board, this, target, board.boardPiecesPositions[eatRow][target[1]], "enPassant");
+                saveMove(board, this, this.position, board.boardPiecesPositions[eatRow][target[1]], "enPassant");
                 doneMove(board, this, target, false);
 
                 board.boardPiecesPositions[eatRow][target[1]] = null;
@@ -136,6 +137,26 @@ public class Pawn extends Piece {
 
             }
         }
+    }
+
+    public void promot(String newPiece, Board board){
+        if(newPiece.equalsIgnoreCase("Queen")){
+            Queen newQueen = new Queen(board.boardPiecesPositions, this.color, this.position);
+            saveMove(board,newQueen,null,null,"Promot");
+
+        } else if (newPiece.equalsIgnoreCase("Rook")) {
+            Rook newRook = new Rook(board.boardPiecesPositions, this.color, this.position);
+            saveMove(board,newRook,null,null,"Promot");
+
+        } else if (newPiece.equalsIgnoreCase("Knight")) {
+            Knight newKnight = new Knight(board.boardPiecesPositions,this.color, this.position);
+            saveMove(board,newKnight,null,null,"Promot");
+
+        } else if (newPiece.equalsIgnoreCase("Bishop")) {
+            Bishop newBishop = new Bishop(board.boardPiecesPositions,this.color, this.position);
+            saveMove(board,newBishop,null,null,"Promot");
+        }
+
     }
 
 

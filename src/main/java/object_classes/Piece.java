@@ -62,16 +62,8 @@ public abstract class Piece {
 
 
         // check player check
-        if (!checkUnderCheck(board, "white", board.whiteKingPos).isEmpty()) {
-            board.whiteCheck = true;
-        } else {
-            board.whiteCheck = false;
-        }
-        if (!checkUnderCheck(board, "black", board.blackKingPos).isEmpty()) {
-            board.blackCheck = true;
-        } else {
-            board.blackCheck = false;
-        }
+        Board.controlCheck(board);
+
 
 
     }
@@ -107,10 +99,8 @@ public abstract class Piece {
 
             int[] kingPosToCheck;
             if (isKing) {
-
                 kingPosToCheck = new int[]{targetY, targetX};
             } else {
-
                 kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
             }
 
@@ -154,14 +144,12 @@ public abstract class Piece {
         int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
 
         // eat
-        if (board.boardPiecesPositions[target[0]][target[1]] == null) {
-        } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
-
-            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
-
-        } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
-
-            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+        if(board.boardPiecesPositions[target[0]][target[1]]!=null){
+            if(board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")){
+                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+            }else{
+                board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+            }
         }
 
         if(save) {

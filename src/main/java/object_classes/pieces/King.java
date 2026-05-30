@@ -7,14 +7,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class King extends Piece {
-    public boolean castle;
     ArrayList<int[]> castlePossibilities = new ArrayList<>();
 
     public King(Piece[][] board,String color, int[] position){
         super(board,color, position);
-        this.castle = true;
-
-
     }
 
     @Override
@@ -25,9 +21,8 @@ public class King extends Piece {
         boolean classicMove = true;
         for (int[] move : this.castlePossibilities) {
             if (Arrays.equals(move, target)) {
-                doneMove(board,this, target,true);
-
-
+                int KingRow = this.position[1];
+                doneMove(board,this, target,false);
 
                 if(target[1] == 6) {
 
@@ -37,7 +32,7 @@ public class King extends Piece {
                 if(target[1] == 2) {
                     doneMove(board,board.boardPiecesPositions[target[0]][0], new int[]{this.position[0],3},true);
                 }
-
+                saveMove(board, this, new int[]{this.position[0], KingRow}, null, "castle");
                 classicMove = false;
 
             }
@@ -49,10 +44,10 @@ public class King extends Piece {
 
         if(this.color.equalsIgnoreCase("white")){
                board.whiteKingPos = this.position;
-               this.castle = false; // ✅ directement accessible
+               board.whiteCastle = false; // ✅ directement accessible
         } else {
                board.blackKingPos = this.position;
-               this.castle = false;
+               board.blackCastle = false;
         }
 
     }
@@ -96,40 +91,37 @@ public class King extends Piece {
     private void castleCheck(Board board){
         this.castlePossibilities.clear();
 
-        if(this.castle ){
+        boolean castleTrue= false;
+        if(this.color.equalsIgnoreCase("white") && board.whiteCastle) {
+            castleTrue = true;
+        } else if (this.color.equalsIgnoreCase("black") && board.blackCastle){
+            castleTrue = true;
+        }
 
-            boolean rightCastle = true;
-            boolean leftCastle = true;
+        if (castleTrue){
 
+            ArrayList<int[]> rightPossibilities = new ArrayList<>();
+            rightPossibilities.add(new int[]{this.position[0],5});
+            rightPossibilities.add(new int[]{this.position[0],6});
 
-                // right castle
-                for(int i = 1 ; i<3; i++){
-                    if (board.boardPiecesPositions[this.position[0]][this.position[1]+i] != null || !checkUnderCheck(board, this.color, new int[] {this.position[0],this.position[1]+i}).isEmpty() ){
-                       rightCastle = false;
-                        break;
-                    }
-                }
-                if(rightCastle && board.boardPiecesPositions[this.position[0]][7]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][7].color.equalsIgnoreCase(this.color)){
+            ArrayList<int[]> leftPossibilities = new ArrayList<>();
+            leftPossibilities.add(new int[]{this.position[0],3});
+            leftPossibilities.add(new int[]{this.position[0],2});
+
+            // right castle
+            if(legalMove(rightPossibilities,board,this).size() == 2){
+                if(board.boardPiecesPositions[this.position[0]][5] == null && board.boardPiecesPositions[this.position[0]][6] == null  && board.boardPiecesPositions[this.position[0]][7]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][7].color.equalsIgnoreCase(this.color)){
                     this.castlePossibilities.add(new int[]{this.position[0],6});
                 }
-
-                // left castle
-            if(board.boardPiecesPositions[this.position[0]][2]== null) {
-                for (int i = -2; i < 0; i++) {
-                    if (board.boardPiecesPositions[this.position[0]][this.position[1] + i] != null || !checkUnderCheck(board, this.color, new int[]{this.position[0], this.position[1] + i}).isEmpty()) {
-                        leftCastle = false;
-                        break;
-                    }
-                }
-            }else{
-                leftCastle = false;
             }
 
-
-                if( leftCastle && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){
-
+            // left castle
+            if(legalMove(leftPossibilities,board,this).size() == 2){
+                if(board.boardPiecesPositions[this.position[0]][3] == null && board.boardPiecesPositions[this.position[0]][2] == null&& board.boardPiecesPositions[this.position[0]][1] == null  && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){
                     this.castlePossibilities.add(new int[]{this.position[0],2});
                 }
+            }
+
         }
 
     }

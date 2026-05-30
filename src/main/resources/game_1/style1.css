@@ -1,0 +1,49 @@
+.root {
+    -fx-background-color: #2b2b2b;
+}
+
+.chess-board {
+    -fx-border-color: black;
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+}
+
+.side-panel {
+    -fx-background-color: #3c3f41;
+    -fx-padding: 20;
+    -fx-background-radius: 10;
+}
+
+.status-label {
+    -fx-font-size: 24px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.action-button {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.captured-label {
+    -fx-text-fill: lightgray;
+    -fx-font-size: 16px;
+}
+
+.dead-box {
+    -fx-border-color: #555555;
+    -fx-padding: 10;
+}
+
+.dead-box-dark {
+    -fx-background-color: #1e1e1e;
+}
+
+.dead-box-light {
+    -fx-background-color: #ffffff;
+}
+
+/* blocchi senza rotazione */
+.block-top  { -fx-padding: 10; }
+.block-mid  { -fx-padding: 10; }
+.block-bottom { -fx-padding: 10; }

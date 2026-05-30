@@ -30,8 +30,13 @@ public class MainPageController {
     @FXML private ComboBox player1ComboBox;
     @FXML private ComboBox player2ComboBox;
 
+    private JSONObject jsonSettings = new JSONObject();
+
     @FXML
     protected void initialize(){
+
+        loadJson();
+
         try {
             String content = new String(Files.readAllBytes(Paths.get("src/main/databases/stats.json")));
             JSONArray users = new JSONArray(content);
@@ -62,6 +67,18 @@ public class MainPageController {
 
             }
         });
+    }
+
+    protected void loadJson(){
+        try {
+            String content = new String(
+                    Files.readAllBytes(
+                            Paths.get("src/main/databases/settings.json")));
+            jsonSettings = new JSONObject(content);
+
+        }catch (IOException e){
+            e.getStackTrace();
+        }
     }
 
 
@@ -120,13 +137,20 @@ public class MainPageController {
 
     @FXML
     protected void handleGame1(){
+        // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
+        loadJson();
+
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-1.fxml"));
         try {
 
-            Stage stage = (Stage) game1Button.getScene().getWindow();
+            Stage stage = new Stage();
             Scene scene = new Scene(fxmlLoader.load());
 
-            //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            if (!jsonSettings.getBoolean("tabletMode")){
+                scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            } else {
+                scene.getStylesheets().add(getClass().getResource("/game_1/styleTablet.css").toExternalForm());
+            }
 
             stage.setScene(scene);
             stage.setTitle("Game 1 scene");
@@ -142,5 +166,27 @@ public class MainPageController {
     @FXML
     protected void handleGame2(){
         System.out.println("handleGame2");
+    }
+
+    @FXML
+    protected void handleSettings(){
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/user_management/settings-scene-1.fxml"));
+        try {
+
+            Stage stage = new Stage();
+            Scene scene = new Scene(fxmlLoader.load());
+
+            scene.getStylesheets().add(getClass().getResource("/user_management/style1.css").toExternalForm());
+
+            stage.setScene(scene);
+            stage.setTitle("Settings");
+            stage.setMaximized(false);
+            stage.setMaximized(true);//change to false to have it small version
+
+            stage.show();
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 }

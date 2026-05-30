@@ -60,20 +60,27 @@ public class Pawn extends Piece {
         int max;
         int min;
         int init;
+        int limit;
 
         if(this.color.equalsIgnoreCase("white")){
             min = -1;
             max = -2;
             init = 6;
+            limit = 0;
         }else{
             min = 1;
             max = 2;
             init = 1;
+            limit = 7;
         }
 
+        // do nothing if the pawn reaches the end of the board, wait for promotion
+        if (this.position[0] == limit){
+            return;
+        }
 
         //pawn avanced
-        if(board.boardPiecesPositions[this.position[0] + min ][this.position[1]] == null){
+        if((board.boardPiecesPositions[this.position[0] + min ][this.position[1]] == null)){
             if( this.position[0] == init && board.boardPiecesPositions[this.position[0]+ max][this.position[1]] == null ){
                 this.possibilities.add(new int[]{this.position[0] + min, this.position[1]});
                 this.possibilities.add(new int[]{this.position[0] + max, this.position[1]});

@@ -11,7 +11,7 @@
     <VBox alignment="CENTER" spacing="6">
         <CheckBox styleClass="section-label" fx:id="useHelpers">Use Helpers for moves</CheckBox>
         <CheckBox styleClass="section-label" fx:id="useChrono">Use a chronometer</CheckBox>
-        <CheckBox styleClass="section-label" fx:id="tabletMode">PLay on a touchscreen</CheckBox>
+        <CheckBox styleClass="section-label" fx:id="tabletMode">Play on a touchscreen</CheckBox>
         <CheckBox styleClass="section-label" fx:id="funnyMode">Same game but make it funnier</CheckBox>
     </VBox>
 

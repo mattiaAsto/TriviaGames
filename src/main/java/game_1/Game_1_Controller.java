@@ -1,12 +1,19 @@
 package game_1;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.PopupControl;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.function.Consumer;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,8 +22,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 
+import javafx.stage.Stage;
+import main_page.MainPageApplication;
 import object_classes.Board;
 import object_classes.Piece;
+import object_classes.pieces.Bishop;
+import object_classes.pieces.Knight;
+import object_classes.pieces.Queen;
+import object_classes.pieces.Rook;
 import org.json.JSONObject;
 
 /**
@@ -44,6 +57,7 @@ public class Game_1_Controller {
 
     // white always plays first
     private String lastPlayingColor = "black";
+    private String promotionChoice = null;
 
     Board board = new Board(true);
 
@@ -114,7 +128,7 @@ public class Game_1_Controller {
 
     /**
      * Method to render the pieces on the board
-     * @param piecesPositions 2d table with the positions
+     * @param piecesPositions 2d table with the positio ns
      */
     private void renderBoard(Piece [][] piecesPositions){
 
@@ -152,7 +166,6 @@ public class Game_1_Controller {
 
         populateGraveyard();
     }
-
 
 
     /**
@@ -260,6 +273,7 @@ public class Game_1_Controller {
                 ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
 
                 boolean targetIsAcceptable = false;
+
                 for (int i = 0; i < piecePossibilities.size(); i++){
                     if (Arrays.equals(target, piecePossibilities.get(i))){
                         targetIsAcceptable = true;
@@ -286,6 +300,8 @@ public class Game_1_Controller {
                     renderBoard(board.boardPiecesPositions);
 
                     selectedSquare = null;
+
+                    detectPromotion(selectedPiece);
 
                 }else{
                     selectedSquare = null;
@@ -344,6 +360,85 @@ public class Game_1_Controller {
 
     }
 
+    /**
+     * Checks and manages the promotion of a pawn
+     * @param piece
+     * does a board refresh after promotion
+     */
+    private void detectPromotion(Piece piece){
+        if (piece.getFormattedName().contains("PA")) {
+            if (piece.color.equals("black") && piece.get_y() == 7) {
+                promotionPopUp("black", piece.get_y(), piece.get_x());
+            }
+            if (piece.color.equals("white") && piece.get_y() == 0) {
+                promotionPopUp("white", piece.get_y(), piece.get_x());
+            }
 
+            resetBoardStyle();
+            renderBoard(board.boardPiecesPositions);
+
+        }
+    }
+
+    @FXML
+    private void promotionPopUp(String color, int y, int x){
+
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-2.fxml"));
+        try {
+
+            Parent root = fxmlLoader.load();
+
+            Game_1_PopUp_Controller popupController = fxmlLoader.getController();
+            popupController.setOnConfirm(result -> {
+                promotionChoice = result;// "QU", "BI", "KN", "RO"
+                promoteOnTheBoard(promotionChoice, color, y, x);
+            });
+
+            Stage stage = new Stage();
+            Scene scene = new Scene(root);
+
+
+            if (!jsonSettings.getBoolean("tabletMode")){
+                scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            } else {
+                scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            }
+
+            stage.setScene(scene);
+            stage.setTitle("Game 1 scene");
+
+            stage.show();
+
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    private void promoteOnTheBoard(String type, String color, int y, int x){
+        int[] position = new int[]{y, x};
+        Piece newPiece = null;
+
+        switch (type){
+            case "QU":
+                newPiece = new Queen(board.boardPiecesPositions, color, position);
+                break;
+            case "KN":
+                newPiece = new Knight(board.boardPiecesPositions, color, position);
+                break;
+            case "BI":
+                newPiece = new Bishop(board.boardPiecesPositions, color, position);
+                break;
+            case "RO":
+                newPiece = new Rook(board.boardPiecesPositions, color, position);
+                break;
+        }
+
+        if (newPiece != null) {
+            board.boardPiecesPositions[y][x] = newPiece;
+            resetBoardStyle();
+            renderBoard(board.boardPiecesPositions);
+        }
+    }
 
 }

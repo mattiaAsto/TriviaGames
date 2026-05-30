@@ -91,7 +91,7 @@ public class Board {
         if (default_){
             initializeBoard();
         }else{
-            System.out.println("Choosing a random");
+            initializeBoardPromotionReady();
         }
     }
 
@@ -152,6 +152,11 @@ public class Board {
 
     }
 
+
+    public void initializeBoardPromotionReady(){
+        Pawn pawn = new Pawn(boardPiecesPositions, "white", new int[]{1,0});
+
+    }
     public void endGame() {
 
     }

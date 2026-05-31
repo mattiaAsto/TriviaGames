@@ -146,25 +146,6 @@ public class Pawn extends Piece {
         }
     }
 
-    public void promot(String newPiece, Board board){
-        if(newPiece.equalsIgnoreCase("Queen")){
-            Queen newQueen = new Queen(board.boardPiecesPositions, this.color, this.position);
-            saveMove(board,newQueen,null,null,"Promot");
-
-        } else if (newPiece.equalsIgnoreCase("Rook")) {
-            Rook newRook = new Rook(board.boardPiecesPositions, this.color, this.position);
-            saveMove(board,newRook,null,null,"Promot");
-
-        } else if (newPiece.equalsIgnoreCase("Knight")) {
-            Knight newKnight = new Knight(board.boardPiecesPositions,this.color, this.position);
-            saveMove(board,newKnight,null,null,"Promot");
-
-        } else if (newPiece.equalsIgnoreCase("Bishop")) {
-            Bishop newBishop = new Bishop(board.boardPiecesPositions,this.color, this.position);
-            saveMove(board,newBishop,null,null,"Promot");
-        }
-
-    }
 
 
 

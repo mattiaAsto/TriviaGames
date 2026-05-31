@@ -146,20 +146,17 @@ public abstract class Piece {
         int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
 
         // eat
-        if (board.boardPiecesPositions[target[0]][target[1]] == null) {
-        } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
-
-            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
-
-        } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
-
-            board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+        if (board.boardPiecesPositions[target[0]][target[1]] != null) {
+            if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
+                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]); // ✅ CORRIGÉ
+            } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
+                board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+            }
         }
 
         if(save) {
             saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "");
         }
-
 
         board.boardPiecesPositions[piece.position[0]][piece.position[1]] = null;
         piece.position = new int[]{target[0], target[1]};

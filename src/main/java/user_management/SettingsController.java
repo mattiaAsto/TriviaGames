@@ -87,7 +87,7 @@ public class SettingsController {
         jsonSettings.put("useChrono", chrono);
         jsonSettings.put("tabletMode", tablet);
         jsonSettings.put("funnyMode", funny);
-        jsonSettings.put("funnyMode", randomize);
+        jsonSettings.put("randomizeWhitePlayer", randomize);
 
         try {
             Files.write(Paths.get("src/main/databases/settings.json"), jsonSettings.toString(4).getBytes());

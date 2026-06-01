@@ -34,7 +34,7 @@ public class MainPageController {
 
     private JSONObject jsonSettings = new JSONObject();
 
-    private Random random = new Random();
+    private final Random random = new Random();
     @FXML
     protected void initialize(){
 
@@ -143,6 +143,8 @@ public class MainPageController {
 
         // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
         loadJson();
+
+        System.out.println(jsonSettings.getBoolean("randomizeWhitePlayer"));
 
         if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
             // Let player 1 be white

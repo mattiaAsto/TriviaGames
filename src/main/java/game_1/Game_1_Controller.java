@@ -5,15 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.PopupControl;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
-import java.util.function.Consumer;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -95,7 +91,6 @@ public class Game_1_Controller {
 
     @FXML
     protected void handleForfeit(){System.out.println("ciao");}
-
 
 
     /**
@@ -192,15 +187,54 @@ public class Game_1_Controller {
         }
     }
 
+    private void highlightSquares(StackPane clickedSquare){
+        int y = GridPane.getRowIndex(clickedSquare);
+        int x = GridPane.getColumnIndex(clickedSquare);
+
+        Piece selectedPiece = board.getPceFromPosition(y, x);
+        selectedPiece.checkPossibilities(board, true);
+
+        // make the square border green
+        String currentStyle = (String) clickedSquare.getUserData();
+        System.out.println(currentStyle);
+        clickedSquare.setStyle(currentStyle +
+                "-fx-border-color: #e0e0e0, #00FF00; " +
+                "-fx-border-width: 1px, 3px; " +
+                "-fx-border-insets: 0px, 5px;");
+
+
+        ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
+
+        // higlight possible target locations for the piece
+        if (useHelpPossibilities) {
+            for (int i = 0; i < piecePossibilities.size(); i++) {
+                int y_square = piecePossibilities.get(i)[0];
+                int x_square = piecePossibilities.get(i)[1];
+
+                StackPane squareToHiglight = squares[y_square][x_square];
+
+                String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
+                        ? "#FFFFFF" : "#808080";
+
+                squareToHiglight.setStyle(
+                        "-fx-background-color: " + bgColor + "; " +
+                                "-fx-border-color: #e0e0e0, #00FF00; " +
+                                "-fx-border-width: 1px, 3px; " +
+                                "-fx-border-insets: 0px, 5px;"
+                );
+            }
+        }
+    }
+
+
     /**
      * Handles the user inputs on the board
      */
     private void handleSquareClick(StackPane clickedSquare) {
+
         // CASE 1: No piece is currently selected, highlight border and possible positions
         if (selectedSquare == null) {
             if (!clickedSquare.getChildren().isEmpty()) {
-
-                selectedSquare = clickedSquare;
 
                 int y = GridPane.getRowIndex(clickedSquare);
                 int x = GridPane.getColumnIndex(clickedSquare);
@@ -211,43 +245,17 @@ public class Game_1_Controller {
                     return;
                 }
 
+                selectedSquare = clickedSquare;
 
-                selectedPiece.checkPossibilities(board, true);
+                highlightSquares(clickedSquare);
 
-                // make the square border green
-                String currentStyle = (String) clickedSquare.getUserData();
-                clickedSquare.setStyle(currentStyle +
-                        "-fx-border-color: #e0e0e0, #00FF00; " +
-                        "-fx-border-width: 1px, 3px; " +
-                        "-fx-border-insets: 0px, 5px;");
-
-
-                ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
-
-                // higlight possible target locations for the piece
-                if (useHelpPossibilities){
-                    for (int i = 0; i < piecePossibilities.size(); i++){
-                        int y_square = piecePossibilities.get(i)[0];
-                        int x_square = piecePossibilities.get(i)[1];
-
-                        StackPane squareToHiglight = squares[y_square][x_square];
-
-                        String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
-                                ? "#FFFFFF" : "#808080";
-
-                        squareToHiglight.setStyle(
-                                "-fx-background-color: " + bgColor + "; " +
-                                        "-fx-border-color: #e0e0e0, #00FF00; " +
-                                        "-fx-border-width: 1px, 3px; " +
-                                        "-fx-border-insets: 0px, 5px;"
-                        );
-                    }
-
-                }
             }
         }
+
         // CASE 2: A piece is already selected
         else {
+
+
             // Action A: Cancel selection
             if (clickedSquare == selectedSquare) {
                 selectedSquare = null;
@@ -255,6 +263,7 @@ public class Game_1_Controller {
                 renderBoard(board.boardPiecesPositions);
 
             }
+
             // Action B: Move / Capture
             else {
 
@@ -303,16 +312,29 @@ public class Game_1_Controller {
 
                     detectPromotion(selectedPiece);
 
-                }else{
+                } else if (board.getPceFromPosition(y_target, x_target) == null || (x == x_target && y == y_target)){
                     selectedSquare = null;
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
+
+
+                } else{
+                    selectedSquare = clickedSquare;
+
+                    resetBoardStyle();
+                    renderBoard(board.boardPiecesPositions);
+
+                    highlightSquares(squares[y_target][x_target]);
+
                 }
             }
 
         }
     }
 
+    /**
+     * Fill the graveyard on the UI with the eaten pieces
+     */
     private void populateGraveyard(){
 
         whiteDeadBox.getChildren().clear();

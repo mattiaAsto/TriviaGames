@@ -56,7 +56,7 @@
 
     <Button fx:id="deletUserButton"
             text="delete user"
-            styleClass="delete-button"
+            styleClass="Delete-button"
             prefWidth="160"
             onAction="#handleDelete"/>
 

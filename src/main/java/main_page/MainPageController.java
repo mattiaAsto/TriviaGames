@@ -6,6 +6,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 
+import java.util.*;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -32,6 +34,7 @@ public class MainPageController {
 
     private JSONObject jsonSettings = new JSONObject();
 
+    private Random random = new Random();
     @FXML
     protected void initialize(){
 
@@ -136,8 +139,40 @@ public class MainPageController {
     }
 
     @FXML
-    protected void handleGame1(){
+    protected void handleGame1() {
+
         // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
+        loadJson();
+
+        if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
+            // Let player 1 be white
+            jsonSettings.put("player1", player1ComboBox.getValue());
+            jsonSettings.put("player2", player2ComboBox.getValue());
+        } else {
+            if (random.nextBoolean()) {
+                jsonSettings.put("player1", player1ComboBox.getValue());
+                jsonSettings.put("player2", player2ComboBox.getValue());
+            } else {
+                jsonSettings.put("player2", player1ComboBox.getValue());
+                jsonSettings.put("player1", player2ComboBox.getValue());
+            }
+        }
+
+        if (player1ComboBox.getValue() != null && player2ComboBox.getValue() != null){
+
+            jsonSettings.put("player1", player1ComboBox.getValue());
+            jsonSettings.put("player2", player2ComboBox.getValue());
+        }else{
+            jsonSettings.put("player1", "No player selected");
+            jsonSettings.put("player2", "No player selected");
+        }
+
+        try {
+            Files.write(Paths.get("src/main/databases/settings.json"), jsonSettings.toString(4).getBytes());
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+
         loadJson();
 
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-1.fxml"));

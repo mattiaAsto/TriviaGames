@@ -16,5 +16,11 @@
         "ties": 0,
         "losses": 0,
         "username": "Mattia, baffo"
+    },
+    {
+        "wins": 0,
+        "ties": 0,
+        "losses": 0,
+        "username": ""
     }
 ]

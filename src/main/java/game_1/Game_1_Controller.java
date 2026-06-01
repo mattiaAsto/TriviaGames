@@ -41,8 +41,10 @@ public class Game_1_Controller {
     @FXML private FlowPane blackDeadBox;
     @FXML private Label checkLabel;
     @FXML private Label checkMateLabel;
+    @FXML private Label player1Label;
+    @FXML private Label player2Label;
 
-    // --- State Variables ---
+
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
@@ -55,7 +57,10 @@ public class Game_1_Controller {
     private String lastPlayingColor = "black";
     private String promotionChoice = null;
 
-    Board board = new Board(true);
+    String player1;
+    String player2;
+
+    Board board = new Board(false);
 
     @FXML
     public void initialize() {
@@ -70,7 +75,12 @@ public class Game_1_Controller {
             e.getStackTrace();
         }
 
+        player1 = jsonSettings.getString("player1");
+        player2 = jsonSettings.getString("player2");
+
         useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
+        player1Label.setText(player1);
+        player2Label.setText(player2);
 
         resetBoardStyle();
 
@@ -196,7 +206,6 @@ public class Game_1_Controller {
 
         // make the square border green
         String currentStyle = (String) clickedSquare.getUserData();
-        System.out.println(currentStyle);
         clickedSquare.setStyle(currentStyle +
                 "-fx-border-color: #e0e0e0, #00FF00; " +
                 "-fx-border-width: 1px, 3px; " +

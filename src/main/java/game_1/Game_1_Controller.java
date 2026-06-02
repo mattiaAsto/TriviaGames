@@ -51,6 +51,7 @@ public class Game_1_Controller {
     private boolean boardFlipped = false;
 
     private boolean useHelpPossibilities = true;
+    private boolean debugMode = false;  // ✅ Mode debug
     private JSONObject jsonSettings = new JSONObject();
 
     // white always plays first
@@ -85,6 +86,17 @@ public class Game_1_Controller {
         resetBoardStyle();
 
         renderBoard(board.boardPiecesPositions);
+
+        // ✅ Ajouter l'événement clavier pour le debug
+        chessBoard.setOnKeyPressed(event -> {
+            if (event.getText().equalsIgnoreCase("d")) {
+                debugMode = !debugMode;
+                System.out.println("Debug Mode: " + (debugMode ? "ON (appuyez sur D pour l'éteindre)" : "OFF"));
+                resetBoardStyle();
+                renderBoard(board.boardPiecesPositions);
+            }
+        });
+        chessBoard.setFocusTraversable(true);
 
     }
 
@@ -202,6 +214,13 @@ public class Game_1_Controller {
         int x = GridPane.getColumnIndex(clickedSquare);
 
         Piece selectedPiece = board.getPceFromPosition(y, x);
+
+        // ✅ Vérifier que la pièce existe avant de calculer les possibilités
+        if (selectedPiece == null) {
+            selectedSquare = null;
+            return;
+        }
+
         selectedPiece.checkPossibilities(board, true);
 
         // make the square border green
@@ -249,7 +268,10 @@ public class Game_1_Controller {
                 int x = GridPane.getColumnIndex(clickedSquare);
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
-                if (selectedPiece.color.equals(lastPlayingColor)){
+
+                // ✅ En debug mode: afficher les possibilités de TOUTES les pièces
+                // Sinon: seules les pièces du bon joueur peuvent être sélectionnées
+                if (!debugMode && selectedPiece.color.equals(lastPlayingColor)){
                     selectedSquare = null;
                     return;
                 }
@@ -286,7 +308,13 @@ public class Game_1_Controller {
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
 
-                selectedPiece.checkPossibilities(board, true);
+                // ✅ En debug mode: empêcher les mouvements des pièces du mauvais joueur
+                if (debugMode && selectedPiece.color.equals(lastPlayingColor)){
+                    selectedSquare = null;
+                    resetBoardStyle();
+                    renderBoard(board.boardPiecesPositions);
+                    return;
+                }
 
                 ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
 
@@ -321,13 +349,8 @@ public class Game_1_Controller {
 
                     detectPromotion(selectedPiece);
 
-                } else if (board.getPceFromPosition(y_target, x_target) == null || (x == x_target && y == y_target)){
-                    selectedSquare = null;
-                    resetBoardStyle();
-                    renderBoard(board.boardPiecesPositions);
-
-
-                } else{
+                } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)){
+                    // Clic sur une pièce adverse = nouvelle sélection
                     selectedSquare = clickedSquare;
 
                     resetBoardStyle();
@@ -335,6 +358,11 @@ public class Game_1_Controller {
 
                     highlightSquares(squares[y_target][x_target]);
 
+                } else {
+                    // Clic sur case vide ou même pièce = réinitialiser
+                    selectedSquare = null;
+                    resetBoardStyle();
+                    renderBoard(board.boardPiecesPositions);
                 }
             }
 
@@ -448,6 +476,11 @@ public class Game_1_Controller {
 
     private void promoteOnTheBoard(String type, String color, int y, int x){
         int[] position = new int[]{y, x};
+        Piece oldPiece = board.boardPiecesPositions[y][x];
+
+        // Nettoyer la position AVANT de créer la nouvelle pièce
+        board.boardPiecesPositions[y][x] = null;
+
         Piece newPiece = null;
 
         switch (type){
@@ -466,7 +499,12 @@ public class Game_1_Controller {
         }
 
         if (newPiece != null) {
-            board.boardPiecesPositions[y][x] = newPiece;
+            // Sauvegarder la promotion dans l'historique des coups
+            Piece.saveMove(board, newPiece, oldPiece.position, oldPiece, "promotion");
+
+            // Recalculer l'état du jeu (check, checkmate, draw)
+            Board.controlCheck(board);
+
             resetBoardStyle();
             renderBoard(board.boardPiecesPositions);
         }

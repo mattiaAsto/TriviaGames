@@ -101,20 +101,19 @@ public class Board {
                 this.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
             }
 
-             if(capturedPiece!= null){
-                 if(capturedPiece.color.equalsIgnoreCase("white")){
-                     whiteEatenPieces.remove(whiteEatenPieces.size()-1);
-                 }else{
-                     blackEatenPieces.remove(blackEatenPieces.size()-1);
-                 }
-             }
+            if(capturedPiece!= null){
+                if(capturedPiece.color.equalsIgnoreCase("white")){
+                    whiteEatenPieces.remove(whiteEatenPieces.size()-1);
+                }else{
+                    blackEatenPieces.remove(blackEatenPieces.size()-1);
+                }
+            }
 
             colorPieceUndone = (piece.color.equals("white")) ? "black" : "white";
         }
 
+        // controlCheck réinitialise les flags et appelle kingDead automatiquement
         Board.controlCheck(this);
-        kingDead(this,"white");
-        kingDead(this, "black");
         return colorPieceUndone;
     }
 
@@ -194,6 +193,10 @@ public class Board {
 
     }
     public  static void controlCheck(Board board){
+        // Réinitialiser les flags de checkmate AU DÉBUT
+        board.whiteCheckMate = false;
+        board.blackCheckMate = false;
+
         if (!Piece.checkUnderCheck(board, "white", board.whiteKingPos).isEmpty()) {
             board.whiteCheck = true;
         } else {
@@ -206,6 +209,7 @@ public class Board {
         }
 
         draw(board);
+        tripleSameMove(board); // Vérifier la triple répétition
 
         kingDead(board,"white");
         kingDead(board, "black");
@@ -222,18 +226,46 @@ public class Board {
     }
 
     /**
-     * helper for endGame
-     * @return true if the players played same moves three times
-      */
-    private boolean tripleSameMove(Board board){
+     * helper for endGame - Vérifie si le même coup a été joué 3 fois (règle de triple répétition)
+     * @param board : l'état du jeu
+     */
+    private static void tripleSameMove(Board board){
+        if (board.lastMoves.size() < 6) {
+            return; // Pas assez de coups pour une triple répétition
+        }
+
+        // Récupérer le dernier coup joué
         Object[] lastMove = board.lastMoves.get(board.lastMoves.size() - 1);
-        Piece piece1 = (Piece) lastMove[0];
-        int[] startPos = (int[]) lastMove[1];
-        int[] target = piece1.position;
+        Piece lastPiece = (Piece) lastMove[0];
+        int[] lastStart = (int[]) lastMove[1];
+        int[] lastTarget = lastPiece.position;
+        String lastMoveInfo = (String) lastMove[3];
 
-        // FINIR  le code tripleSameMove
 
-        return true;
+        String lastMoveSignature = lastStart[0] + "," + lastStart[1] + "->" + lastTarget[0] + "," + lastTarget[1] + ":" + lastMoveInfo;
+
+        // Compter combien de fois ce même coup a été joué dans les 6 derniers coups
+        int count = 0;
+        int checkCount = Math.min(6, board.lastMoves.size());
+
+        for (int i = board.lastMoves.size() - checkCount; i < board.lastMoves.size(); i++) {
+            Object[] move = board.lastMoves.get(i);
+            Piece piece = (Piece) move[0];
+            int[] start = (int[]) move[1];
+            int[] target = piece.position;
+            String moveInfo = (String) move[3];
+
+            String moveSignature = start[0] + "," + start[1] + "->" + target[0] + "," + target[1] + ":" + moveInfo;
+
+            if (moveSignature.equals(lastMoveSignature)) {
+                count++;
+            }
+        }
+
+        // Si le même coup s'est répété 3 fois, c'est un nul
+        if (count >= 3) {
+            board.draw = true;
+        }
     }
 
     /**
@@ -255,14 +287,10 @@ public class Board {
         if(color.equalsIgnoreCase("white") && board.whiteCheck) {
             x = board.whiteKingPos[0];
             y = board.whiteKingPos[1];
-            board.boardPiecesPositions[x][y].checkPossibilities(board, false);
-            board.boardPiecesPositions[x][y].possibilities = Piece.legalMove(board.boardPiecesPositions[x][y].possibilities, board, board.boardPiecesPositions[x][y]);
 
         } else if(color.equalsIgnoreCase("black") && board.blackCheck) {
             x = board.blackKingPos[0];
             y = board.blackKingPos[1];
-            board.boardPiecesPositions[x][y].checkPossibilities(board, false);
-            board.boardPiecesPositions[x][y].possibilities = Piece.legalMove(board.boardPiecesPositions[x][y].possibilities, board, board.boardPiecesPositions[x][y]);
 
         } else {
             return;
@@ -270,8 +298,16 @@ public class Board {
 
         dangerousPiece = Piece.checkUnderCheck(board, color, color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos);
 
+        if(board.boardPiecesPositions[x][y] == null){
+            return;
+        }
+
+        // Calculer les mouvements LÉGAUX du roi SANS modifier ses possibilities
+        board.boardPiecesPositions[x][y].checkPossibilities(board, false);
+        ArrayList<int[]> kingLegalMoves = Piece.legalMove(board.boardPiecesPositions[x][y].possibilities, board, board.boardPiecesPositions[x][y]);
+
         // Si roi sans mouvement
-        if(board.boardPiecesPositions[x][y].possibilities.isEmpty()){
+        if(kingLegalMoves.isEmpty()){
 
             if(dangerousPiece.size() >= 2){
                 checkMate = true;
@@ -393,12 +429,6 @@ public class Board {
 
 
 
-    /**
-     * this methode can check if a player can nobody real move do.
-     * @param color : controle if this player color is Pat
-     * @param board :
-     * @return : return true, if Pat
-     */
 
 
 
@@ -406,32 +436,44 @@ public class Board {
 
     // regarder si le roi est en échec avant de tester cela
     public static void draw(Board board) {
-        String color = "white";
-        if(!board.whiteCheck ) {
+        // Vérifier si c'est un pat pour white (pas en échec mais pas de mouvement)
+        if(!board.whiteCheck) {
+            boolean hasMove = false;
             for (Piece[] row : board.boardPiecesPositions) {
                 for (Piece piece : row) {
-                    if (piece != null && piece.color.equalsIgnoreCase(color)) {
+                    if (piece != null && piece.color.equalsIgnoreCase("white")) {
                         piece.checkPossibilities(board, true);
                         if (!piece.possibilities.isEmpty()) {
-                            board.draw = true;
+                            hasMove = true;
+                            break;
                         }
                     }
                 }
+                if (hasMove) break;
+            }
+            if (!hasMove) {
+                board.draw = true;
             }
         }
 
-        color = "black";
+        // Vérifier si c'est un pat pour black (pas en échec mais pas de mouvement)
         if(!board.blackCheck) {
+            boolean hasMove = false;
             for (Piece[] row : board.boardPiecesPositions) {
                 for (Piece piece : row) {
-                    if (piece != null && piece.color.equalsIgnoreCase(color)) {
+                    if (piece != null && piece.color.equalsIgnoreCase("black")) {
                         piece.checkPossibilities(board, true);
                         if (!piece.possibilities.isEmpty()) {
+                            hasMove = true;
+                            break;
                         }
                     }
                 }
+                if (hasMove) break;
             }
-            board.draw = true;
+            if (!hasMove) {
+                board.draw = true;
+            }
         }
     }
 

@@ -54,6 +54,15 @@ public abstract class Piece {
 
         if (movePossibilities) {
             doneMove(board, this, target, true);
+
+            // ✅ CRITICAL: Mettre à jour les positions du roi SEULEMENT si c'est un roi!
+            if (this.getClass().getSimpleName().equals("King")) {
+                if(this.color.equalsIgnoreCase("white")){
+                    board.whiteKingPos = this.position;
+                } else {
+                    board.blackKingPos = this.position;
+                }
+            }
         } else {
             System.out.println("move impossible, check situation");
         }

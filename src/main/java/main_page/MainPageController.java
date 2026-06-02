@@ -144,13 +144,18 @@ public class MainPageController {
         // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
         loadJson();
 
-        System.out.println(jsonSettings.getBoolean("randomizeWhitePlayer"));
 
         if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
-            // Let player 1 be white
-            jsonSettings.put("player1", player1ComboBox.getValue());
-            jsonSettings.put("player2", player2ComboBox.getValue());
+            if (player1ComboBox.getValue() != null && player2ComboBox.getValue() != null){
+
+                jsonSettings.put("player1", player1ComboBox.getValue());
+                jsonSettings.put("player2", player2ComboBox.getValue());
+            }else{
+                jsonSettings.put("player1", "No player selected");
+                jsonSettings.put("player2", "No player selected");
+            }
         } else {
+            System.out.println("randomizing");
             if (random.nextBoolean()) {
                 jsonSettings.put("player1", player1ComboBox.getValue());
                 jsonSettings.put("player2", player2ComboBox.getValue());
@@ -158,15 +163,6 @@ public class MainPageController {
                 jsonSettings.put("player2", player1ComboBox.getValue());
                 jsonSettings.put("player1", player2ComboBox.getValue());
             }
-        }
-
-        if (player1ComboBox.getValue() != null && player2ComboBox.getValue() != null){
-
-            jsonSettings.put("player1", player1ComboBox.getValue());
-            jsonSettings.put("player2", player2ComboBox.getValue());
-        }else{
-            jsonSettings.put("player1", "No player selected");
-            jsonSettings.put("player2", "No player selected");
         }
 
         try {

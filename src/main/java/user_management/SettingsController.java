@@ -70,7 +70,7 @@ public class SettingsController {
             funnyMode.setSelected(true);
         }
         if (jsonSettings.getBoolean("randomizeWhitePlayer")){
-            funnyMode.setSelected(true);
+            randomizeWhitePlayer.setSelected(true);
         }
     }
 

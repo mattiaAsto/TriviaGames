@@ -63,8 +63,8 @@ public class Game_1_Controller {
 
     private String promotionChoice = null;
 
-    String player1Username;
-    String player2Username;
+    private String player1Username;
+    private String player2Username;
 
     Board board = new Board(true);
 
@@ -107,13 +107,12 @@ public class Game_1_Controller {
         player2Username = jsonSettings.getString("player2");
 
         useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
-        //player1Label.setText(player1);
-        //player2Label.setText(player2);
+        player1Label.setText(player1Username);
+        player2Label.setText(player2Username);
 
         resetBoardStyle();
 
         renderBoard(board.boardPiecesPositions);
-
     }
 
     @FXML
@@ -170,38 +169,45 @@ public class Game_1_Controller {
             lastPlayingColor = null;
             checkLabel.setText("White checkmate");
 
-            // Incrementing winner wins
-            JSONObject player = jsonUsers.getJSONObject(player2Index);
-            player.put("wins", player.getInt("wins") + 1);
+            if (!player2Username.equals("No player selected")){
+                // Incrementing winner wins
+                JSONObject player = jsonUsers.getJSONObject(player2Index);
+                player.put("wins", player.getInt("wins") + 1);
 
-            // Incrementing loser losses
-            player = jsonUsers.getJSONObject(player1Index);
-            player.put("losses", player.getInt("losses") + 1);
+                // Incrementing loser losses
+                player = jsonUsers.getJSONObject(player1Index);
+                player.put("losses", player.getInt("losses") + 1);
 
-            try {
-                Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
-            }catch (IOException e){
-                e.printStackTrace();
+                try {
+                    Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+                }catch (IOException e){
+                    e.printStackTrace();
+                }
             }
+
 
             endGamePopUp("Black", "Checkmate");
         }
+
         if (board.blackCheckMate){
             lastPlayingColor = null;
             checkLabel.setText("Black checkmate");
 
-            // Incrementing winner wins
-            JSONObject player = jsonUsers.getJSONObject(player1Index);
-            player.put("wins", player.getInt("wins") + 1);
+            if (!player2Username.equals("No player selected")) {
 
-            // Incrementing loser losses
-            player = jsonUsers.getJSONObject(player2Index);
-            player.put("losses", player.getInt("losses") + 1);
+                // Incrementing winner wins
+                JSONObject player = jsonUsers.getJSONObject(player1Index);
+                player.put("wins", player.getInt("wins") + 1);
 
-            try {
-                Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
-            }catch (IOException e){
-                e.printStackTrace();
+                // Incrementing loser losses
+                player = jsonUsers.getJSONObject(player2Index);
+                player.put("losses", player.getInt("losses") + 1);
+
+                try {
+                    Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
 
             endGamePopUp("White", "Checkmate");
@@ -211,13 +217,24 @@ public class Game_1_Controller {
             lastPlayingColor = null;
             checkLabel.setText("Draw, no one wins");
 
-            // Incrementing winner wins
-            JSONObject player = jsonUsers.getJSONObject(player1Index);
-            player.put("ties", player.getInt("ties") + 1);
+            if (!player2Username.equals("No player selected")) {
 
-            // Incrementing loser losses
-            player = jsonUsers.getJSONObject(player2Index);
-            player.put("ties", player.getInt("ties") + 1);
+
+                // Incrementing winner wins
+                JSONObject player = jsonUsers.getJSONObject(player1Index);
+                player.put("ties", player.getInt("ties") + 1);
+
+                // Incrementing loser losses
+                player = jsonUsers.getJSONObject(player2Index);
+                player.put("ties", player.getInt("ties") + 1);
+
+                try {
+                    Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+            }
 
             endGamePopUp("White", "Draw");
         }

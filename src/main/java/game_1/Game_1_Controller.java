@@ -275,6 +275,10 @@ public class Game_1_Controller {
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
 
+                if (selectedPiece.color.equals(lastPlayingColor)){
+                    return;
+                }
+
                 selectedSquare = clickedSquare;
 
                 highlightSquares(clickedSquare);

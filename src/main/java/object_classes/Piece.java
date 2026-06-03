@@ -4,13 +4,15 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-
+/**
+ * Abstract class containing all properties common to the class
+ */
 public abstract class Piece {
     public String color;
     public int[] position = new int[2];
     public ArrayList<int[]> possibilities = new ArrayList<>();
 
-
+// constructor
     public Piece(Piece[][] board, String color, int[] position) {
         this.color = color;
         this.position = position;
@@ -18,15 +20,16 @@ public abstract class Piece {
 
     }
 
+    // abstract method that checks the possible moves of a piece
     public abstract void checkPossibilities(Board board, boolean legalCheck);
 
     public int get_x() {
         return this.position[1];
     }
-
     public int get_y() {
         return this.position[0];
     }
+
 
     public void set_x(int x){
         this.position[1] = x;
@@ -35,16 +38,22 @@ public abstract class Piece {
         this.position[0] = y;
     }
 
+    //allows you to retrieve the ID of a part
     public String getFormattedName(){
         String type = this.getClass().getSimpleName().substring(0, 2).toUpperCase();
         String shortColor = this.color.substring(0, 1);
         return shortColor + "_" + type;
     }
 
-    // move fonction, reset the position and uptade the board
-    public void move(Board board, int[] target) {
 
+    /**
+     * method that checks whether the requested movement is permitted and then moves, this method simulates a movement
+     * @param board : array containing the chessboard and the pieces
+     * @param target : move requested by the player
+     */
+    public void move(Board board, int[] target) {
         boolean movePossibilities = false;
+
         for (int[] move : this.possibilities) {
             if (Arrays.equals(move, target)) {
                 movePossibilities = true;
@@ -54,87 +63,115 @@ public abstract class Piece {
 
         if (movePossibilities) {
             doneMove(board, this, target, true);
-
-            // ✅ CRITICAL: Mettre à jour les positions du roi SEULEMENT si c'est un roi!
-            if (this.getClass().getSimpleName().equals("King")) {
-                if(this.color.equalsIgnoreCase("white")){
-                    board.whiteKingPos = this.position;
-                } else {
-                    board.blackKingPos = this.position;
-                }
-            }
-        } else {
-            System.out.println("move impossible, check situation");
         }
-
-
-
 
         // check player check
         Board.controlCheck(board);
-
-
-
     }
 
-    public void getInfo() {
-        System.out.println("Color: " + this.color + "\n position: " + java.util.Arrays.toString(this.position) + "\n Possibilité:");
-        for (int i = 0; i < possibilities.size(); i++) {
-            System.out.println(java.util.Arrays.toString(possibilities.get(i)));
+    // move fonction, reset the position and uptade the board
+    protected static void doneMove(Board board, Piece piece, int[] target, Boolean save) {
+        int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
+
+        // eat
+        if (board.boardPiecesPositions[target[0]][target[1]] != null) {
+            if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
+                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]); // ✅ CORRIGÉ
+            } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
+                board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
+            }
         }
+
+        // update king position
+        if (piece.getClass().getSimpleName().equals("King")) {
+            if(piece.color.equalsIgnoreCase("white")){
+                board.whiteKingPos = piece.position;
+            } else {
+                board.blackKingPos = piece.position;
+            }
+        }
+
+        if(save) {
+            saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "");
+        }
+
+        // delet old piece and move piece
+        board.boardPiecesPositions[piece.position[0]][piece.position[1]] = null;
+        piece.position = new int[]{target[0], target[1]};
+        board.boardPiecesPositions[target[0]][target[1]] = piece;
     }
 
+    /**
+     * save the last move, This method then allows you to go back
+     * @param board :
+     * @param piece : array containing the chessboard and the pieces
+     * @param startPos : save the initial position bevor the move
+     * @param eatpiece : save if this move eat a piece
+     * @param infoMove : save if it's a promot move or a castle move
+     */
+    public static void saveMove(Board board, Piece piece, int[] startPos, Piece eatpiece, String infoMove) {
+        int[] savedPosition = Arrays.copyOf(startPos, 2);
+        Object[] saveLastMove = new Object[]{piece, savedPosition, eatpiece, infoMove};
+        board.lastMoves.add(saveLastMove);
+    }
+
+
+    /**
+     * Check if the move puts the player's king in check,
+     * @param possibilities : all possibilities for a move piece
+     * @param board : array containing the chessboard and the pieces
+     * @param piece : piece ( king, queen ..) who contains position, possibilities ...
+     * @return : return a new list of the reel piece possibilities
+     */
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
-
         int originalY = piece.position[0];
         int originalX = piece.position[1];
-
-
+        int[] kingPosToCheck;
         boolean isKing = piece.getClass().getSimpleName().equals("King");
+        Piece eatPiece = null;
+
 
         for (int[] move : possibilities) {
             int targetY = move[0];
             int targetX = move[1];
-
-
-            Piece capturedPiece = board.boardPiecesPositions[targetY][targetX];
-
+            eatPiece = board.boardPiecesPositions[targetY][targetX];
 
             board.boardPiecesPositions[originalY][originalX] = null;
             board.boardPiecesPositions[targetY][targetX] = piece;
             piece.position = new int[]{targetY, targetX};
 
-
-            int[] kingPosToCheck;
-            if (isKing) {
-
+           if (isKing) {
                 kingPosToCheck = new int[]{targetY, targetX};
             } else {
-
                 kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
             }
 
-
+            // check check with the simulate move
             if (checkUnderCheck(board, piece.color, kingPosToCheck).isEmpty()) {
                 returnPossibilities.add(new int[]{targetY, targetX});
             }
 
             piece.position = new int[]{originalY, originalX};
             board.boardPiecesPositions[originalY][originalX] = piece;
-            board.boardPiecesPositions[targetY][targetX] = capturedPiece;
+            board.boardPiecesPositions[targetY][targetX] = eatPiece;
         }
 
         return returnPossibilities;
     }
 
 
-
-
+    /**
+     * this method of checking whether the king is in check
+     * @param board : array containing the chessboard and the pieces
+     * @param color : king's check color
+     * @param kingPosition : We need to enter the king's position because this method is sometimes used to simulate a move
+     * @return : return the pieces that threaten the king
+     */
     public static ArrayList<Piece> checkUnderCheck(Board board, String color, int[] kingPosition) {
         ArrayList<Piece> dangerousPiece = new ArrayList<>();
 
-
+        // check all of the board
         for (Piece[] row : board.boardPiecesPositions) {
             for (Piece piece : row) {
                 if (piece != null && !piece.color.equals(color)) {
@@ -151,36 +188,20 @@ public abstract class Piece {
         return dangerousPiece;
     }
 
-    protected static void doneMove(Board board, Piece piece, int[] target, Boolean save) {
-        int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
 
-        // eat
-        if (board.boardPiecesPositions[target[0]][target[1]] != null) {
-            if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
-                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]); // ✅ CORRIGÉ
-            } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
-                board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
-            }
-        }
-
-        if(save) {
-            saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "");
-        }
-
-        board.boardPiecesPositions[piece.position[0]][piece.position[1]] = null;
-        piece.position = new int[]{target[0], target[1]};
-        board.boardPiecesPositions[target[0]][target[1]] = piece;
-    }
-
-    public static void saveMove(Board board, Piece piece, int[] target, Piece eatpiece, String infoMove) {
-        int[] savedTarget = Arrays.copyOf(target, 2);
-        Object[] saveLastMove = new Object[]{piece, savedTarget, eatpiece, infoMove};
-        board.lastMoves.add(saveLastMove);
-        if (board.lastMoves.size() > 8) {
-            board.lastMoves.remove(0);
+    // debug methode
+    public void getInfo() {
+        System.out.println("Color: " + this.color + "\n position: " + java.util.Arrays.toString(this.position) + "\n Possibilité:");
+        for (int i = 0; i < possibilities.size(); i++) {
+            System.out.println(java.util.Arrays.toString(possibilities.get(i)));
         }
     }
+
 
 }
+
+
+
+
 
 

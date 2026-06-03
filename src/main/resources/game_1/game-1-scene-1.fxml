@@ -12,30 +12,29 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <!-- SCACCHIERA -->
     <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+        <!--Label styleClass="captured-label" fx:id="player2Label" text="" /-->
+
         <GridPane fx:id="chessBoard" alignment="CENTER"
                   maxHeight="-Infinity" maxWidth="-Infinity"
                   prefHeight="640.0" prefWidth="640.0"
                   styleClass="chess-board" />
+
+        <!--Label styleClass="captured-label" fx:id="player1Label" text="" /-->
     </VBox>
 
-    <!-- PANNELLO LATERALE: tre blocchi separati, ognuno col suo wrapper -->
     <VBox alignment="TOP_CENTER" minWidth="400.0" prefWidth="400.0"
           spacing="0.0" styleClass="side-panel">
 
-        <!-- BLOCCO 1: morti bianchi — wrapper ruotato 180° -->
         <VBox styleClass="block-top" alignment="CENTER_LEFT" spacing="10.0">
             <Label styleClass="captured-label" text="Captured White Pieces (WD)" />
             <FlowPane fx:id="whiteDeadBox" prefHeight="150.0" prefWidth="360.0"
                       styleClass="dead-box dead-box-dark" />
         </VBox>
 
-        <!-- BLOCCO 2: info e bottoni — wrapper ruotato 90° -->
         <VBox styleClass="block-mid" alignment="CENTER" spacing="15.0" VBox.vgrow="ALWAYS">
-            <Label fx:id="turnLabel"      styleClass="status-label" text="Player Turn: White" />
-            <Label fx:id="checkLabel"     styleClass="status-label" text="White is checked" />
-            <Label fx:id="checkMateLabel" styleClass="status-label" text="White is checkmated" />
+            <Label fx:id="turnLabel"      styleClass="status-label" text="" />
+            <Label fx:id="checkLabel"     styleClass="status-label" text="" />
             <Button onAction="#handleUndo"    prefHeight="50.0" prefWidth="250.0"
                     styleClass="action-button" text="Undo" />
             <Button onAction="#handleTie"     prefHeight="50.0" prefWidth="250.0"
@@ -44,7 +43,6 @@
                     styleClass="action-button" text="Forfeit" />
         </VBox>
 
-        <!-- BLOCCO 3: morti neri — nessuna rotazione -->
         <VBox styleClass="block-bottom" alignment="CENTER_LEFT" spacing="10.0">
             <Label styleClass="captured-label" text="Captured Black Pieces (BD)" />
             <FlowPane fx:id="blackDeadBox" prefHeight="150.0" prefWidth="360.0"

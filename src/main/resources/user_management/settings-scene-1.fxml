@@ -13,6 +13,7 @@
         <CheckBox styleClass="section-label" fx:id="useChrono">Use a chronometer</CheckBox>
         <CheckBox styleClass="section-label" fx:id="tabletMode">Play on a touchscreen</CheckBox>
         <CheckBox styleClass="section-label" fx:id="funnyMode">Same game but make it funnier</CheckBox>
+        <CheckBox styleClass="section-label" fx:id="randomizeWhitePlayer">Randomize who plays white</CheckBox>
     </VBox>
 
     <HBox alignment="CENTER" spacing="10">

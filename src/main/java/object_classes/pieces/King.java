@@ -40,16 +40,21 @@ public class King extends Piece {
 
         if(classicMove) {
             super.move(board, target);
+        } else {
+            // ✅ Pour le roque: mettre à jour la position du roi et appeler controlCheck
+            if(this.color.equalsIgnoreCase("white")){
+                board.whiteKingPos = this.position;
+            } else {
+                board.blackKingPos = this.position;
+            }
+            Board.controlCheck(board);
         }
 
         if(this.color.equalsIgnoreCase("white")){
-               board.whiteKingPos = this.position;
-               board.whiteCastle = false; // ✅ directement accessible
+            board.whiteCastle = false;
         } else {
-               board.blackKingPos = this.position;
-               board.blackCastle = false;
+            board.blackCastle = false;
         }
-
     }
 
     @Override

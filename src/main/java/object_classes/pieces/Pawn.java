@@ -90,12 +90,12 @@ public class Pawn extends Piece {
         }
 
         // right case
-        if(this.position[1] != 7 && board.boardPiecesPositions[this.position[0]+min ][this.position[1]+1] != null && board.boardPiecesPositions[this.position[0]+min][this.position[1]+1].color != this.color  ){
+        if(this.position[1] != 7 && board.boardPiecesPositions[this.position[0]+min ][this.position[1]+1] != null && !board.boardPiecesPositions[this.position[0]+min][this.position[1]+1].color.equals(this.color)){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]+1});
         }
 
         // left case
-        if(this.position[1] != 0 && board.boardPiecesPositions[this.position[0]+min][this.position[1]-1] != null && board.boardPiecesPositions[this.position[0]+min][this.position[1]-1].color != this.color  ){
+        if(this.position[1] != 0 && board.boardPiecesPositions[this.position[0]+min][this.position[1]-1] != null && !board.boardPiecesPositions[this.position[0]+min][this.position[1]-1].color.equals(this.color)){
             this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
         }
 
@@ -129,18 +129,14 @@ public class Pawn extends Piece {
             int[] startPos = (int[]) lastMove[1];
             int[] target = piece.position;
 
-            if (enPassantPossible && piece instanceof Pawn && piece.color != this.color && Math.abs(target[0] - startPos[0]) == 2) {
+            // Vérifier: c'est un pion ennemi qui s'est déplacé de 2 cases
+            if (enPassantPossible && piece instanceof Pawn && !piece.color.equals(this.color) && Math.abs(target[0] - startPos[0]) == 2) {
 
-                if (this.position[1] == startPos[1] + 1 || this.position[1] == startPos[1] - 1) {
+                // Vérifier que je suis adjacent à la POSITION FINALE (target) du pion ennemi
+                if (this.position[1] == target[1] + 1 || this.position[1] == target[1] - 1) {
 
                     this.enPasssantPossibilities.add(new int[]{this.position[0] + max, target[1]});
                 }
-
-                System.out.println("enPassant possibilities:");
-                for (int[] move : this.enPasssantPossibilities) {
-                    System.out.println(Arrays.toString(move));
-                }
-
 
             }
         }

@@ -5,15 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.PopupControl;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
-import java.util.function.Consumer;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -44,9 +40,10 @@ public class Game_1_Controller {
     @FXML private FlowPane whiteDeadBox;
     @FXML private FlowPane blackDeadBox;
     @FXML private Label checkLabel;
-    @FXML private Label checkMateLabel;
+    @FXML private Label player1Label;
+    @FXML private Label player2Label;
 
-    // --- State Variables ---
+
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
@@ -58,6 +55,9 @@ public class Game_1_Controller {
     // white always plays first
     private String lastPlayingColor = "black";
     private String promotionChoice = null;
+
+    String player1;
+    String player2;
 
     Board board = new Board(true);
 
@@ -74,7 +74,12 @@ public class Game_1_Controller {
             e.getStackTrace();
         }
 
+        player1 = jsonSettings.getString("player1");
+        player2 = jsonSettings.getString("player2");
+
         useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
+        //player1Label.setText(player1);
+        //player2Label.setText(player2);
 
         resetBoardStyle();
 
@@ -95,7 +100,6 @@ public class Game_1_Controller {
 
     @FXML
     protected void handleForfeit(){System.out.println("ciao");}
-
 
 
     /**
@@ -127,6 +131,31 @@ public class Game_1_Controller {
     }
 
     /**
+     * Checks if one board has true variables on check, checkmate and draw
+     *
+     */
+    private void checkEndOfGame(){
+
+        if (board.whiteCheckMate){
+            lastPlayingColor = null;
+            checkLabel.setText("White checkmate");
+            endGamePopUp("Black", "Checkmate");
+
+        }
+        if (board.blackCheckMate){
+            lastPlayingColor = null;
+            checkLabel.setText("Black checkmate");
+            endGamePopUp("White", "Checkmate");
+        }
+
+        if (board.draw){
+            lastPlayingColor = null;
+            checkLabel.setText("Draw, no one wins");
+            endGamePopUp("White", "Draw");
+        }
+    }
+
+    /**
      * Method to render the pieces on the board
      * @param piecesPositions 2d table with the positio ns
      */
@@ -145,13 +174,7 @@ public class Game_1_Controller {
             checkLabel.setText("Black is checked");
         }
 
-        checkMateLabel.setText("");
-        if (board.whiteCheckMate){
-            checkMateLabel.setText("White checkmate");
-        }
-        if (board.blackCheckMate){
-            checkMateLabel.setText("Black checkmate");
-        }
+        checkEndOfGame();
 
         for (int i = 0; i < BOARD_SIZE; i++){
             for (int j = 0; j < BOARD_SIZE; j++){
@@ -192,62 +215,81 @@ public class Game_1_Controller {
         }
     }
 
+    private void highlightSquares(StackPane clickedSquare){
+        int y = GridPane.getRowIndex(clickedSquare);
+        int x = GridPane.getColumnIndex(clickedSquare);
+
+        Piece selectedPiece = board.getPceFromPosition(y, x);
+
+        // ✅ Vérifier que la pièce existe avant de calculer les possibilités
+        if (selectedPiece == null) {
+            selectedSquare = null;
+            return;
+        }
+
+        selectedPiece.checkPossibilities(board, true);
+
+        // make the square border green
+        String currentStyle = (String) clickedSquare.getUserData();
+        clickedSquare.setStyle(currentStyle +
+                "-fx-border-color: #e0e0e0, #00FF00; " +
+                "-fx-border-width: 1px, 3px; " +
+                "-fx-border-insets: 0px, 5px;");
+
+
+        ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
+
+        // higlight possible target locations for the piece
+        if (useHelpPossibilities) {
+            for (int i = 0; i < piecePossibilities.size(); i++) {
+                int y_square = piecePossibilities.get(i)[0];
+                int x_square = piecePossibilities.get(i)[1];
+
+                StackPane squareToHiglight = squares[y_square][x_square];
+
+                String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
+                        ? "#FFFFFF" : "#808080";
+
+                squareToHiglight.setStyle(
+                        "-fx-background-color: " + bgColor + "; " +
+                                "-fx-border-color: #e0e0e0, #00FF00; " +
+                                "-fx-border-width: 1px, 3px; " +
+                                "-fx-border-insets: 0px, 5px;"
+                );
+            }
+        }
+    }
+
+
     /**
      * Handles the user inputs on the board
      */
     private void handleSquareClick(StackPane clickedSquare) {
+
         // CASE 1: No piece is currently selected, highlight border and possible positions
         if (selectedSquare == null) {
             if (!clickedSquare.getChildren().isEmpty()) {
-
-                selectedSquare = clickedSquare;
 
                 int y = GridPane.getRowIndex(clickedSquare);
                 int x = GridPane.getColumnIndex(clickedSquare);
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
+
                 if (selectedPiece.color.equals(lastPlayingColor)){
-                    selectedSquare = null;
                     return;
                 }
 
+                selectedSquare = clickedSquare;
 
-                selectedPiece.checkPossibilities(board, true);
+                highlightSquares(clickedSquare);
 
-                // make the square border green
-                String currentStyle = (String) clickedSquare.getUserData();
-                clickedSquare.setStyle(currentStyle +
-                        "-fx-border-color: #e0e0e0, #00FF00; " +
-                        "-fx-border-width: 1px, 3px; " +
-                        "-fx-border-insets: 0px, 5px;");
-
-
-                ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
-
-                // higlight possible target locations for the piece
-                if (useHelpPossibilities){
-                    for (int i = 0; i < piecePossibilities.size(); i++){
-                        int y_square = piecePossibilities.get(i)[0];
-                        int x_square = piecePossibilities.get(i)[1];
-
-                        StackPane squareToHiglight = squares[y_square][x_square];
-
-                        String bgColor = ((GridPane.getRowIndex(squareToHiglight) + GridPane.getColumnIndex(squareToHiglight)) % 2 == 0)
-                                ? "#FFFFFF" : "#808080";
-
-                        squareToHiglight.setStyle(
-                                "-fx-background-color: " + bgColor + "; " +
-                                        "-fx-border-color: #e0e0e0, #00FF00; " +
-                                        "-fx-border-width: 1px, 3px; " +
-                                        "-fx-border-insets: 0px, 5px;"
-                        );
-                    }
-
-                }
             }
         }
+
         // CASE 2: A piece is already selected
         else {
+
+
             // Action A: Cancel selection
             if (clickedSquare == selectedSquare) {
                 selectedSquare = null;
@@ -255,6 +297,7 @@ public class Game_1_Controller {
                 renderBoard(board.boardPiecesPositions);
 
             }
+
             // Action B: Move / Capture
             else {
 
@@ -267,8 +310,6 @@ public class Game_1_Controller {
                 int x = GridPane.getColumnIndex(selectedSquare);
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
-
-                selectedPiece.checkPossibilities(board, true);
 
                 ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
 
@@ -303,7 +344,17 @@ public class Game_1_Controller {
 
                     detectPromotion(selectedPiece);
 
-                }else{
+                } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)){
+                    // click on same color but different piece
+                    selectedSquare = clickedSquare;
+
+                    resetBoardStyle();
+                    renderBoard(board.boardPiecesPositions);
+
+                    highlightSquares(squares[y_target][x_target]);
+
+                } else {
+                    // Not acceptable square or same square = deselect
                     selectedSquare = null;
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
@@ -313,6 +364,9 @@ public class Game_1_Controller {
         }
     }
 
+    /**
+     * Fill the graveyard on the UI with the eaten pieces
+     */
     private void populateGraveyard(){
 
         whiteDeadBox.getChildren().clear();
@@ -382,6 +436,8 @@ public class Game_1_Controller {
 
     @FXML
     private void promotionPopUp(String color, int y, int x){
+        // As default put a queen
+        promoteOnTheBoard("QU", color, y, x);
 
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-2.fxml"));
         try {
@@ -415,8 +471,51 @@ public class Game_1_Controller {
 
     }
 
+    @FXML
+    private void endGamePopUp(String color, String reason){
+
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-3.fxml"));
+        try {
+
+
+            Stage stage = (Stage) chessBoard.getScene().getWindow();
+            Scene scene = new Scene(fxmlLoader.load());
+
+            Game1_EndGame_Controller ctrlr = fxmlLoader.getController();
+            if (reason.equals("Draw")){
+                ctrlr.winnerLabel.setText("Tie game");
+                ctrlr.reasonLabel.setText("Draw");
+            }else {
+                ctrlr.winnerLabel.setText(color + " wins !!");
+                ctrlr.reasonLabel.setText(reason);
+            }
+
+
+            if (!jsonSettings.getBoolean("tabletMode")){
+                //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            } else {
+                //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            }
+
+            stage.setScene(scene);
+            stage.setMaximized(false);
+            stage.setMaximized(true);
+            stage.setTitle("Game 1 endgame");
+
+            stage.show();
+
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void promoteOnTheBoard(String type, String color, int y, int x){
         int[] position = new int[]{y, x};
+        Piece oldPiece = board.boardPiecesPositions[y][x];
+
+        // Nettoyer la position AVANT de créer la nouvelle pièce
+        board.boardPiecesPositions[y][x] = null;
+
         Piece newPiece = null;
 
         switch (type){
@@ -435,7 +534,12 @@ public class Game_1_Controller {
         }
 
         if (newPiece != null) {
-            board.boardPiecesPositions[y][x] = newPiece;
+            // Sauvegarder la promotion dans l'historique des coups
+            Piece.saveMove(board, newPiece, oldPiece.position, oldPiece, "promotion");
+
+            // Recalculer l'état du jeu (check, checkmate, draw)
+            Board.controlCheck(board);
+
             resetBoardStyle();
             renderBoard(board.boardPiecesPositions);
         }

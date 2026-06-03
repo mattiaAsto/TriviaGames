@@ -32,6 +32,7 @@ public class SettingsController {
     @FXML CheckBox useChrono;
     @FXML CheckBox tabletMode;
     @FXML CheckBox funnyMode;
+    @FXML CheckBox randomizeWhitePlayer;
 
 
     private JSONObject jsonSettings = new JSONObject();
@@ -68,6 +69,9 @@ public class SettingsController {
         if (jsonSettings.getBoolean("funnyMode")){
             funnyMode.setSelected(true);
         }
+        if (jsonSettings.getBoolean("randomizeWhitePlayer")){
+            randomizeWhitePlayer.setSelected(true);
+        }
     }
 
     @FXML
@@ -77,11 +81,13 @@ public class SettingsController {
         boolean chrono= useChrono.isSelected();
         boolean tablet = tabletMode.isSelected();
         boolean funny = funnyMode.isSelected();
+        boolean randomize = randomizeWhitePlayer.isSelected();
 
         jsonSettings.put("useHelpers", helper);
         jsonSettings.put("useChrono", chrono);
         jsonSettings.put("tabletMode", tablet);
         jsonSettings.put("funnyMode", funny);
+        jsonSettings.put("randomizeWhitePlayer", randomize);
 
         try {
             Files.write(Paths.get("src/main/databases/settings.json"), jsonSettings.toString(4).getBytes());

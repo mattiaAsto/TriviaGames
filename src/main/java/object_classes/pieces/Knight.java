@@ -29,7 +29,7 @@ public class Knight extends Piece {
                 }else{
                     j++;
                     if (this.position[0] != 1 && this.position[1]!=7){
-                        if(board.boardPiecesPositions[this.position[0]-2][this.position[1]+1] == null || board.boardPiecesPositions[this.position[0]-2][this.position[1]+1].color != this.color) {
+                        if(board.boardPiecesPositions[this.position[0]-2][this.position[1]+1] == null || !board.boardPiecesPositions[this.position[0]-2][this.position[1]+1].color.equals(this.color)) {
                             this.possibilities.add(new int[]{this.position[0] - 2, this.position[1] + 1});
                         }
                     }
@@ -39,7 +39,7 @@ public class Knight extends Piece {
                 // move x-1 ; y-2
                 j++;
                 if (this.position[0] != 0 && this.position[0] != 1 && this.position[1] != 0 ){
-                    if(board.boardPiecesPositions[this.position[0]-2][this.position[1]-1] == null || board.boardPiecesPositions[this.position[0]-2][this.position[1]-1].color != this.color) {
+                    if(board.boardPiecesPositions[this.position[0]-2][this.position[1]-1] == null || !board.boardPiecesPositions[this.position[0]-2][this.position[1]-1].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] - 2, this.position[1] - 1});
                     }
                 }
@@ -48,7 +48,7 @@ public class Knight extends Piece {
                 // move x+2 ; y-1
                 j++;
                 if(this.position[0] != 0 && this.position[1] !=6 && this.position[1]!= 7){
-                    if(board.boardPiecesPositions[this.position[0]-1][this.position[1]+2] == null || board.boardPiecesPositions[this.position[0]-1][this.position[1]+2].color != this.color) {
+                    if(board.boardPiecesPositions[this.position[0]-1][this.position[1]+2] == null || !board.boardPiecesPositions[this.position[0]-1][this.position[1]+2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] + 2});
                     }
                 }
@@ -57,7 +57,7 @@ public class Knight extends Piece {
                 // move x-2 ; y-1
                 j++;
                 if(this.position[0] != 0 && this.position[1] != 0 && this.position[1] != 1){
-                    if(board.boardPiecesPositions[this.position[0]-1][this.position[1]-2] == null || board.boardPiecesPositions[this.position[0]-1][this.position[1]-2].color != this.color) {
+                    if(board.boardPiecesPositions[this.position[0]-1][this.position[1]-2] == null || !board.boardPiecesPositions[this.position[0]-1][this.position[1]-2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] - 2});
                     }
                 }
@@ -72,7 +72,7 @@ public class Knight extends Piece {
                     }else{
                         j++;
                         if(this.position[1]!=7){
-                            if(board.boardPiecesPositions[this.position[0]+2][this.position[1]+1] == null || board.boardPiecesPositions[this.position[0]+2][this.position[1]+1].color != this.color) {
+                            if(board.boardPiecesPositions[this.position[0]+2][this.position[1]+1] == null || !board.boardPiecesPositions[this.position[0]+2][this.position[1]+1].color.equals(this.color)) {
                                 this.possibilities.add(new int[]{this.position[0] + 2, this.position[1] + 1});
                             }
                         }
@@ -83,7 +83,7 @@ public class Knight extends Piece {
                 // move x-1 ; y+2
                 j++;
                 if(this.position[1]!=0 && this.position[0] + 2 < 8){
-                    if(board.boardPiecesPositions[this.position[0]+2][this.position[1]-1] == null || board.boardPiecesPositions[this.position[0]+2][this.position[1]-1].color != this.color) {
+                    if(board.boardPiecesPositions[this.position[0]+2][this.position[1]-1] == null || !board.boardPiecesPositions[this.position[0]+2][this.position[1]-1].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] + 2, this.position[1] - 1});
                     }
                 }
@@ -92,7 +92,7 @@ public class Knight extends Piece {
                 // move x+2 ; y+1
                 j++;
                 if(this.position[1]!= 6 && this.position[1] != 7){
-                    if(board.boardPiecesPositions[this.position[0]+1][this.position[1] +2] == null || board.boardPiecesPositions[this.position[0]+1][this.position[1]+2].color != this.color) {
+                    if(board.boardPiecesPositions[this.position[0]+1][this.position[1] +2] == null || !board.boardPiecesPositions[this.position[0]+1][this.position[1]+2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] + 1, this.position[1] + 2});
                     }
                 }
@@ -100,7 +100,7 @@ public class Knight extends Piece {
             case 7:
                 // move x-2 ; y+1
                 if(this.position[1]!= 0 && this.position[1] != 1){
-                    if(board.boardPiecesPositions[this.position[0]+1][this.position[1] -2] == null || board.boardPiecesPositions[this.position[0]+1][this.position[1]-2].color != this.color) {
+                    if(board.boardPiecesPositions[this.position[0]+1][this.position[1] -2] == null || !board.boardPiecesPositions[this.position[0]+1][this.position[1]-2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] + 1, this.position[1] - 2});
                     }
                 }

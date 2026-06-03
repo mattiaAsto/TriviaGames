@@ -1,0 +1,367 @@
+[
+  {
+    "id": 1,
+    "name": "Level 1: Anastasia's Mate",
+    "instruction": "Sacrifice the Queen to open the file! (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Knight", "color": "white", "pos": [1, 4]},
+      {"type": "Rook", "color": "white", "pos": [5, 0]},
+      {"type": "Queen", "color": "white", "pos": [3, 7]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[3, 7], [1, 7]],
+      [[0, 7], [1, 7]],
+      [[5, 0], [5, 7]]
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Level 2: Smothered Trap",
+    "instruction": "Force the Rook to block its own King. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Rook", "color": "black", "pos": [0, 0]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Queen", "color": "white", "pos": [3, 3]},
+      {"type": "Knight", "color": "white", "pos": [2, 7]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[3, 3], [0, 6]],
+      [[0, 0], [0, 6]],
+      [[2, 7], [1, 5]]
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Level 3: Boden's Mate",
+    "instruction": "Criss-crossing Bishops are deadly. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 2]},
+      {"type": "Pawn", "color": "black", "pos": [1, 1]},
+      {"type": "Pawn", "color": "black", "pos": [2, 2]},
+      {"type": "Pawn", "color": "black", "pos": [1, 3]},
+      {"type": "Rook", "color": "black", "pos": [0, 3]},
+      {"type": "Queen", "color": "white", "pos": [4, 0]},
+      {"type": "Bishop", "color": "white", "pos": [4, 5]},
+      {"type": "Bishop", "color": "white", "pos": [4, 2]},
+      {"type": "King", "color": "white", "pos": [7, 7]}
+    ],
+    "moves": [
+      [[4, 0], [2, 2]],
+      [[1, 1], [2, 2]],
+      [[4, 2], [2, 0]]
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Level 4: The Royal Fork",
+    "instruction": "Use the Knight to attack both the King and the Queen at the same time!",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 6]},
+      {"type": "Queen", "color": "black", "pos": [0, 2]},
+      {"type": "Knight", "color": "white", "pos": [4, 4]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[4, 4], [2, 5]],
+      [[0, 6], [0, 7]],
+      [[2, 5], [0, 2]]
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Level 5: The Skewer (Enfilade)",
+    "instruction": "Force the King to move so you can capture the Queen behind him.",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [2, 2]},
+      {"type": "Queen", "color": "black", "pos": [0, 0]},
+      {"type": "Bishop", "color": "white", "pos": [5, 5]},
+      {"type": "King", "color": "white", "pos": [7, 7]}
+    ],
+    "moves": [
+      [[5, 5], [3, 3]],
+      [[2, 2], [1, 2]],
+      [[3, 3], [0, 0]]
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Level 6: The Ladder Mate",
+    "instruction": "Use your two Rooks to walk the King to the edge of the board. (Mate in 4)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [3, 4]},
+      {"type": "Rook", "color": "white", "pos": [6, 0]},
+      {"type": "Rook", "color": "white", "pos": [7, 1]},
+      {"type": "King", "color": "white", "pos": [7, 7]}
+    ],
+    "moves": [
+      [[6, 0], [3, 0]],
+      [[3, 4], [2, 4]],
+      [[7, 1], [2, 1]],
+      [[2, 4], [1, 4]],
+      [[3, 0], [1, 0]],
+      [[1, 4], [0, 4]],
+      [[2, 1], [0, 1]]
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Level 7: Discovered Attack",
+    "instruction": "Move the Rook to unleash a deadly attack from your Bishop! (Win the Queen)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Queen", "color": "black", "pos": [1, 6]},
+      {"type": "Bishop", "color": "white", "pos": [2, 5]},
+      {"type": "Rook", "color": "white", "pos": [1, 7]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[1, 7], [1, 0]],
+      [[0, 7], [0, 6]],
+      [[1, 0], [1, 6]]
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Level 8: Back Rank Decoy",
+    "instruction": "Sacrifice the Queen to pull the defender away from the back rank. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 5]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Rook", "color": "black", "pos": [0, 4]},
+      {"type": "Queen", "color": "black", "pos": [0, 2]},
+      {"type": "Queen", "color": "white", "pos": [4, 4]},
+      {"type": "Rook", "color": "white", "pos": [7, 4]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[4, 4], [0, 4]],
+      [[0, 2], [0, 4]],
+      [[7, 4], [0, 4]]
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Level 9: Double Check",
+    "instruction": "When in double check, the King MUST move. Use it to force a mate! (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Rook", "color": "white", "pos": [1, 6]},
+      {"type": "Bishop", "color": "white", "pos": [4, 3]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[1, 6], [0, 6]],
+      [[0, 7], [0, 6]],
+      [[4, 3], [0, 7]]
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Level 10: Kiss of Death",
+    "instruction": "The most common checkmate in chess. Support your Queen! (Mate in 1)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 4]},
+      {"type": "Queen", "color": "white", "pos": [3, 4]},
+      {"type": "King", "color": "white", "pos": [2, 4]}
+    ],
+    "moves": [
+      [[3, 4], [1, 4]]
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Level 11: Remove the Defender",
+    "instruction": "Destroy the Knight protecting the h7 square to deliver mate. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Knight", "color": "black", "pos": [2, 5]},
+      {"type": "Queen", "color": "white", "pos": [3, 7]},
+      {"type": "Rook", "color": "white", "pos": [7, 5]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[7, 5], [2, 5]],
+      [[1, 6], [2, 5]],
+      [[3, 7], [1, 7]]
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Level 12: The Deflection",
+    "instruction": "Force the Black Pawn to move so the path to the King is open! (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 0]},
+      {"type": "Pawn", "color": "black", "pos": [1, 0]},
+      {"type": "Pawn", "color": "black", "pos": [1, 1]},
+      {"type": "Rook", "color": "black", "pos": [0, 2]},
+      {"type": "Queen", "color": "white", "pos": [4, 4]},
+      {"type": "Knight", "color": "white", "pos": [3, 1]},
+      {"type": "King", "color": "white", "pos": [7, 7]}
+    ],
+    "moves": [
+      [[4, 4], [2, 2]],
+      [[1, 1], [2, 2]],
+      [[3, 1], [1, 2]]
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Level 13: The Magnet Sacrifice",
+    "instruction": "Sacrifice the Queen to pull the King onto a fatal square. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Rook", "color": "black", "pos": [0, 6]},
+      {"type": "Pawn", "color": "white", "pos": [2, 5]},
+      {"type": "Queen", "color": "white", "pos": [2, 7]},
+      {"type": "Rook", "color": "white", "pos": [7, 6]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[2, 7], [1, 7]],
+      [[0, 7], [1, 7]],
+      [[7, 6], [7, 7]]
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Level 14: Deflection to Back Rank",
+    "instruction": "Sacrifice the Queen to pull the Rook away from the back rank. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 5]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Rook", "color": "black", "pos": [0, 4]},
+      {"type": "Queen", "color": "white", "pos": [6, 0]},
+      {"type": "Knight", "color": "white", "pos": [3, 6]},
+      {"type": "Rook", "color": "white", "pos": [7, 3]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[6, 0], [1, 5]],
+      [[0, 4], [1, 5]],
+      [[7, 3], [0, 3]]
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Level 15: Discovered Check",
+    "instruction": "Move the Knight with check to reveal an attack on the Queen. (Win the Queen)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 6]},
+      {"type": "Queen", "color": "black", "pos": [2, 2]},
+      {"type": "Bishop", "color": "white", "pos": [6, 6]},
+      {"type": "Knight", "color": "white", "pos": [4, 4]},
+      {"type": "King", "color": "white", "pos": [7, 7]}
+    ],
+    "moves": [
+      [[4, 4], [2, 5]],
+      [[0, 6], [0, 7]],
+      [[6, 6], [2, 2]]
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Level 16: The Deadly Double Check",
+    "instruction": "Double check forces the King to move into a corner. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Rook", "color": "white", "pos": [7, 6]},
+      {"type": "Bishop", "color": "white", "pos": [4, 3]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[7, 6], [1, 6]],
+      [[0, 6], [0, 7]],
+      [[1, 6], [0, 6]]
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Level 17: The Pinned Defender",
+    "instruction": "The Black Rook cannot recapture because it is pinned by the Bishop! (Mate in 1)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Rook", "color": "black", "pos": [0, 6]},
+      {"type": "Queen", "color": "white", "pos": [2, 7]},
+      {"type": "Bishop", "color": "white", "pos": [5, 2]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[2, 7], [1, 7]]
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Level 18: Greco's Rook Sacrifice",
+    "instruction": "Sacrifice the Queen to clear the H-file for the Rook. (Mate in 2)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Queen", "color": "white", "pos": [3, 7]},
+      {"type": "Bishop", "color": "white", "pos": [4, 2]},
+      {"type": "Rook", "color": "white", "pos": [7, 6]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[3, 7], [1, 7]],
+      [[0, 7], [1, 7]],
+      [[7, 6], [7, 7]]
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Level 19: Support Mate",
+    "instruction": "Use your Pawn to support the Queen's final blow. (Mate in 1)",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 4]},
+      {"type": "Rook", "color": "black", "pos": [0, 3]},
+      {"type": "Rook", "color": "black", "pos": [0, 5]},
+      {"type": "Queen", "color": "white", "pos": [3, 4]},
+      {"type": "Pawn", "color": "white", "pos": [4, 4]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[3, 4], [1, 4]]
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Level 20: The Ultimate Smothered Mate",
+    "instruction": "A masterpiece in 4 moves! Check, double check, sacrifice, and smother!",
+    "pieces": [
+      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "Rook", "color": "black", "pos": [0, 5]},
+      {"type": "Pawn", "color": "black", "pos": [1, 6]},
+      {"type": "Pawn", "color": "black", "pos": [1, 7]},
+      {"type": "Queen", "color": "white", "pos": [4, 2]},
+      {"type": "Knight", "color": "white", "pos": [3, 6]},
+      {"type": "King", "color": "white", "pos": [7, 0]}
+    ],
+    "moves": [
+      [[3, 6], [1, 5]],
+      [[0, 7], [0, 6]],
+      [[1, 5], [2, 7]],
+      [[0, 6], [0, 7]],
+      [[4, 2], [0, 6]],
+      [[0, 5], [0, 6]],
+      [[2, 7], [1, 5]]
+    ]
+  }
+]

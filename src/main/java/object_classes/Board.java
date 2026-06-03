@@ -168,23 +168,14 @@ public class Board {
         Knight blackKnight2 = new Knight(boardPiecesPositions, "black", new int[]{0,6});
         Rook blackRook2 = new Rook(boardPiecesPositions, "black", new int[]{0,7});
 
-        Pawn blackPawn1 = new Pawn(boardPiecesPositions, "black", new int[]{1,0});
-        Pawn blackPawn2 = new Pawn(boardPiecesPositions, "black", new int[]{1,1});
-        Pawn blackPawn3 = new Pawn(boardPiecesPositions, "black", new int[]{1,2});
-        Pawn blackPawn4 = new Pawn(boardPiecesPositions, "black", new int[]{1,3});
-        Pawn blackPawn5 = new Pawn(boardPiecesPositions, "black", new int[]{1,4});
-        Pawn blackPawn6 = new Pawn(boardPiecesPositions, "black", new int[]{1,5});
-        Pawn blackPawn7 = new Pawn(boardPiecesPositions, "black", new int[]{1,6});
-        Pawn blackPawn8 = new Pawn(boardPiecesPositions, "black", new int[]{1,7});
 
-        Pawn whitePawn1 = new Pawn(boardPiecesPositions, "white", new int[]{6,0});
-        Pawn whitePawn2 = new Pawn(boardPiecesPositions, "white", new int[]{6,1});
-        Pawn whitePawn3 = new Pawn(boardPiecesPositions, "white", new int[]{6,2});
-        Pawn whitePawn4 = new Pawn(boardPiecesPositions, "white", new int[]{6,3});
-        Pawn whitePawn5 = new Pawn(boardPiecesPositions, "white", new int[]{6,4});
-        Pawn whitePawn6 = new Pawn(boardPiecesPositions, "white", new int[]{6,5});
-        Pawn whitePawn7 = new Pawn(boardPiecesPositions, "white", new int[]{6,6});
-        Pawn whitePawn8 = new Pawn(boardPiecesPositions, "white", new int[]{6,7});
+        for (int i = 0; i < 8; i++){
+            new Pawn(boardPiecesPositions, "black", new int[]{1,i});
+        }
+
+        for (int i = 0; i < 8; i++){
+            new Pawn(boardPiecesPositions, "white", new int[]{6,i});
+        }
 
         Rook whiteRook1 = new Rook(boardPiecesPositions, "white", new int[]{7,0});
         Knight whiteKnight1 = new Knight(boardPiecesPositions, "white", new int[]{7,1});

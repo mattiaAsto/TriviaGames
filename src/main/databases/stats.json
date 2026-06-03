@@ -1,14 +1,14 @@
 [
     {
-        "wins": 5,
-        "ties": 1,
-        "losses": 3,
+        "wins": 1,
+        "ties": 0,
+        "losses": 0,
         "username": "Gioele"
     },
     {
         "wins": 0,
         "ties": 0,
-        "losses": 0,
-        "username": "Mattia, baffo"
+        "losses": 1,
+        "username": "Mattia"
     }
 ]

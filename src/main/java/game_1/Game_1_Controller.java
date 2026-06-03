@@ -26,6 +26,7 @@ import object_classes.pieces.Bishop;
 import object_classes.pieces.Knight;
 import object_classes.pieces.Queen;
 import object_classes.pieces.Rook;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -50,14 +51,20 @@ public class Game_1_Controller {
     private boolean boardFlipped = false;
 
     private boolean useHelpPossibilities = true;
+
     private JSONObject jsonSettings = new JSONObject();
+    private JSONArray jsonUsers = new JSONArray();
+
+    private int player1Index;
+    private int player2Index;
 
     // white always plays first
     private String lastPlayingColor = "black";
+
     private String promotionChoice = null;
 
-    String player1;
-    String player2;
+    String player1Username;
+    String player2Username;
 
     Board board = new Board(true);
 
@@ -74,8 +81,30 @@ public class Game_1_Controller {
             e.getStackTrace();
         }
 
-        player1 = jsonSettings.getString("player1");
-        player2 = jsonSettings.getString("player2");
+        player1Username = jsonSettings.getString("player1");
+        player2Username = jsonSettings.getString("player2");
+
+        // load the players json and search their index
+        try {
+            String content = new String(Files.readAllBytes(Paths.get("src/main/databases/stats.json")));
+            jsonUsers = new JSONArray(content);
+
+            for (int i = 0; i < jsonUsers.length(); i++) {
+                if (jsonUsers.getJSONObject(i).getString("username").equals(player1Username)){
+                    player1Index = i;
+                }
+
+                if (jsonUsers.getJSONObject(i).getString("username").equals(player2Username)){
+                    player2Index = i;
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        player1Username = jsonSettings.getString("player1");
+        player2Username = jsonSettings.getString("player2");
 
         useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
         //player1Label.setText(player1);
@@ -136,23 +165,63 @@ public class Game_1_Controller {
      */
     private void checkEndOfGame(){
 
+
         if (board.whiteCheckMate){
             lastPlayingColor = null;
             checkLabel.setText("White checkmate");
-            endGamePopUp("Black", "Checkmate");
 
+            // Incrementing winner wins
+            JSONObject player = jsonUsers.getJSONObject(player2Index);
+            player.put("wins", player.getInt("wins") + 1);
+
+            // Incrementing loser losses
+            player = jsonUsers.getJSONObject(player1Index);
+            player.put("losses", player.getInt("losses") + 1);
+
+            try {
+                Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+
+            endGamePopUp("Black", "Checkmate");
         }
         if (board.blackCheckMate){
             lastPlayingColor = null;
             checkLabel.setText("Black checkmate");
+
+            // Incrementing winner wins
+            JSONObject player = jsonUsers.getJSONObject(player1Index);
+            player.put("wins", player.getInt("wins") + 1);
+
+            // Incrementing loser losses
+            player = jsonUsers.getJSONObject(player2Index);
+            player.put("losses", player.getInt("losses") + 1);
+
+            try {
+                Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+
             endGamePopUp("White", "Checkmate");
         }
 
         if (board.draw){
             lastPlayingColor = null;
             checkLabel.setText("Draw, no one wins");
+
+            // Incrementing winner wins
+            JSONObject player = jsonUsers.getJSONObject(player1Index);
+            player.put("ties", player.getInt("ties") + 1);
+
+            // Incrementing loser losses
+            player = jsonUsers.getJSONObject(player2Index);
+            player.put("ties", player.getInt("ties") + 1);
+
             endGamePopUp("White", "Draw");
         }
+
     }
 
     /**

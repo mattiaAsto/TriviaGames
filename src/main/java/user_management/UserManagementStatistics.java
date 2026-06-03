@@ -71,7 +71,7 @@ public class UserManagementStatistics {
                 // UGLY ASS DOUBLE CASTING cause I need an int for the display
                 int winRаte =(int) (((float) wins / total) * 100);
                 // YESSSS  I know it approximates by defect, but I don't give a ...
-                // thinking about could have converted float to string and sliced it...
+                // thinking about it, could have converted float to string and sliced it...
 
                 // guess I'll do it then...
                 float tempRate = (float) (wins * 100) / total;
@@ -80,10 +80,16 @@ public class UserManagementStatistics {
 
                 // WHELPPP I think Float.toString also approximates by defect :((((( I'm cooked
 
-                winRateValue.setText(winRate + "%");
-
                 // HEHEHEHEEHHEHEHEHEHEHEEHHEHE took me some time to figure out how to have same name of the variable even
                 // though I can't really make it another type, check out the 'a', it's the cyrillic one ehehhheheheh
+
+                // WHELPPPPPP NUMBER 2, slicing cuts the 100% to 10%, gotta approximate the float then
+
+                winRate = Float.toString(Math.round(tempRate));
+
+                winRateValue.setText(winRate + "%");
+
+
 
             } else{
                 winRateValue.setText("Not enough data");

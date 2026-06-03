@@ -1,8 +1,8 @@
 {
     "tabletMode": false,
     "funnyMode": true,
-    "player1": "No player selected",
-    "player2": "No player selected",
+    "player1": "Gioele",
+    "player2": "Mattia",
     "useHelpers": true,
     "useChrono": false,
     "randomizeWhitePlayer": false

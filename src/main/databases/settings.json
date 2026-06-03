@@ -1,9 +1,9 @@
 {
-    "tabletMode": true,
-    "funnyMode": true,
+    "tabletMode": false,
+    "funnyMode": false,
     "player1": "No player selected",
     "player2": "No player selected",
     "useHelpers": true,
-    "useChrono": true,
-    "randomizeWhitePlayer": true
+    "useChrono": false,
+    "randomizeWhitePlayer": false
 }

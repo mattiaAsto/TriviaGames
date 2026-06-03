@@ -17,6 +17,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
@@ -124,10 +125,54 @@ public class Game_1_Controller {
     }
 
     @FXML
-    protected void handleTie(){System.out.println("ciao");}
+    protected void handleTie() throws InterruptedException {
+        runReplay();
+    }
+
+    protected void runReplay() throws InterruptedException {
+        ArrayList<Object[]> history = board.reverseLastMoves();
+        Board historyBoard = new Board(true);
+        historyBoard.lastMoves = history;
+
+        this.board = historyBoard;
+
+        resetBoardStyle();
+        renderBoard(board.boardPiecesPositions);
+
+        // DISCLAIMER, this part, using multi thread has been created with the help of AI
+        new Thread(() -> {
+            for (int i = 0; i < history.size(); i++) {
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                // In JavaFX si usa Platform.runLater
+                javafx.application.Platform.runLater(() -> {
+                    historyBoard.doMoveOnReplay();
+                    resetBoardStyle();
+                    renderBoard(historyBoard.boardPiecesPositions);
+                    populateGraveyard();
+                });
+            }
+        }).start();
+    }
 
     @FXML
-    protected void handleForfeit(){System.out.println("ciao");}
+    protected void handleForfeit(){
+        if (lastPlayingColor.equals("white")) {
+
+            board.blackCheckMate = true;
+            resetBoardStyle();
+            renderBoard(board.boardPiecesPositions);
+
+        } else {
+            board.whiteCheckMate = true;
+            resetBoardStyle();
+            renderBoard(board.boardPiecesPositions);
+        }
+    }
 
 
     /**
@@ -166,7 +211,6 @@ public class Game_1_Controller {
 
 
         if (board.whiteCheckMate){
-            lastPlayingColor = null;
             checkLabel.setText("White checkmate");
 
             if (!player2Username.equals("No player selected")){
@@ -190,7 +234,7 @@ public class Game_1_Controller {
         }
 
         if (board.blackCheckMate){
-            lastPlayingColor = null;
+
             checkLabel.setText("Black checkmate");
 
             if (!player2Username.equals("No player selected")) {
@@ -214,7 +258,6 @@ public class Game_1_Controller {
         }
 
         if (board.draw){
-            lastPlayingColor = null;
             checkLabel.setText("Draw, no one wins");
 
             if (!player2Username.equals("No player selected")) {
@@ -564,10 +607,12 @@ public class Game_1_Controller {
         try {
 
 
-            Stage stage = (Stage) chessBoard.getScene().getWindow();
+            Stage stage = new Stage();
             Scene scene = new Scene(fxmlLoader.load());
 
             Game1_EndGame_Controller ctrlr = fxmlLoader.getController();
+            ctrlr.setController(this);
+
             if (reason.equals("Draw")){
                 ctrlr.winnerLabel.setText("Tie game");
                 ctrlr.reasonLabel.setText("Draw");
@@ -621,7 +666,7 @@ public class Game_1_Controller {
 
         if (newPiece != null) {
             // Sauvegarder la promotion dans l'historique des coups
-            Piece.saveMove(board, newPiece, oldPiece.position, oldPiece, "promotion");
+            Piece.saveMove(board, newPiece, oldPiece.position, oldPiece, "promotion", position);
 
             // Recalculer l'état du jeu (check, checkmate, draw)
             Board.controlCheck(board);

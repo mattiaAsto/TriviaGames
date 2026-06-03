@@ -90,7 +90,7 @@ public abstract class Piece {
         }
 
         if(save) {
-            saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "");
+            saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "", target);
         }
 
         // delet old piece and move piece
@@ -107,9 +107,9 @@ public abstract class Piece {
      * @param eatpiece : save if this move eat a piece
      * @param infoMove : save if it's a promot move or a castle move
      */
-    public static void saveMove(Board board, Piece piece, int[] startPos, Piece eatpiece, String infoMove) {
+    public static void saveMove(Board board, Piece piece, int[] startPos, Piece eatpiece, String infoMove, int[] target) {
         int[] savedPosition = Arrays.copyOf(startPos, 2);
-        Object[] saveLastMove = new Object[]{piece, savedPosition, eatpiece, infoMove};
+        Object[] saveLastMove = new Object[]{piece, savedPosition, eatpiece, infoMove, target};
         board.lastMoves.add(saveLastMove);
     }
 

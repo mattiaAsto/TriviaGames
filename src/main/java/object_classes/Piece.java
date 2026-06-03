@@ -4,13 +4,15 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-
+/**
+ * Abstract class containing all properties common to the class
+ */
 public abstract class Piece {
     public String color;
     public int[] position = new int[2];
     public ArrayList<int[]> possibilities = new ArrayList<>();
 
-
+// constructor
     public Piece(Piece[][] board, String color, int[] position) {
         this.color = color;
         this.position = position;
@@ -18,15 +20,16 @@ public abstract class Piece {
 
     }
 
+    // abstract method that checks the possible moves of a piece
     public abstract void checkPossibilities(Board board, boolean legalCheck);
 
     public int get_x() {
         return this.position[1];
     }
-
     public int get_y() {
         return this.position[0];
     }
+
 
     public void set_x(int x){
         this.position[1] = x;
@@ -35,6 +38,7 @@ public abstract class Piece {
         this.position[0] = y;
     }
 
+    //allows you to retrieve the ID of a part
     public String getFormattedName(){
         String type = this.getClass().getSimpleName().substring(0, 2).toUpperCase();
         String shortColor = this.color.substring(0, 1);
@@ -42,9 +46,15 @@ public abstract class Piece {
     }
 
     // move fonction, reset the position and uptade the board
-    public void move(Board board, int[] target) {
 
+    /**
+     * method that checks whether the requested movement is permitted and then moves
+     * @param board : An array containing the chessboard and the pieces
+     * @param target : move requested by the player
+     */
+    public void move(Board board, int[] target) {
         boolean movePossibilities = false;
+
         for (int[] move : this.possibilities) {
             if (Arrays.equals(move, target)) {
                 movePossibilities = true;
@@ -54,35 +64,13 @@ public abstract class Piece {
 
         if (movePossibilities) {
             doneMove(board, this, target, true);
-
-            // ✅ CRITICAL: Mettre à jour les positions du roi SEULEMENT si c'est un roi!
-            if (this.getClass().getSimpleName().equals("King")) {
-                if(this.color.equalsIgnoreCase("white")){
-                    board.whiteKingPos = this.position;
-                } else {
-                    board.blackKingPos = this.position;
-                }
-            }
-        } else {
-            System.out.println("move impossible, check situation");
         }
-
-
-
 
         // check player check
         Board.controlCheck(board);
-
-
-
     }
 
-    public void getInfo() {
-        System.out.println("Color: " + this.color + "\n position: " + java.util.Arrays.toString(this.position) + "\n Possibilité:");
-        for (int i = 0; i < possibilities.size(); i++) {
-            System.out.println(java.util.Arrays.toString(possibilities.get(i)));
-        }
-    }
+
 
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
         ArrayList<int[]> returnPossibilities = new ArrayList<>();
@@ -163,10 +151,20 @@ public abstract class Piece {
             }
         }
 
+        // update king position
+        if (piece.getClass().getSimpleName().equals("King")) {
+            if(piece.color.equalsIgnoreCase("white")){
+                board.whiteKingPos = piece.position;
+            } else {
+                board.blackKingPos = piece.position;
+            }
+        }
+
         if(save) {
             saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "");
         }
 
+        // delet old piece and move piece
         board.boardPiecesPositions[piece.position[0]][piece.position[1]] = null;
         piece.position = new int[]{target[0], target[1]};
         board.boardPiecesPositions[target[0]][target[1]] = piece;
@@ -181,6 +179,21 @@ public abstract class Piece {
         }
     }
 
+
+
+    // debug methode
+    public void getInfo() {
+        System.out.println("Color: " + this.color + "\n position: " + java.util.Arrays.toString(this.position) + "\n Possibilité:");
+        for (int i = 0; i < possibilities.size(); i++) {
+            System.out.println(java.util.Arrays.toString(possibilities.get(i)));
+        }
+    }
+
+
 }
+
+
+
+
 
 

@@ -196,9 +196,38 @@ public class MainPageController {
         }
     }
 
+    /**
+     * Handles the launch of Game 2 (Training Mode).
+     * Loads the user settings and opens the game-2-scene.fxml interface in a new window.
+     */
     @FXML
-    protected void handleGame2(){
-        System.out.println("handleGame2");
+    protected void handleGame2() {
+        // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
+        loadJson();
+
+        // Make sure the path matches where you placed the game-2-scene.fxml file
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_2/game-2-scene-1.fxml"));
+        try {
+            Stage stage = new Stage();
+            Scene scene = new Scene(fxmlLoader.load());
+
+            // Apply the appropriate CSS based on tablet mode setting
+            // Assuming we reuse the board styles from game 1, adjust paths if you made new ones for game 2
+            if (!jsonSettings.getBoolean("tabletMode")){
+                scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            } else {
+                scene.getStylesheets().add(getClass().getResource("/game_1/styleTablet.css").toExternalForm());
+            }
+
+            stage.setScene(scene);
+            stage.setTitle("Training Mode");
+            stage.setMaximized(false);
+            stage.setMaximized(true); // change to false to have it small version
+
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

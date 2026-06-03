@@ -45,11 +45,10 @@ public abstract class Piece {
         return shortColor + "_" + type;
     }
 
-    // move fonction, reset the position and uptade the board
 
     /**
-     * method that checks whether the requested movement is permitted and then moves
-     * @param board : An array containing the chessboard and the pieces
+     * method that checks whether the requested movement is permitted and then moves, this method simulates a movement
+     * @param board : array containing the chessboard and the pieces
      * @param target : move requested by the player
      */
     public void move(Board board, int[] target) {
@@ -70,75 +69,7 @@ public abstract class Piece {
         Board.controlCheck(board);
     }
 
-
-
-    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
-        ArrayList<int[]> returnPossibilities = new ArrayList<>();
-
-        int originalY = piece.position[0];
-        int originalX = piece.position[1];
-
-
-        boolean isKing = piece.getClass().getSimpleName().equals("King");
-
-        for (int[] move : possibilities) {
-            int targetY = move[0];
-            int targetX = move[1];
-
-
-            Piece capturedPiece = board.boardPiecesPositions[targetY][targetX];
-
-
-            board.boardPiecesPositions[originalY][originalX] = null;
-            board.boardPiecesPositions[targetY][targetX] = piece;
-            piece.position = new int[]{targetY, targetX};
-
-
-            int[] kingPosToCheck;
-            if (isKing) {
-
-                kingPosToCheck = new int[]{targetY, targetX};
-            } else {
-
-                kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
-            }
-
-
-            if (checkUnderCheck(board, piece.color, kingPosToCheck).isEmpty()) {
-                returnPossibilities.add(new int[]{targetY, targetX});
-            }
-
-            piece.position = new int[]{originalY, originalX};
-            board.boardPiecesPositions[originalY][originalX] = piece;
-            board.boardPiecesPositions[targetY][targetX] = capturedPiece;
-        }
-
-        return returnPossibilities;
-    }
-
-
-
-
-    public static ArrayList<Piece> checkUnderCheck(Board board, String color, int[] kingPosition) {
-        ArrayList<Piece> dangerousPiece = new ArrayList<>();
-
-
-        for (Piece[] row : board.boardPiecesPositions) {
-            for (Piece piece : row) {
-                if (piece != null && !piece.color.equals(color)) {
-                    piece.checkPossibilities(board, false);
-                    for (int[] move : piece.possibilities) {
-                        if (Arrays.equals(move, kingPosition)) {
-                            dangerousPiece.add(piece);
-                        }
-                    }
-                }
-            }
-        }
-
-        return dangerousPiece;
-    }
-
+    // move fonction, reset the position and uptade the board
     protected static void doneMove(Board board, Piece piece, int[] target, Boolean save) {
         int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
 
@@ -170,15 +101,92 @@ public abstract class Piece {
         board.boardPiecesPositions[target[0]][target[1]] = piece;
     }
 
-    public static void saveMove(Board board, Piece piece, int[] target, Piece eatpiece, String infoMove) {
-        int[] savedTarget = Arrays.copyOf(target, 2);
-        Object[] saveLastMove = new Object[]{piece, savedTarget, eatpiece, infoMove};
+    /**
+     * save the last move, This method then allows you to go back
+     * @param board :
+     * @param piece : array containing the chessboard and the pieces
+     * @param startPos : save the initial position bevor the move
+     * @param eatpiece : save if this move eat a piece
+     * @param infoMove : save if it's a promot move or a castle move
+     */
+    public static void saveMove(Board board, Piece piece, int[] startPos, Piece eatpiece, String infoMove) {
+        int[] savedPosition = Arrays.copyOf(startPos, 2);
+        Object[] saveLastMove = new Object[]{piece, savedPosition, eatpiece, infoMove};
         board.lastMoves.add(saveLastMove);
-        if (board.lastMoves.size() > 8) {
-            board.lastMoves.remove(0);
-        }
     }
 
+
+    /**
+     * Check if the move puts the player's king in check,
+     * @param possibilities : all possibilities for a move piece
+     * @param board : array containing the chessboard and the pieces
+     * @param piece : piece ( king, queen ..) who contains position, possibilities ...
+     * @return : return a new list of the reel piece possibilities
+     */
+    public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
+        ArrayList<int[]> returnPossibilities = new ArrayList<>();
+        int originalY = piece.position[0];
+        int originalX = piece.position[1];
+        int[] kingPosToCheck;
+        boolean isKing = piece.getClass().getSimpleName().equals("King");
+        Piece eatPiece = null;
+
+
+        for (int[] move : possibilities) {
+            int targetY = move[0];
+            int targetX = move[1];
+            eatPiece = board.boardPiecesPositions[targetY][targetX];
+
+            board.boardPiecesPositions[originalY][originalX] = null;
+            board.boardPiecesPositions[targetY][targetX] = piece;
+            piece.position = new int[]{targetY, targetX};
+
+           if (isKing) {
+                kingPosToCheck = new int[]{targetY, targetX};
+            } else {
+                kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
+            }
+
+            // check check with the simulate move
+            if (checkUnderCheck(board, piece.color, kingPosToCheck).isEmpty()) {
+                returnPossibilities.add(new int[]{targetY, targetX});
+            }
+
+            piece.position = new int[]{originalY, originalX};
+            board.boardPiecesPositions[originalY][originalX] = piece;
+            board.boardPiecesPositions[targetY][targetX] = eatPiece;
+        }
+
+        return returnPossibilities;
+    }
+
+
+    /**
+     * this method of checking whether the king is in check
+     * @param board : array containing the chessboard and the pieces
+     * @param color : king's check color
+     * @param kingPosition : We need to enter the king's position because this method is sometimes used to simulate a move
+     * @return : return the pieces that threaten the king
+     */
+    public static ArrayList<Piece> checkUnderCheck(Board board, String color, int[] kingPosition) {
+        ArrayList<Piece> dangerousPiece = new ArrayList<>();
+
+        // check all of the board
+        for (Piece[] row : board.boardPiecesPositions) {
+            for (Piece piece : row) {
+                if (piece != null && !piece.color.equals(color)) {
+                    piece.checkPossibilities(board, false);
+                    for (int[] move : piece.possibilities) {
+                        if (Arrays.equals(move, kingPosition)) {
+                            dangerousPiece.add(piece);
+                        }
+                    }
+                }
+            }
+        }
+
+        return dangerousPiece;
+    }
 
 
     // debug methode

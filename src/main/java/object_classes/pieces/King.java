@@ -14,10 +14,11 @@ public class King extends Piece {
 
     }
 
+    /**
+     * king's move  and castling
+     */
     @Override
     public void move(Board board, int[] target) {
-        int[] copyPosition;
-        Object[] saveMove;
 
         boolean classicMove = true;
         for (int[] move : this.castlePossibilities) {

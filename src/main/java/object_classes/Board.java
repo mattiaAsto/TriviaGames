@@ -71,6 +71,11 @@ public class Board {
                 this.boardPiecesPositions[startPos[0]][startPos[1]] = capturedPiece;
                 capturedPiece.position = new int[]{startPos[0], startPos[1]};
                 this.boardPiecesPositions[target[0]][target[1]] = null;
+                // To undo a promotion, the function needs to run twice,
+                // once on the promotion,
+                // once on putting piece at previous position
+                // Therefore the recursive call
+                undoMove();
 
             }else if (infoMove.equalsIgnoreCase("castle")) {
                 this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;

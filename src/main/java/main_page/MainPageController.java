@@ -1,20 +1,17 @@
 package main_page;
 
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 
 import java.util.*;
 
-import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.collections.FXCollections;
 
-import java.awt.event.ActionEvent;
 import java.io.IOException;
 
 import org.json.JSONArray;
@@ -121,7 +118,7 @@ public class MainPageController {
             Scene scene = new Scene(fxmlLoader.load());
 
             UserManagementStatistics ctrler = fxmlLoader.getController();
-            ctrler.setPlayerUsername(playerSelected);
+            ctrler.initializeUsernameAndStats(playerSelected);
 
             scene.getStylesheets().add(getClass().getResource("/user_management/style2.css").toExternalForm());
 
@@ -144,26 +141,29 @@ public class MainPageController {
         // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
         loadJson();
 
-
-        if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
-            if (player1ComboBox.getValue() != null && player2ComboBox.getValue() != null){
-
+        if (player1ComboBox.getValue() == null || player2ComboBox.getValue() == null){
+            //Play without selected plaxers
+            jsonSettings.put("player1", "No player selected");
+            jsonSettings.put("player2", "No player selected");
+        }else{
+            if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
                 jsonSettings.put("player1", player1ComboBox.getValue());
                 jsonSettings.put("player2", player2ComboBox.getValue());
-            }else{
-                jsonSettings.put("player1", "No player selected");
-                jsonSettings.put("player2", "No player selected");
-            }
-        } else {
-            System.out.println("randomizing");
-            if (random.nextBoolean()) {
-                jsonSettings.put("player1", player1ComboBox.getValue());
-                jsonSettings.put("player2", player2ComboBox.getValue());
+
             } else {
-                jsonSettings.put("player2", player1ComboBox.getValue());
-                jsonSettings.put("player1", player2ComboBox.getValue());
+                //Randomize player selection
+                if (random.nextBoolean()) {
+                    jsonSettings.put("player1", player1ComboBox.getValue());
+                    jsonSettings.put("player2", player2ComboBox.getValue());
+                } else {
+                    jsonSettings.put("player2", player1ComboBox.getValue());
+                    jsonSettings.put("player1", player2ComboBox.getValue());
+                }
             }
         }
+
+
+
 
         try {
             Files.write(Paths.get("src/main/databases/settings.json"), jsonSettings.toString(4).getBytes());

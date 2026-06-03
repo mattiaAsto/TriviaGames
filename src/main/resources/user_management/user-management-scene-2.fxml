@@ -41,7 +41,12 @@
             <Label fx:id="lossesValue" text="0" styleClass="stat-value"/>
         </VBox>
 
-        <VBox styleClass="stat-card-highlight" GridPane.columnIndex="1" GridPane.rowIndex="1">
+        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="Ties" styleClass="stat-label"/>
+            <Label fx:id="tiesValue" text="0" styleClass="stat-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card-highlight" GridPane.columnIndex="1" GridPane.rowIndex="2">
             <Label text="Win Rate" styleClass="stat-label-highlight"/>
             <Label fx:id="winRateValue" text="0%" styleClass="stat-value"/>
         </VBox>
@@ -55,8 +60,8 @@
             onAction="#handleBack"/>
 
     <Button fx:id="deletUserButton"
-            text="delete user"
-            styleClass="Delete-button"
+            text="Delete user"
+            styleClass="delete-button"
             prefWidth="160"
             onAction="#handleDelete"/>
 

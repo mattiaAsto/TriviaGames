@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="game_1.Game1_EndGame_Controller"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="360"
+      prefHeight="300"
+      styleClass="popup-container"
+      stylesheets="@style3.css">
+
+    <VBox alignment="CENTER" spacing="5">
+        <Label fx:id="gameResultLabel" text="CHECKMATE!" styleClass="result-title"/>
+        <Label fx:id="winnerLabel" text="White Wins" styleClass="winner-subtitle"/>
+    </VBox>
+
+    <VBox styleClass="stat-card-highlight">
+        <Label text="ENDING REASON" styleClass="stat-label-highlight"/>
+        <Label fx:id="reasonLabel" text="Stalemate" styleClass="stat-value"/>
+    </VBox>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button fx:id="rematchButton"
+                text="REMATCH"
+                onAction="#handleRematch"
+                styleClass="util-button"
+                prefWidth="120"/>
+
+        <Button fx:id="menuButton"
+                text="EXIT"
+                onAction="#handleExit"
+                styleClass="delete-button"
+                prefWidth="120"/>
+    </HBox>
+
+</VBox>

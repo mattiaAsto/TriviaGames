@@ -13,14 +13,14 @@
     </padding>
 
     <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
-        <Label styleClass="captured-label" fx:id="player2Label" text="" />
+        <!--Label styleClass="captured-label" fx:id="player2Label" text="" /-->
 
         <GridPane fx:id="chessBoard" alignment="CENTER"
                   maxHeight="-Infinity" maxWidth="-Infinity"
                   prefHeight="640.0" prefWidth="640.0"
                   styleClass="chess-board" />
 
-        <Label styleClass="captured-label" fx:id="player1Label" text="" />
+        <!--Label styleClass="captured-label" fx:id="player1Label" text="" /-->
     </VBox>
 
     <VBox alignment="TOP_CENTER" minWidth="400.0" prefWidth="400.0"
@@ -33,9 +33,8 @@
         </VBox>
 
         <VBox styleClass="block-mid" alignment="CENTER" spacing="15.0" VBox.vgrow="ALWAYS">
-            <Label fx:id="turnLabel"      styleClass="status-label" text="Player Turn: White" />
-            <Label fx:id="checkLabel"     styleClass="status-label" text="White is checked" />
-            <Label fx:id="checkMateLabel" styleClass="status-label" text="White is checkmated" />
+            <Label fx:id="turnLabel"      styleClass="status-label" text="" />
+            <Label fx:id="checkLabel"     styleClass="status-label" text="" />
             <Button onAction="#handleUndo"    prefHeight="50.0" prefWidth="250.0"
                     styleClass="action-button" text="Undo" />
             <Button onAction="#handleTie"     prefHeight="50.0" prefWidth="250.0"

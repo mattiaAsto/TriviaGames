@@ -40,7 +40,6 @@ public class Game_1_Controller {
     @FXML private FlowPane whiteDeadBox;
     @FXML private FlowPane blackDeadBox;
     @FXML private Label checkLabel;
-    @FXML private Label checkMateLabel;
     @FXML private Label player1Label;
     @FXML private Label player2Label;
 
@@ -51,7 +50,6 @@ public class Game_1_Controller {
     private boolean boardFlipped = false;
 
     private boolean useHelpPossibilities = true;
-    private boolean debugMode = false;  // ✅ Mode debug
     private JSONObject jsonSettings = new JSONObject();
 
     // white always plays first
@@ -61,7 +59,7 @@ public class Game_1_Controller {
     String player1;
     String player2;
 
-    Board board = new Board(false);
+    Board board = new Board(true);
 
     @FXML
     public void initialize() {
@@ -80,23 +78,12 @@ public class Game_1_Controller {
         player2 = jsonSettings.getString("player2");
 
         useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
-        player1Label.setText(player1);
-        player2Label.setText(player2);
+        //player1Label.setText(player1);
+        //player2Label.setText(player2);
 
         resetBoardStyle();
 
         renderBoard(board.boardPiecesPositions);
-
-        // ✅ Ajouter l'événement clavier pour le debug
-        chessBoard.setOnKeyPressed(event -> {
-            if (event.getText().equalsIgnoreCase("d")) {
-                debugMode = !debugMode;
-                System.out.println("Debug Mode: " + (debugMode ? "ON (appuyez sur D pour l'éteindre)" : "OFF"));
-                resetBoardStyle();
-                renderBoard(board.boardPiecesPositions);
-            }
-        });
-        chessBoard.setFocusTraversable(true);
 
     }
 
@@ -144,6 +131,31 @@ public class Game_1_Controller {
     }
 
     /**
+     * Checks if one board has true variables on check, checkmate and draw
+     *
+     */
+    private void checkEndOfGame(){
+
+        if (board.whiteCheckMate){
+            lastPlayingColor = null;
+            checkLabel.setText("White checkmate");
+            endGamePopUp("Black", "Checkmate");
+
+        }
+        if (board.blackCheckMate){
+            lastPlayingColor = null;
+            checkLabel.setText("Black checkmate");
+            endGamePopUp("White", "Checkmate");
+        }
+
+        if (board.draw){
+            lastPlayingColor = null;
+            checkLabel.setText("Draw, no one wins");
+            endGamePopUp("White", "Draw");
+        }
+    }
+
+    /**
      * Method to render the pieces on the board
      * @param piecesPositions 2d table with the positio ns
      */
@@ -162,13 +174,7 @@ public class Game_1_Controller {
             checkLabel.setText("Black is checked");
         }
 
-        checkMateLabel.setText("");
-        if (board.whiteCheckMate){
-            checkMateLabel.setText("White checkmate");
-        }
-        if (board.blackCheckMate){
-            checkMateLabel.setText("Black checkmate");
-        }
+        checkEndOfGame();
 
         for (int i = 0; i < BOARD_SIZE; i++){
             for (int j = 0; j < BOARD_SIZE; j++){
@@ -269,13 +275,6 @@ public class Game_1_Controller {
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
 
-                // ✅ En debug mode: afficher les possibilités de TOUTES les pièces
-                // Sinon: seules les pièces du bon joueur peuvent être sélectionnées
-                if (!debugMode && selectedPiece.color.equals(lastPlayingColor)){
-                    selectedSquare = null;
-                    return;
-                }
-
                 selectedSquare = clickedSquare;
 
                 highlightSquares(clickedSquare);
@@ -307,14 +306,6 @@ public class Game_1_Controller {
                 int x = GridPane.getColumnIndex(selectedSquare);
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
-
-                // ✅ En debug mode: empêcher les mouvements des pièces du mauvais joueur
-                if (debugMode && selectedPiece.color.equals(lastPlayingColor)){
-                    selectedSquare = null;
-                    resetBoardStyle();
-                    renderBoard(board.boardPiecesPositions);
-                    return;
-                }
 
                 ArrayList<int[]> piecePossibilities = selectedPiece.possibilities;
 
@@ -350,7 +341,7 @@ public class Game_1_Controller {
                     detectPromotion(selectedPiece);
 
                 } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)){
-                    // Clic sur une pièce adverse = nouvelle sélection
+                    // click on same color but different piece
                     selectedSquare = clickedSquare;
 
                     resetBoardStyle();
@@ -359,7 +350,7 @@ public class Game_1_Controller {
                     highlightSquares(squares[y_target][x_target]);
 
                 } else {
-                    // Clic sur case vide ou même pièce = réinitialiser
+                    // Not acceptable square or same square = deselect
                     selectedSquare = null;
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
@@ -441,6 +432,8 @@ public class Game_1_Controller {
 
     @FXML
     private void promotionPopUp(String color, int y, int x){
+        // As default put a queen
+        promoteOnTheBoard("QU", color, y, x);
 
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-2.fxml"));
         try {
@@ -472,6 +465,44 @@ public class Game_1_Controller {
             e.printStackTrace();
         }
 
+    }
+
+    @FXML
+    private void endGamePopUp(String color, String reason){
+
+        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-3.fxml"));
+        try {
+
+
+            Stage stage = (Stage) chessBoard.getScene().getWindow();
+            Scene scene = new Scene(fxmlLoader.load());
+
+            Game1_EndGame_Controller ctrlr = fxmlLoader.getController();
+            if (reason.equals("Draw")){
+                ctrlr.winnerLabel.setText("Tie game");
+                ctrlr.reasonLabel.setText("Draw");
+            }else {
+                ctrlr.winnerLabel.setText(color + " wins !!");
+                ctrlr.reasonLabel.setText(reason);
+            }
+
+
+            if (!jsonSettings.getBoolean("tabletMode")){
+                //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            } else {
+                //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
+            }
+
+            stage.setScene(scene);
+            stage.setMaximized(false);
+            stage.setMaximized(true);
+            stage.setTitle("Game 1 endgame");
+
+            stage.show();
+
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void promoteOnTheBoard(String type, String color, int y, int x){

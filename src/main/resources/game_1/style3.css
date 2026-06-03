@@ -1,0 +1,75 @@
+/* Main Container */
+.popup-container {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-border-color: #d1e3f0;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+/* Titles and Labels */
+.result-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+.winner-subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e6094;
+}
+
+/* Reusing your Stat Card Highlight style */
+.stat-card-highlight {
+    -fx-background-color: #ddeeff;
+    -fx-background-radius: 8;
+    -fx-padding: 12 25;
+    -fx-alignment: CENTER;
+    -fx-spacing: 4;
+}
+
+.stat-label-highlight {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e6094;
+    -fx-text-transform: uppercase;
+}
+
+.stat-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a3a5c;
+}
+
+/* Buttons (Using your requested styles) */
+.util-button {
+    -fx-background-color: #ddeeff;
+    -fx-text-fill: #1a3a5c;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: #5a9fd4;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.util-button:hover {
+    -fx-background-color: #bbd6f0;
+}
+
+.delete-button {
+    -fx-background-color: #fdecea;
+    -fx-text-fill: #922b21;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: #e74c3c;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #f5b7b1;
+}

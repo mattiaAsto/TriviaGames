@@ -1,6 +1,6 @@
 [
     {
-        "wins": 2,
+        "wins": 5,
         "ties": 0,
         "losses": 3,
         "username": "Gioele"
@@ -8,7 +8,7 @@
     {
         "wins": 2,
         "ties": 0,
-        "losses": 1,
+        "losses": 4,
         "username": "Mattia"
     }
 ]

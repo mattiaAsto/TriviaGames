@@ -32,7 +32,7 @@ public class Pawn extends Piece {
                     board.blackEatenPieces.add(board.boardPiecesPositions[eatRow][target[1]]);
                 }
 
-                saveMove(board, this, this.position, board.boardPiecesPositions[eatRow][target[1]], "enPassant");
+                saveMove(board, this, this.position, board.boardPiecesPositions[eatRow][target[1]], "enPassant", target);
                 doneMove(board, this, target, false);
 
                 board.boardPiecesPositions[eatRow][target[1]] = null;

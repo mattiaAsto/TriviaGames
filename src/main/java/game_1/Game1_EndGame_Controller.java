@@ -32,6 +32,12 @@ public class Game1_EndGame_Controller {
 
     private JSONObject jsonSettings;
 
+    private Game_1_Controller ctrlr;
+
+    protected void setController(Game_1_Controller ctrlr){
+        this.ctrlr = ctrlr;
+    }
+
 
     @FXML
     protected void initialize(){
@@ -82,6 +88,19 @@ public class Game1_EndGame_Controller {
             e.printStackTrace();
         }
 
+        handleExit();
+
+    }
+
+    @FXML
+    protected void handleReplay(){
+        handleExit();
+
+        try{
+            ctrlr.runReplay();
+        } catch (InterruptedException e){
+            e.printStackTrace();
+        }
     }
 
     @FXML

@@ -43,7 +43,7 @@ public class Game_1_Controller {
     @FXML private FlowPane blackDeadBox;
     @FXML private Label checkLabel;
     @FXML private Label player1Label;
-    @FXML private Label player2Label;
+    @FXML public Label player2Label;
 
 
     private static final int BOARD_SIZE = 8;
@@ -126,37 +126,43 @@ public class Game_1_Controller {
 
     @FXML
     protected void handleTie() throws InterruptedException {
-        runReplay();
+        board.draw = true;
+        renderBoard(board.boardPiecesPositions);
     }
 
     protected void runReplay() throws InterruptedException {
-        ArrayList<Object[]> history = board.reverseLastMoves();
-        Board historyBoard = new Board(true);
-        historyBoard.lastMoves = history;
 
-        this.board = historyBoard;
+        Board historyBoard = new Board(true);
+        ArrayList<Object[]> replayMoves = new ArrayList<>(board.lastMoves);
 
         resetBoardStyle();
-        renderBoard(board.boardPiecesPositions);
+        renderBoard(historyBoard.boardPiecesPositions);
 
-        // DISCLAIMER, this part, using multi thread has been created with the help of AI
         new Thread(() -> {
-            for (int i = 0; i < history.size(); i++) {
+            for (int i = 0; i < replayMoves.size(); i++) {
                 try {
-                    Thread.sleep(2000);
+                    Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
 
-                // In JavaFX si usa Platform.runLater
+                int currentStep = i;
+
                 javafx.application.Platform.runLater(() -> {
-                    historyBoard.doMoveOnReplay();
+                    historyBoard.doMoveOnReplay(currentStep, replayMoves);
+
                     resetBoardStyle();
                     renderBoard(historyBoard.boardPiecesPositions);
-                    populateGraveyard();
+
                 });
             }
+
+            Stage stage = (Stage) chessBoard.getScene().getWindow();
+            stage.close();
+
         }).start();
+
+
     }
 
     @FXML
@@ -179,6 +185,9 @@ public class Game_1_Controller {
      * Dynamically generates the 64 chessboard squares and adds them to the FXML GridPane.
      */
     private void resetBoardStyle() {
+        chessBoard.getChildren().clear();
+        squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
+
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
                 StackPane square = new StackPane();
@@ -307,6 +316,9 @@ public class Game_1_Controller {
 
         for (int i = 0; i < BOARD_SIZE; i++){
             for (int j = 0; j < BOARD_SIZE; j++){
+                if (squares[i][j] != null) {
+                    squares[i][j].getChildren().clear();
+                }
 
                 if (piecesPositions[i][j] != null){
                     String imagePath = piecesPositions[i][j].getFormattedName() + ".png";
@@ -452,17 +464,6 @@ public class Game_1_Controller {
 
                 if (targetIsAcceptable) {
                     selectedPiece.move(board, target);
-
-                    //flip the board for the player, still in developement
-                    if (false) {
-                        boardFlipped = (boardFlipped) ? false : true;
-                        StackPane[][] newSquares = new StackPane[8][8];
-                        for (int i = 0; i < 8; i++){
-                            for (int j = 0; j < 8; j++){
-                                newSquares[7-j][7-i] = squares[j][i];
-                            }
-                        }
-                    }
 
                     lastPlayingColor = selectedPiece.color;
 

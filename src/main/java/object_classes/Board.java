@@ -131,78 +131,76 @@ public class Board {
     }
 
 
-    public void doMoveOnReplay(){
+    public void doMoveOnReplay(int index, ArrayList<Object[]> lastMoves1){
 
-        // value to return, needed in the board rendering logic to give turn to the right player
-        // black by default, in case no undo is possible, the turn is white
+        Object[] move = lastMoves1.get(index);
 
-        if (this.lastMoves != null && !this.lastMoves.isEmpty()) {
-            Object[] lastMove = this.lastMoves.remove(this.lastMoves.size() - 1);
+        int[] start = (int[]) move[1];
+        String infoMove = (String) move[3];
+        int[] target = (int[]) move[4];
 
-            Piece piece = (Piece) lastMove[0];
-            int[] target = (int[]) lastMove[1];
-            int[] startPos = (int[]) lastMove[4];
-            Piece capturedPiece = (Piece) lastMove[2];
-            String infoMove = (String) lastMove[3];
+        if (infoMove != null && infoMove.equalsIgnoreCase("promotion")) {
+            Piece promotedPieceSample = (Piece) move[0];
+            String promotedType = promotedPieceSample.getClass().getSimpleName();
+            String color = promotedPieceSample.color;
+            int[] promotionPos = new int[]{target[0], target[1]};
 
-            if(infoMove.equalsIgnoreCase("enPassant")){
-                // position
+            this.boardPiecesPositions[promotionPos[0]][promotionPos[1]] = null;
+            switch (promotedType) {
+                case "Queen" -> new Queen(this.boardPiecesPositions, color, promotionPos);
+                case "Rook" -> new Rook(this.boardPiecesPositions, color, promotionPos);
+                case "Bishop" -> new Bishop(this.boardPiecesPositions, color, promotionPos);
+                case "Knight" -> new Knight(this.boardPiecesPositions, color, promotionPos);
+                default -> {
+                }
+            }
 
-                this.boardPiecesPositions[target[0]][target[1]] = null;
-                this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
-                piece.position = new int[]{startPos[0], startPos[1]};
+            Board.controlCheck(this);
+            return;
+        }
 
-                this.boardPiecesPositions[capturedPiece.position[0]][capturedPiece.position[1]] = capturedPiece;
-
-
-            } else if (infoMove.equalsIgnoreCase("promotion")) {
-                // normalement c'est bon
-                this.boardPiecesPositions[startPos[0]][startPos[1]] = capturedPiece;
-                capturedPiece.position = new int[]{startPos[0], startPos[1]};
-                this.boardPiecesPositions[target[0]][target[1]] = null;
-                // To undo a promotion, the function needs to run twice,
-                // once on the promotion,
-                // once on putting piece at previous position
-                // Therefore the recursive call
-                undoMove();
-
-            }else if (infoMove.equalsIgnoreCase("castle")) {
-                this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
-                piece.position = new int[]{startPos[0], startPos[1]};
-                this.boardPiecesPositions[target[0]][target[1]] = null;
-
-
-
-                if(boardPiecesPositions[startPos[0]][startPos[1]].getClass().getSimpleName().equals("King")){
-                    piece  = boardPiecesPositions[startPos[0]][startPos[1]];
-
-                    if(boardPiecesPositions[startPos[0]][startPos[1]].color.equalsIgnoreCase("white")){
-                        whiteKingPos = piece.position;
-                        whiteCastle = true;
-                    } else if (boardPiecesPositions[startPos[0]][startPos[1]].color.equalsIgnoreCase("black")) {
-                        blackKingPos = piece.position;
-                        blackCastle = true;
+        Piece piece = this.getPceFromPosition(start[0], start[1]);
+        if (piece != null) {
+            if (infoMove != null && infoMove.equalsIgnoreCase("enPassant")) {
+                Piece.doneMove(this, piece, target, false);
+                Piece capturedPiece = (Piece) move[2];
+                if (capturedPiece != null) {
+                    int[] capturePos = capturedPiece.position;
+                    this.boardPiecesPositions[capturePos[0]][capturePos[1]] = null;
+                    if (capturedPiece.color.equalsIgnoreCase("white")) {
+                        this.whiteEatenPieces.add(capturedPiece);
+                    } else {
+                        this.blackEatenPieces.add(capturedPiece);
                     }
                 }
-
-                undoMove();
-
-
-
-            }else {
-                this.boardPiecesPositions[startPos[0]][startPos[1]] = piece;
-                piece.position = new int[]{startPos[0], startPos[1]};
-                this.boardPiecesPositions[target[0]][target[1]] = capturedPiece;
-            }
-
-            if(capturedPiece!= null){
-                if(capturedPiece.color.equalsIgnoreCase("white")){
-                    whiteEatenPieces.remove(whiteEatenPieces.size()-1);
-                }else{
-                    blackEatenPieces.remove(blackEatenPieces.size()-1);
+            } else if (infoMove != null && infoMove.equalsIgnoreCase("castle")) {
+                Piece.doneMove(this, piece, target, false);
+                int row = start[0];
+                if (target[1] == 6) {
+                    Piece rook = this.getPceFromPosition(row, 7);
+                    if (rook != null) {
+                        this.boardPiecesPositions[row][7] = null;
+                        rook.position = new int[]{row, 5};
+                        this.boardPiecesPositions[row][5] = rook;
+                    }
+                } else if (target[1] == 2) {
+                    Piece rook = this.getPceFromPosition(row, 0);
+                    if (rook != null) {
+                        this.boardPiecesPositions[row][0] = null;
+                        rook.position = new int[]{row, 3};
+                        this.boardPiecesPositions[row][3] = rook;
+                    }
                 }
+            } else {
+                Piece.doneMove(this, piece, target, false);
             }
+            Board.controlCheck(this);
         }
+
+
+
+
+
     }
 
 

@@ -94,9 +94,13 @@ public class Game1_EndGame_Controller {
 
     @FXML
     protected void handleReplay(){
-        handleExit();
+        Stage stage = (Stage) reasonLabel.getScene().getWindow();
+        stage.close();
 
         try{
+            ctrlr.board.whiteCheckMate = false;
+            ctrlr.board.blackCheckMate = false;
+            ctrlr.board.draw = false;
             ctrlr.runReplay();
         } catch (InterruptedException e){
             e.printStackTrace();
@@ -105,6 +109,9 @@ public class Game1_EndGame_Controller {
 
     @FXML
     protected void handleExit(){
+
+        Stage boardStage = (Stage) ctrlr.player2Label.getScene().getWindow();
+        boardStage.close();
 
         Stage stage = (Stage) reasonLabel.getScene().getWindow();
         stage.close();

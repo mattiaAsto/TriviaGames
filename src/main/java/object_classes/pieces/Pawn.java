@@ -1,7 +1,6 @@
 package object_classes.pieces;
 import object_classes.Board;
 import object_classes.Piece;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -15,10 +14,12 @@ public class Pawn extends Piece {
         super(board,color,position);
     }
 
+
+    /**
+     * Since the pawn has a special move—en passant or promotion—it has its own way of doing so
+     **/
     @Override
     public void move(Board board, int[] target) {
-        int[] copyPosition;
-        Object[] saveMove;
 
         boolean classicMove = true;
 
@@ -107,8 +108,10 @@ public class Pawn extends Piece {
     }
 
 
-
-
+    /**
+     * This method handles the capture-and-pass move, as well as recording the move
+     * @param board : 8×8 array containing all the pieces on the chessboard;
+     */
     private void enPassant(Board board) {
         this.enPasssantPossibilities.clear();
         int max = 0;
@@ -129,10 +132,10 @@ public class Pawn extends Piece {
             int[] startPos = (int[]) lastMove[1];
             int[] target = piece.position;
 
-            // Vérifier: c'est un pion ennemi qui s'est déplacé de 2 cases
+            // Check: this is an enemy piece that has moved two squares
             if (enPassantPossible && piece instanceof Pawn && !piece.color.equals(this.color) && Math.abs(target[0] - startPos[0]) == 2) {
 
-                // Vérifier que je suis adjacent à la POSITION FINALE (target) du pion ennemi
+                // Check if I am adjacent to the enemy piece's FINAL POSITION (target)
                 if (this.position[1] == target[1] + 1 || this.position[1] == target[1] - 1) {
 
                     this.enPasssantPossibilities.add(new int[]{this.position[0] + max, target[1]});

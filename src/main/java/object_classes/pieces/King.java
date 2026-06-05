@@ -1,11 +1,12 @@
 package object_classes.pieces;
-
 import object_classes.Board;
 import object_classes.Piece;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 
+/**
+ *  King: managing the king's possible moves
+ */
 public class King extends Piece {
     ArrayList<int[]> castlePossibilities = new ArrayList<>();
 
@@ -15,7 +16,7 @@ public class King extends Piece {
     }
 
     /**
-     * king's move  and castling
+     * Since the pawn's move is special—castling—it has its own method for executing it
      */
     @Override
     public void move(Board board, int[] target) {
@@ -43,7 +44,7 @@ public class King extends Piece {
         if(classicMove) {
             super.move(board, target);
         } else {
-            // ✅ Pour le roque: mettre à jour la position du roi et appeler controlCheck
+            // Update the king's position and call controlCheck
             if(this.color.equalsIgnoreCase("white")){
                 board.whiteKingPos = this.position;
             } else {
@@ -59,6 +60,11 @@ public class King extends Piece {
         }
     }
 
+    /**
+     * checkPossibilities function is used to find all possible moves for the pawn
+     * @param board : 8×8 array containing all the pieces on the chessboard;
+     * @param legalCheck: legalCheck allows you to test a chess move
+     */
     @Override
     public void checkPossibilities(Board board, boolean legalCheck) {
 
@@ -94,7 +100,10 @@ public class King extends Piece {
     }
 
 
-
+    /**
+     * This method handles the king's rook
+     * @param board : 8×8 array containing all the pieces on the chessboard;
+     */
     private void castleCheck(Board board){
         this.castlePossibilities.clear();
 

@@ -1,6 +1,4 @@
 package object_classes;
-import object_classes.Board;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -69,7 +67,15 @@ public abstract class Piece {
         Board.controlCheck(board);
     }
 
-    // move fonction, reset the position and uptade the board
+
+
+    /**
+     * This function performs the requested movement and updates the actual position on the turntable
+     * @param board : array containing the chessboard and the pieces
+     * @param piece : array containing the chessboard and the pieces
+     * @param target : target piece move
+     * @param save : This setting prevents infinite loops during motion simulations
+     */
     protected static void doneMove(Board board, Piece piece, int[] target, Boolean save) {
         int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
 
@@ -103,7 +109,7 @@ public abstract class Piece {
 
     /**
      * save the last move, This method then allows you to go back
-     * @param board :
+     * @param board : array containing the chessboard and the pieces
      * @param piece : array containing the chessboard and the pieces
      * @param startPos : save the initial position bevor the move
      * @param eatpiece : save if this move eat a piece

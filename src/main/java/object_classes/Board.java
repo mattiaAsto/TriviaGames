@@ -385,7 +385,7 @@ public class Board {
         }
 
         // Calculer les mouvements LÉGAUX du roi SANS modifier ses possibilities
-        board.boardPiecesPositions[x][y].checkPossibilities(board, false);
+        board.boardPiecesPositions[x][y].checkPossibilities(board, true);
         ArrayList<int[]> kingLegalMoves = Piece.legalMove(board.boardPiecesPositions[x][y].possibilities, board, board.boardPiecesPositions[x][y]);
 
         // Si roi sans mouvement
@@ -401,7 +401,7 @@ public class Board {
                 for(Piece[] row : board.boardPiecesPositions){
                     for(Piece piece : row){
                         if(piece != null && piece.color.equalsIgnoreCase(color)){
-                            piece.checkPossibilities(board, false);
+                            piece.checkPossibilities(board, true);
                             ArrayList<int[]> legalMovesForPiece = Piece.legalMove(piece.possibilities, board, piece);
 
                             for(int[] move : legalMovesForPiece){
@@ -467,7 +467,7 @@ public class Board {
                             for(Piece[] row : board.boardPiecesPositions){
                                 for(Piece piece : row){
                                     if(piece != null && piece.color.equalsIgnoreCase(color)){
-                                        piece.checkPossibilities(board, false);
+                                        piece.checkPossibilities(board, true);
                                         ArrayList<int[]> legalMovesForPiece = Piece.legalMove(piece.possibilities, board, piece);
 
                                         for(int[] pos : protectCase){
@@ -531,9 +531,9 @@ public class Board {
         if(board.lastMoves.size()>=50){
             Object[] infolastMove;
             for(int i = 0 ; i < 50; i++){
-                infolastMove = board.lastMoves.get(-i);
+                infolastMove = board.lastMoves.get(board.lastMoves.size() - 1 - i);
 
-                if(infolastMove[2]!= null ||  infolastMove[3]!= ""){
+                if(infolastMove[2]!= null || !((String)infolastMove[3]).equals("")){
                     board.draw = false;
                     break;
                 }

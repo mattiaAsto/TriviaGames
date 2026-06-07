@@ -135,6 +135,9 @@ public class MainPageController {
 
     }
 
+
+
+
     @FXML
     protected void handleGame1() {
 
@@ -142,11 +145,12 @@ public class MainPageController {
         loadJson();
 
         if (player1ComboBox.getValue() == null || player2ComboBox.getValue() == null){
-            //Play without selected plaxers
+            //Play without selected players
             jsonSettings.put("player1", "No player selected");
             jsonSettings.put("player2", "No player selected");
         }else{
             if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
+
                 jsonSettings.put("player1", player1ComboBox.getValue());
                 jsonSettings.put("player2", player2ComboBox.getValue());
 

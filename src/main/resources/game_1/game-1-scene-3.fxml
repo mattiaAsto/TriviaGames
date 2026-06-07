@@ -32,6 +32,12 @@
                 styleClass="util-button"
                 prefWidth="120"/>
 
+        <Button fx:id="replayButton"
+                text="REPLAY"
+                onAction="#handleReplay"
+                styleClass="util-button"
+                prefWidth="120"/>
+
         <Button fx:id="menuButton"
                 text="EXIT"
                 onAction="#handleExit"

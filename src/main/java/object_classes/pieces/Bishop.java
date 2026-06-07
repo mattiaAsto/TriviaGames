@@ -13,10 +13,11 @@ public class Bishop extends Piece {
         super(board,color, position);
     }
 
-    @Override
+
     /**
      * checkPossibilities function is used to find all possible moves for the Bishop
      */
+    @Override
     public void checkPossibilities(Board board, boolean legalCheck) {
         this.possibilities.clear();
 

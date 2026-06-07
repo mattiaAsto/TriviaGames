@@ -13,14 +13,14 @@
     </padding>
 
     <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
-        <!--Label styleClass="captured-label" fx:id="player2Label" text="" /-->
+        <Label styleClass="captured-label" fx:id="player2Label" text="" />
 
         <GridPane fx:id="chessBoard" alignment="CENTER"
                   maxHeight="-Infinity" maxWidth="-Infinity"
                   prefHeight="640.0" prefWidth="640.0"
                   styleClass="chess-board" />
 
-        <!--Label styleClass="captured-label" fx:id="player1Label" text="" /-->
+        <Label styleClass="captured-label" fx:id="player1Label" text="" />
     </VBox>
 
     <VBox alignment="TOP_CENTER" minWidth="400.0" prefWidth="400.0"

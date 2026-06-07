@@ -17,6 +17,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
@@ -26,6 +27,7 @@ import object_classes.pieces.Bishop;
 import object_classes.pieces.Knight;
 import object_classes.pieces.Queen;
 import object_classes.pieces.Rook;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -41,7 +43,7 @@ public class Game_1_Controller {
     @FXML private FlowPane blackDeadBox;
     @FXML private Label checkLabel;
     @FXML private Label player1Label;
-    @FXML private Label player2Label;
+    @FXML public Label player2Label;
 
 
     private static final int BOARD_SIZE = 8;
@@ -50,14 +52,20 @@ public class Game_1_Controller {
     private boolean boardFlipped = false;
 
     private boolean useHelpPossibilities = true;
+
     private JSONObject jsonSettings = new JSONObject();
+    private JSONArray jsonUsers = new JSONArray();
+
+    private int player1Index;
+    private int player2Index;
 
     // white always plays first
     private String lastPlayingColor = "black";
+
     private String promotionChoice = null;
 
-    String player1;
-    String player2;
+    private String player1Username;
+    private String player2Username;
 
     Board board = new Board(true);
 
@@ -74,17 +82,38 @@ public class Game_1_Controller {
             e.getStackTrace();
         }
 
-        player1 = jsonSettings.getString("player1");
-        player2 = jsonSettings.getString("player2");
+        player1Username = jsonSettings.getString("player1");
+        player2Username = jsonSettings.getString("player2");
+
+        // load the players json and search their index
+        try {
+            String content = new String(Files.readAllBytes(Paths.get("src/main/databases/stats.json")));
+            jsonUsers = new JSONArray(content);
+
+            for (int i = 0; i < jsonUsers.length(); i++) {
+                if (jsonUsers.getJSONObject(i).getString("username").equals(player1Username)){
+                    player1Index = i;
+                }
+
+                if (jsonUsers.getJSONObject(i).getString("username").equals(player2Username)){
+                    player2Index = i;
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        player1Username = jsonSettings.getString("player1");
+        player2Username = jsonSettings.getString("player2");
 
         useHelpPossibilities = jsonSettings.getBoolean("useHelpers");
-        //player1Label.setText(player1);
-        //player2Label.setText(player2);
+        player1Label.setText(player1Username);
+        player2Label.setText(player2Username);
 
         resetBoardStyle();
 
         renderBoard(board.boardPiecesPositions);
-
     }
 
     @FXML
@@ -96,16 +125,69 @@ public class Game_1_Controller {
     }
 
     @FXML
-    protected void handleTie(){System.out.println("ciao");}
+    protected void handleTie() throws InterruptedException {
+        board.draw = true;
+        renderBoard(board.boardPiecesPositions);
+    }
+
+    protected void runReplay() throws InterruptedException {
+
+        Board historyBoard = new Board(true);
+        ArrayList<Object[]> replayMoves = new ArrayList<>(board.lastMoves);
+
+        resetBoardStyle();
+        renderBoard(historyBoard.boardPiecesPositions);
+
+        new Thread(() -> {
+            for (int i = 0; i < replayMoves.size(); i++) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                int currentStep = i;
+
+                javafx.application.Platform.runLater(() -> {
+                    historyBoard.doMoveOnReplay(currentStep, replayMoves);
+
+                    resetBoardStyle();
+                    renderBoard(historyBoard.boardPiecesPositions);
+
+                });
+            }
+
+            Stage stage = (Stage) chessBoard.getScene().getWindow();
+            stage.close();
+
+        }).start();
+
+
+    }
 
     @FXML
-    protected void handleForfeit(){System.out.println("ciao");}
+    protected void handleForfeit(){
+        if (lastPlayingColor.equals("white")) {
+
+            board.blackCheckMate = true;
+            resetBoardStyle();
+            renderBoard(board.boardPiecesPositions);
+
+        } else {
+            board.whiteCheckMate = true;
+            resetBoardStyle();
+            renderBoard(board.boardPiecesPositions);
+        }
+    }
 
 
     /**
      * Dynamically generates the 64 chessboard squares and adds them to the FXML GridPane.
      */
     private void resetBoardStyle() {
+        chessBoard.getChildren().clear();
+        squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
+
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
                 StackPane square = new StackPane();
@@ -136,23 +218,79 @@ public class Game_1_Controller {
      */
     private void checkEndOfGame(){
 
-        if (board.whiteCheckMate){
-            lastPlayingColor = null;
-            checkLabel.setText("White checkmate");
-            endGamePopUp("Black", "Checkmate");
 
+        if (board.whiteCheckMate){
+            checkLabel.setText("White checkmate");
+
+            if (!player2Username.equals("No player selected")){
+                // Incrementing winner wins
+                JSONObject player = jsonUsers.getJSONObject(player2Index);
+                player.put("wins", player.getInt("wins") + 1);
+
+                // Incrementing loser losses
+                player = jsonUsers.getJSONObject(player1Index);
+                player.put("losses", player.getInt("losses") + 1);
+
+                try {
+                    Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+                }catch (IOException e){
+                    e.printStackTrace();
+                }
+            }
+
+
+            endGamePopUp("Black", "Checkmate");
         }
+
         if (board.blackCheckMate){
-            lastPlayingColor = null;
+
             checkLabel.setText("Black checkmate");
+
+            if (!player2Username.equals("No player selected")) {
+
+                // Incrementing winner wins
+                JSONObject player = jsonUsers.getJSONObject(player1Index);
+                player.put("wins", player.getInt("wins") + 1);
+
+                // Incrementing loser losses
+                player = jsonUsers.getJSONObject(player2Index);
+                player.put("losses", player.getInt("losses") + 1);
+
+                try {
+                    Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
             endGamePopUp("White", "Checkmate");
         }
 
         if (board.draw){
-            lastPlayingColor = null;
             checkLabel.setText("Draw, no one wins");
+
+            if (!player2Username.equals("No player selected")) {
+
+
+                // Incrementing winner wins
+                JSONObject player = jsonUsers.getJSONObject(player1Index);
+                player.put("ties", player.getInt("ties") + 1);
+
+                // Incrementing loser losses
+                player = jsonUsers.getJSONObject(player2Index);
+                player.put("ties", player.getInt("ties") + 1);
+
+                try {
+                    Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+            }
+
             endGamePopUp("White", "Draw");
         }
+
     }
 
     /**
@@ -178,6 +316,9 @@ public class Game_1_Controller {
 
         for (int i = 0; i < BOARD_SIZE; i++){
             for (int j = 0; j < BOARD_SIZE; j++){
+                if (squares[i][j] != null) {
+                    squares[i][j].getChildren().clear();
+                }
 
                 if (piecesPositions[i][j] != null){
                     String imagePath = piecesPositions[i][j].getFormattedName() + ".png";
@@ -324,17 +465,6 @@ public class Game_1_Controller {
                 if (targetIsAcceptable) {
                     selectedPiece.move(board, target);
 
-                    //flip the board for the player, still in developement
-                    if (false) {
-                        boardFlipped = (boardFlipped) ? false : true;
-                        StackPane[][] newSquares = new StackPane[8][8];
-                        for (int i = 0; i < 8; i++){
-                            for (int j = 0; j < 8; j++){
-                                newSquares[7-j][7-i] = squares[j][i];
-                            }
-                        }
-                    }
-
                     lastPlayingColor = selectedPiece.color;
 
                     resetBoardStyle();
@@ -478,10 +608,12 @@ public class Game_1_Controller {
         try {
 
 
-            Stage stage = (Stage) chessBoard.getScene().getWindow();
+            Stage stage = new Stage();
             Scene scene = new Scene(fxmlLoader.load());
 
             Game1_EndGame_Controller ctrlr = fxmlLoader.getController();
+            ctrlr.setController(this);
+
             if (reason.equals("Draw")){
                 ctrlr.winnerLabel.setText("Tie game");
                 ctrlr.reasonLabel.setText("Draw");
@@ -535,7 +667,7 @@ public class Game_1_Controller {
 
         if (newPiece != null) {
             // Sauvegarder la promotion dans l'historique des coups
-            Piece.saveMove(board, newPiece, oldPiece.position, oldPiece, "promotion");
+            Piece.saveMove(board, newPiece, oldPiece.position, oldPiece, "promotion", position);
 
             // Recalculer l'état du jeu (check, checkmate, draw)
             Board.controlCheck(board);

@@ -91,9 +91,11 @@ public abstract class Piece {
         // update king position
         if (piece.getClass().getSimpleName().equals("King")) {
             if(piece.color.equalsIgnoreCase("white")){
-                board.whiteKingPos = piece.position;
+                board.whiteKingPos[0] = target[0];
+                board.whiteKingPos[1] = target[1];
             } else {
-                board.blackKingPos = piece.position;
+                board.blackKingPos[0] = target[0];
+                board.blackKingPos[1] = target[1];
             }
         }
 
@@ -153,7 +155,7 @@ public abstract class Piece {
                 kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
             }
 
-            // check check with the simulate move
+
             if (checkUnderCheck(board, piece.color, kingPosToCheck).isEmpty()) {
                 returnPossibilities.add(new int[]{targetY, targetX});
             }
@@ -162,6 +164,7 @@ public abstract class Piece {
             board.boardPiecesPositions[originalY][originalX] = piece;
             board.boardPiecesPositions[targetY][targetX] = eatPiece;
         }
+
 
         return returnPossibilities;
     }

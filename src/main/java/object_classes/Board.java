@@ -385,7 +385,7 @@ public class Board {
         }
 
         // Calculer les mouvements LÉGAUX du roi SANS modifier ses possibilities
-        board.boardPiecesPositions[x][y].checkPossibilities(board, true);
+        board.boardPiecesPositions[x][y].checkPossibilities(board, false);
         ArrayList<int[]> kingLegalMoves = Piece.legalMove(board.boardPiecesPositions[x][y].possibilities, board, board.boardPiecesPositions[x][y]);
 
         // Si roi sans mouvement
@@ -401,7 +401,7 @@ public class Board {
                 for(Piece[] row : board.boardPiecesPositions){
                     for(Piece piece : row){
                         if(piece != null && piece.color.equalsIgnoreCase(color)){
-                            piece.checkPossibilities(board, true);
+                            piece.checkPossibilities(board, false);
                             ArrayList<int[]> legalMovesForPiece = Piece.legalMove(piece.possibilities, board, piece);
 
                             for(int[] move : legalMovesForPiece){

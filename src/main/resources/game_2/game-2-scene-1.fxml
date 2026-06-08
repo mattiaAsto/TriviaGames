@@ -31,7 +31,7 @@
             <Button fx:id="toggleHelpButton" text="Disable Helpers" onAction="#handleToggleHelp"
                     prefWidth="250.0" prefHeight="40.0" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
 
-            <Button fx:id="hintButton" text="💡 Get a Hint" onAction="#handleHint"
+            <Button fx:id="hintButton" text="Get a Hint" onAction="#handleHint"
                     prefWidth="250.0" prefHeight="40.0" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #DAA520;"/>
         </VBox>
 

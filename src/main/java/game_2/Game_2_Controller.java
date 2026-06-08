@@ -107,7 +107,15 @@ public class Game_2_Controller {
             int[] pos = (int[]) pieceData[2];
 
             switch (type) {
-                case "King": new King(board.boardPiecesPositions, color, pos); break;
+                case "King":
+                    new King(board.boardPiecesPositions, color, pos);
+                    if(color.equalsIgnoreCase("white")){
+                        board.whiteKingPos = pos;
+                    }
+                    else{
+                        board.blackKingPos = pos;
+                    }
+                    break;
                 case "Queen": new Queen(board.boardPiecesPositions, color, pos); break;
                 case "Rook": new Rook(board.boardPiecesPositions, color, pos); break;
                 case "Bishop": new Bishop(board.boardPiecesPositions, color, pos); break;

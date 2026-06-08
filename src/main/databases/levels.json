@@ -4,16 +4,16 @@
     "name": "Level 1: Anastasia's Mate",
     "instruction": "Sacrifice the Queen to open the file! (Mate in 2)",
     "pieces": [
-      {"type": "King", "color": "black", "pos": [0, 7]},
+      {"type": "King", "color": "black", "pos": [0, 6]},
       {"type": "Pawn", "color": "black", "pos": [1, 6]},
-      {"type": "Knight", "color": "white", "pos": [1, 4]},
+      {"type": "Knight", "color": "white", "pos": [2, 6]},
       {"type": "Rook", "color": "white", "pos": [5, 0]},
-      {"type": "Queen", "color": "white", "pos": [3, 7]},
+      {"type": "Queen", "color": "white", "pos": [4, 5]},
       {"type": "King", "color": "white", "pos": [7, 0]}
     ],
     "moves": [
-      [[3, 7], [1, 7]],
-      [[0, 7], [1, 7]],
+      [[2, 6], [1, 4]],
+      [[0, 6], [1, 7]],
       [[5, 0], [5, 7]]
     ]
   },
@@ -28,7 +28,7 @@
       {"type": "Pawn", "color": "black", "pos": [1, 6]},
       {"type": "Queen", "color": "white", "pos": [3, 3]},
       {"type": "Knight", "color": "white", "pos": [2, 7]},
-      {"type": "King", "color": "white", "pos": [7, 0]}
+      {"type": "King", "color": "white", "pos": [7, 1]}
     ],
     "moves": [
       [[3, 3], [0, 6]],
@@ -78,15 +78,15 @@
     "name": "Level 5: The Skewer (Enfilade)",
     "instruction": "Force the King to move so you can capture the Queen behind him.",
     "pieces": [
-      {"type": "King", "color": "black", "pos": [2, 2]},
-      {"type": "Queen", "color": "black", "pos": [0, 0]},
-      {"type": "Bishop", "color": "white", "pos": [5, 5]},
-      {"type": "King", "color": "white", "pos": [7, 7]}
+      {"type": "King", "color": "black", "pos": [0, 0]},
+      {"type": "Queen", "color": "black", "pos": [2, 2]},
+      {"type": "Bishop", "color": "white", "pos": [7, 1]},
+      {"type": "King", "color": "white", "pos": [7, 6]}
     ],
     "moves": [
-      [[5, 5], [3, 3]],
+      [[7, 1], [4, 4]],
       [[2, 2], [1, 2]],
-      [[3, 3], [0, 0]]
+      [[4, 4], [0, 0]]
     ]
   },
   {
@@ -155,13 +155,14 @@
       {"type": "King", "color": "black", "pos": [0, 7]},
       {"type": "Pawn", "color": "black", "pos": [1, 7]},
       {"type": "Rook", "color": "white", "pos": [1, 6]},
+      {"type": "Pawn", "color": "white", "pos": [1, 4]},
       {"type": "Bishop", "color": "white", "pos": [4, 3]},
       {"type": "King", "color": "white", "pos": [7, 0]}
     ],
     "moves": [
-      [[1, 6], [0, 6]],
+      [[1, 6], [1, 5]],
       [[0, 7], [0, 6]],
-      [[4, 3], [0, 7]]
+      [[1, 5], [0, 5]]
     ]
   },
   {
@@ -169,12 +170,16 @@
     "name": "Level 10: Kiss of Death",
     "instruction": "The most common checkmate in chess. Support your Queen! (Mate in 1)",
     "pieces": [
-      {"type": "King", "color": "black", "pos": [0, 4]},
-      {"type": "Queen", "color": "white", "pos": [3, 4]},
-      {"type": "King", "color": "white", "pos": [2, 4]}
+      {"type": "King", "color": "black", "pos": [0, 3]},
+      {"type": "Queen", "color": "white", "pos": [4, 7]},
+      {"type": "Pawn", "color": "white", "pos": [3, 3]},
+      {"type": "Bishop", "color": "white", "pos": [2, 0]},
+      {"type": "King", "color": "white", "pos": [7, 4]}
     ],
     "moves": [
-      [[3, 4], [1, 4]]
+      [[3, 3], [2, 3]],
+      [[0,3],[0,4]],
+      [[4,7],[1,4]]
     ]
   },
   {
@@ -191,9 +196,9 @@
       {"type": "King", "color": "white", "pos": [7, 0]}
     ],
     "moves": [
-      [[7, 5], [2, 5]],
-      [[1, 6], [2, 5]],
-      [[3, 7], [1, 7]]
+      [[3, 7], [0, 4]],
+      [[2, 5], [0, 4]],
+      [[7, 5], [0, 5]]
     ]
   },
   {
@@ -210,9 +215,11 @@
       {"type": "King", "color": "white", "pos": [7, 7]}
     ],
     "moves": [
-      [[4, 4], [2, 2]],
-      [[1, 1], [2, 2]],
-      [[3, 1], [1, 2]]
+      [[3, 1], [1, 2]],
+      [[0, 2], [1, 2]],
+      [[4, 4], [0, 4]],
+      [[1, 2], [0, 2]],
+      [[0, 4], [0, 2]]
     ]
   },
   {
@@ -226,7 +233,8 @@
       {"type": "Pawn", "color": "white", "pos": [2, 5]},
       {"type": "Queen", "color": "white", "pos": [2, 7]},
       {"type": "Rook", "color": "white", "pos": [7, 6]},
-      {"type": "King", "color": "white", "pos": [7, 0]}
+      {"type": "King", "color": "white", "pos": [7, 0]},
+      {"type": "Knight", "color": "white", "pos": [3, 4]}
     ],
     "moves": [
       [[2, 7], [1, 7]],
@@ -239,11 +247,12 @@
     "name": "Level 14: Deflection to Back Rank",
     "instruction": "Sacrifice the Queen to pull the Rook away from the back rank. (Mate in 2)",
     "pieces": [
-      {"type": "King", "color": "black", "pos": [0, 6]},
+      {"type": "King", "color": "black", "pos": [0, 7]},
       {"type": "Pawn", "color": "black", "pos": [1, 5]},
       {"type": "Pawn", "color": "black", "pos": [1, 6]},
       {"type": "Pawn", "color": "black", "pos": [1, 7]},
-      {"type": "Rook", "color": "black", "pos": [0, 4]},
+      {"type": "Bishop", "color": "black", "pos": [0, 4]},
+      {"type": "Rook", "color": "black", "pos": [0, 5]},
       {"type": "Queen", "color": "white", "pos": [6, 0]},
       {"type": "Knight", "color": "white", "pos": [3, 6]},
       {"type": "Rook", "color": "white", "pos": [7, 3]},
@@ -252,7 +261,11 @@
     "moves": [
       [[6, 0], [1, 5]],
       [[0, 4], [1, 5]],
-      [[7, 3], [0, 3]]
+      [[3, 6], [1, 5]],
+      [[0, 5], [1, 5]],
+      [[7, 3], [0, 3]],
+      [[1, 5], [0, 5]],
+      [[0, 3], [0, 5]]
     ]
   },
   {
@@ -261,7 +274,7 @@
     "instruction": "Move the Knight with check to reveal an attack on the Queen. (Win the Queen)",
     "pieces": [
       {"type": "King", "color": "black", "pos": [0, 6]},
-      {"type": "Queen", "color": "black", "pos": [2, 2]},
+      {"type": "Queen", "color": "black", "pos": [1, 1]},
       {"type": "Bishop", "color": "white", "pos": [6, 6]},
       {"type": "Knight", "color": "white", "pos": [4, 4]},
       {"type": "King", "color": "white", "pos": [7, 7]}
@@ -269,7 +282,7 @@
     "moves": [
       [[4, 4], [2, 5]],
       [[0, 6], [0, 7]],
-      [[6, 6], [2, 2]]
+      [[6, 6], [1, 1]]
     ]
   },
   {
@@ -280,14 +293,15 @@
       {"type": "King", "color": "black", "pos": [0, 6]},
       {"type": "Pawn", "color": "black", "pos": [1, 6]},
       {"type": "Pawn", "color": "black", "pos": [1, 7]},
-      {"type": "Rook", "color": "white", "pos": [7, 6]},
+      {"type": "Rook", "color": "white", "pos": [3, 6]},
       {"type": "Bishop", "color": "white", "pos": [4, 3]},
-      {"type": "King", "color": "white", "pos": [7, 0]}
+      {"type": "King", "color": "white", "pos": [7, 0]},
+      {"type": "Pawn", "color": "white", "pos": [4, 6]}
     ],
     "moves": [
-      [[7, 6], [1, 6]],
+      [[3, 6], [1, 6]],
       [[0, 6], [0, 7]],
-      [[1, 6], [0, 6]]
+      [[1, 6], [3, 6]]
     ]
   },
   {

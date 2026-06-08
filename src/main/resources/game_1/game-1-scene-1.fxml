@@ -24,7 +24,7 @@
     </VBox>
 
     <VBox alignment="TOP_CENTER" minWidth="400.0" prefWidth="400.0"
-          spacing="0.0" styleClass="side-panel">
+          spacing="0.0" styleClass="side-panel" fx:id="sidePanel">
 
         <VBox styleClass="block-top" alignment="CENTER_LEFT" spacing="10.0">
             <Label styleClass="captured-label" text="Captured White Pieces (WD)" />
@@ -34,6 +34,7 @@
 
         <VBox styleClass="block-mid" alignment="CENTER" spacing="15.0" VBox.vgrow="ALWAYS">
             <Label fx:id="turnLabel"      styleClass="status-label" text="" />
+            <Label fx:id="clockLabel"      styleClass="status-label" text="Time remaining: 05:00" />
             <Label fx:id="checkLabel"     styleClass="status-label" text="" />
             <Button onAction="#handleUndo"    prefHeight="50.0" prefWidth="250.0"
                     styleClass="action-button" text="Undo" />

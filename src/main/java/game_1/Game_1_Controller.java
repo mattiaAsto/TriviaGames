@@ -1,5 +1,6 @@
 package game_1;
 
+import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,11 +15,14 @@ import javafx.scene.image.ImageView;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
 import object_classes.Board;
@@ -44,6 +48,8 @@ public class Game_1_Controller {
     @FXML private Label checkLabel;
     @FXML private Label player1Label;
     @FXML public Label player2Label;
+    @FXML private Label clockLabel;
+    @FXML public VBox sidePanel;
 
 
     private static final int BOARD_SIZE = 8;
@@ -67,11 +73,19 @@ public class Game_1_Controller {
     private String player1Username;
     private String player2Username;
 
+    private int secondsPlayer1;
+    private int secondsPlayer2;
+
+    private int timePlayed;
+
     Board board = new Board(true);
+
 
     @FXML
     public void initialize() {
 
+        secondsPlayer1 = 5*60;
+        secondsPlayer2 = 5*60;
         try {
             String content = new String(
                     Files.readAllBytes(
@@ -114,6 +128,50 @@ public class Game_1_Controller {
         resetBoardStyle();
 
         renderBoard(board.boardPiecesPositions);
+
+        long[] lastUpdate = {0};
+
+        AnimationTimer timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+
+                if (now - lastUpdate[0] >= 1_000_000_000L) {
+                    lastUpdate[0] = now;
+
+                    if (jsonSettings.getBoolean("useChrono")){
+                        if (lastPlayingColor.equals("white")) {
+                            secondsPlayer2--;
+
+                            long minutes = secondsPlayer2 / 60;
+                            long seconds = secondsPlayer2 % 60;
+
+                            String formatted = String.format("%02d:%02d", minutes, seconds);
+                            clockLabel.setText("Time remaining: " + formatted);
+
+                        } else {
+                            secondsPlayer1--;
+
+                            long minutes = secondsPlayer1 / 60;
+                            long seconds = secondsPlayer1 % 60;
+
+                            String formatted = String.format("%02d:%02d", minutes, seconds);
+                            clockLabel.setText(formatted);
+                        }
+                    } else {
+                        timePlayed++;
+
+                        long minutes = timePlayed / 60;
+                        long seconds = timePlayed % 60;
+
+                        String formatted = String.format("%02d:%02d", minutes, seconds);
+                        clockLabel.setText("Time: " + formatted);
+                    }
+
+                }
+
+            }
+        };
+        timer.start();
     }
 
     @FXML
@@ -135,11 +193,16 @@ public class Game_1_Controller {
         Board historyBoard = new Board(true);
         ArrayList<Object[]> replayMoves = new ArrayList<>(board.lastMoves);
 
+        sidePanel.getChildren().clear();
+
         resetBoardStyle();
         renderBoard(historyBoard.boardPiecesPositions);
 
         new Thread(() -> {
-            for (int i = 0; i < replayMoves.size(); i++) {
+
+            int iterations = replayMoves.size();
+
+            for (int i = 0; i <= replayMoves.size(); i++) {
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -149,16 +212,19 @@ public class Game_1_Controller {
                 int currentStep = i;
 
                 javafx.application.Platform.runLater(() -> {
-                    historyBoard.doMoveOnReplay(currentStep, replayMoves);
+                    if (currentStep == iterations){
+                        Stage stage = (Stage) chessBoard.getScene().getWindow();
+                        stage.close();
+                    }else {
+                        historyBoard.doMoveOnReplay(currentStep, replayMoves);
 
-                    resetBoardStyle();
-                    renderBoard(historyBoard.boardPiecesPositions);
-
+                        resetBoardStyle();
+                        renderBoard(historyBoard.boardPiecesPositions);
+                    }
                 });
             }
 
-            Stage stage = (Stage) chessBoard.getScene().getWindow();
-            stage.close();
+
 
         }).start();
 

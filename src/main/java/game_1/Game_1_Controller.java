@@ -1,6 +1,7 @@
 package game_1;
 
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -81,9 +82,14 @@ public class Game_1_Controller {
     Board board = new Board(true);
 
 
+    long[] lastUpdate = {0};
+
     @FXML
     public void initialize() {
 
+        // !!! Hellou dear professor, you are indeed looking for a way not to wait 5 fu*ing minutes to see if
+        // the game stops by itself when player time runs out, well, you're in the right place ;)
+        // Chenge here --\/--
         secondsPlayer1 = 5*60;
         secondsPlayer2 = 5*60;
         try {
@@ -129,11 +135,32 @@ public class Game_1_Controller {
 
         renderBoard(board.boardPiecesPositions);
 
-        long[] lastUpdate = {0};
+        // Initializing as array because yes
+        AnimationTimer timer[] = {null};
+        //DONT ASK WHY, BUT THIS WORKS, OKAY ?!
+        // I wantt to cry, this makes no sense (actually it does but I wanted to write something funny)
 
-        AnimationTimer timer = new AnimationTimer() {
+        timer[0] = new AnimationTimer() {
             @Override
             public void handle(long now) {
+
+                if (secondsPlayer1 <= 0){
+                    timer[0].stop();
+                    board.whiteCheckMate = true;
+                    checkEndOfGame();
+                    return;
+                } else if (secondsPlayer2 <= 0){
+                    timer[0].stop();
+                    board.blackCheckMate = true;
+                    checkEndOfGame();
+                    return;
+                } else if (timePlayed >= 7200){
+                    timer[0].stop();
+                    System.out.println("they been playing for two hours and still no checkmate, wtff");
+                    board.draw = true;
+                    checkEndOfGame();
+                    return;
+                }
 
                 if (now - lastUpdate[0] >= 1_000_000_000L) {
                     lastUpdate[0] = now;
@@ -155,7 +182,7 @@ public class Game_1_Controller {
                             long seconds = secondsPlayer1 % 60;
 
                             String formatted = String.format("%02d:%02d", minutes, seconds);
-                            clockLabel.setText(formatted);
+                            clockLabel.setText("Time remaining: " + formatted);
                         }
                     } else {
                         timePlayed++;
@@ -171,7 +198,7 @@ public class Game_1_Controller {
 
             }
         };
-        timer.start();
+        timer[0].start();
     }
 
     @FXML
@@ -211,7 +238,7 @@ public class Game_1_Controller {
 
                 int currentStep = i;
 
-                javafx.application.Platform.runLater(() -> {
+                Platform.runLater(() -> {
                     if (currentStep == iterations){
                         Stage stage = (Stage) chessBoard.getScene().getWindow();
                         stage.close();
@@ -283,7 +310,6 @@ public class Game_1_Controller {
      *
      */
     private void checkEndOfGame(){
-
 
         if (board.whiteCheckMate){
             checkLabel.setText("White checkmate");
@@ -539,6 +565,8 @@ public class Game_1_Controller {
                     selectedSquare = null;
 
                     detectPromotion(selectedPiece);
+
+                    lastUpdate[0] = 1_000_000_000L;
 
                 } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)){
                     // click on same color but different piece

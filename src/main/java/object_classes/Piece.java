@@ -121,6 +121,19 @@ public abstract class Piece {
         int[] savedPosition = Arrays.copyOf(startPos, 2);
         Object[] saveLastMove = new Object[]{piece, savedPosition, eatpiece, infoMove, target};
         board.lastMoves.add(saveLastMove);
+
+        Piece[][] copy = new Piece[8][8];
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                Piece pieceOriginale = board.boardPiecesPositions[i][j];
+                if (pieceOriginale != null) {
+                    copy[i][j] = pieceOriginale;
+                } else {
+                    copy[i][j] = null;
+                }
+            }
+        }
+        board.allPosition.add(copy);
     }
 
 

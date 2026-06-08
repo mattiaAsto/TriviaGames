@@ -13,6 +13,7 @@ import java.util.Arrays;
 public class Board {
 
     public Piece[][] boardPiecesPositions = new Piece[8][8];
+    public ArrayList<Piece[][]> allPosition = new ArrayList<>();
 
     public ArrayList<Piece> whiteEatenPieces = new ArrayList<>();
     public ArrayList<Piece> blackEatenPieces = new ArrayList<>();
@@ -189,6 +190,7 @@ public class Board {
 
         // controlCheck réinitialise les flags et appelle kingDead automatiquement
         Board.controlCheck(this);
+        allPosition.remove(-1);
         return colorPieceUndone;
     }
 
@@ -303,17 +305,27 @@ public class Board {
 
         draw(board,"white");
         draw(board,"black");
-        tripleSameMove(board);
+        tripleSamePosition(board);
         fiftyMove(board);
 
     }
 
     /**
      * helper for endGame - Checks whether the same move has been played three times (three-move rule)
-     * @param board : array containing the chessboard and the pieces
      */
-    private static void tripleSameMove(Board board) {
+    private  static void tripleSamePosition(Board board) {
+        Piece[][] positionActuelle = board.allPosition.get(board.allPosition.size()-1);
 
+        int compteur = 0;
+
+        for (Piece[][] anciennePosition : board.allPosition) {
+            if (Arrays.deepEquals(positionActuelle, anciennePosition)) {
+                compteur++;
+            }
+        }
+        if(compteur >= 3){
+            board.draw = true;
+        }
     }
 
 

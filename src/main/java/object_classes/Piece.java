@@ -198,6 +198,9 @@ public abstract class Piece {
     }
 
 
+
+
+
     // debug methode
     public void getInfo() {
         System.out.println("Color: " + this.color + "\n position: " + java.util.Arrays.toString(this.position) + "\n Possibilité:");

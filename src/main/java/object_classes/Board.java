@@ -158,10 +158,10 @@ public class Board {
                     piece  = boardPiecesPositions[startPos[0]][startPos[1]];
 
                     if(boardPiecesPositions[startPos[0]][startPos[1]].color.equalsIgnoreCase("white")){
-                        whiteKingPos = piece.position;
+                        whiteKingPos = new int[]{piece.position[0], piece.position[1]};
                         whiteCastle = true;
                     } else if (boardPiecesPositions[startPos[0]][startPos[1]].color.equalsIgnoreCase("black")) {
-                        blackKingPos = piece.position;
+                        blackKingPos = new int[]{piece.position[0], piece.position[1]};
                         blackCastle = true;
                     }
                 }
@@ -312,44 +312,12 @@ public class Board {
      * helper for endGame - Checks whether the same move has been played three times (three-move rule)
      * @param board : array containing the chessboard and the pieces
      */
-    private static void tripleSameMove(Board board){
-        if (board.lastMoves.size() < 6) {
-            return;
-        }
+    private static void tripleSameMove(Board board) {
 
-        // Récupérer le dernier coup joué
-        Object[] lastMove = board.lastMoves.get(board.lastMoves.size() - 1);
-        Piece lastPiece = (Piece) lastMove[0];
-        int[] lastStart = (int[]) lastMove[1];
-        int[] lastTarget = lastPiece.position;
-        String lastMoveInfo = (String) lastMove[3];
-
-
-        String lastMoveSignature = lastStart[0] + "," + lastStart[1] + "->" + lastTarget[0] + "," + lastTarget[1] + ":" + lastMoveInfo;
-
-        // Compter combien de fois ce même coup a été joué dans les 6 derniers coups
-        int count = 0;
-        int checkCount = Math.min(6, board.lastMoves.size());
-
-        for (int i = board.lastMoves.size() - checkCount; i < board.lastMoves.size(); i++) {
-            Object[] move = board.lastMoves.get(i);
-            Piece piece = (Piece) move[0];
-            int[] start = (int[]) move[1];
-            int[] target = piece.position;
-            String moveInfo = (String) move[3];
-
-            String moveSignature = start[0] + "," + start[1] + "->" + target[0] + "," + target[1] + ":" + moveInfo;
-
-            if (moveSignature.equals(lastMoveSignature)) {
-                count++;
-            }
-        }
-
-        // Si le même coup s'est répété 3 fois, c'est un nul
-        if (count >= 3) {
-            board.draw = true;
-        }
     }
+
+
+
 
     /**
      * Helper for endGame

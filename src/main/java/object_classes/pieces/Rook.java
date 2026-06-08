@@ -19,7 +19,6 @@ public class Rook extends Piece{
         this.possibilities.clear();
 
         this.possibilities = possibilitiesRook(board.boardPiecesPositions,this);
-        System.out.println("hello");
         for(int[] i : this.possibilities){
             System.out.println(i[0]+" "+i[1]);
         }
@@ -28,10 +27,6 @@ public class Rook extends Piece{
             this.possibilities = legalMove(this.possibilities,board,this);
         }
 
-        System.out.println("nach legalMove");
-        for(int[] i : this.possibilities){
-            System.out.println(i[0]+" "+i[1]);
-        }
 
     }
 

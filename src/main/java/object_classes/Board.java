@@ -190,7 +190,7 @@ public class Board {
 
         // controlCheck réinitialise les flags et appelle kingDead automatiquement
         Board.controlCheck(this);
-        allPosition.remove(-1);
+        allPosition.remove(allPosition.size()-1);
         return colorPieceUndone;
     }
 

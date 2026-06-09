@@ -19,9 +19,6 @@ public class Rook extends Piece{
         this.possibilities.clear();
 
         this.possibilities = possibilitiesRook(board.boardPiecesPositions,this);
-        for(int[] i : this.possibilities){
-            System.out.println(i[0]+" "+i[1]);
-        }
 
         if(legalCheck == true){
             this.possibilities = legalMove(this.possibilities,board,this);

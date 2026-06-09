@@ -344,6 +344,7 @@
       {"type": "Queen", "color": "black", "pos": [6, 5]},
       {"type": "Rook", "color": "black", "pos": [0, 2]},
 
+      {"type": "Knight", "color": "white", "pos": [1, 3]},
       {"type": "Pawn", "color": "white", "pos": [6, 0]},
       {"type": "Pawn", "color": "white", "pos": [6, 1]},
       {"type": "Pawn", "color": "white", "pos": [5, 2]},

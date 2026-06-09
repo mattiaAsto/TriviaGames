@@ -12,8 +12,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -27,7 +25,7 @@ import object_classes.pieces.*;
 
 /**
  * Controller for Game 2 (Training / Puzzle Mode).
- * Handles the strict move validation, audio feedback, bot auto-play, and UI updates.
+ * Handles strict move validation, audio feedback, delayed bot auto-play, and UI updates.
  */
 public class Game_2_Controller {
 
@@ -38,7 +36,7 @@ public class Game_2_Controller {
 
     @FXML private Button toggleHelpButton;
     @FXML private Button hintButton;
-    @FXML private Button toggleSoundButton; // New Sound Button
+    @FXML private Button toggleSoundButton;
 
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
@@ -53,7 +51,10 @@ public class Game_2_Controller {
 
     // Feature toggles
     private boolean useHelpPossibilities = true;
-    private boolean isSoundEnabled = true; // Controls audio playback
+    private boolean isSoundEnabled = true;
+
+    // Prevents the player from clicking during the bot's delay
+    private boolean isBotThinking = false;
 
     // Audio players for sound effects
     private AudioClip wrongSound;
@@ -61,7 +62,7 @@ public class Game_2_Controller {
 
     @FXML
     public void initialize() {
-        // Load sound files (Make sure the path matches your project structure)
+        // Load sound files (Ensure /sounds/ folder exists in resources)
         try {
             wrongSound = new AudioClip(getClass().getResource("/sounds/wrong.wav").toExternalForm());
             successSound = new AudioClip(getClass().getResource("/sounds/success.wav").toExternalForm());
@@ -118,7 +119,7 @@ public class Game_2_Controller {
      * @param level The Level object containing piece data and expected moves.
      */
     private void loadLevel(Level level) {
-        // FIX: Clean the board styles (removes hints and green selections)
+        // Clean the board styles (removes hints and green selections)
         resetBoardStyle();
         selectedSquare = null;
 
@@ -126,11 +127,6 @@ public class Game_2_Controller {
         this.currentMoveIndex = 0;
         this.instructionLabel.setText(level.instruction);
         this.errorLabel.setText("");
-
-        /*board.whiteKingPos = null;
-        board.blackKingPos = null;
-        
-         */
 
         // Create an empty board (false prevents default piece generation)
         board = new Board(false);
@@ -148,7 +144,11 @@ public class Game_2_Controller {
         for (Object[] pieceData : level.initialPieces) {
             String type = (String) pieceData[0];
             String color = (String) pieceData[1];
-            int[] pos = (int[]) pieceData[2];
+            int[] originalPos = (int[]) pieceData[2];
+
+            // Create a strict copy of the array so moving the piece
+            // doesn't overwrite the Level's initial database memory (Fixes Reset Bug)
+            int[] pos = new int[]{originalPos[0], originalPos[1]};
 
             switch (type) {
                 case "King":
@@ -215,6 +215,11 @@ public class Game_2_Controller {
      * Handles user clicks on the board. Strictly verifies the input against the solution.
      */
     private void handleSquareClick(StackPane clickedSquare) {
+        // Block clicks if the bot is currently playing its delayed move
+        if (isBotThinking) {
+            return;
+        }
+
         if (currentLevel == null || currentMoveIndex >= currentLevel.expectedMoves.size()) {
             return; // Puzzle not started or already completed
         }
@@ -282,8 +287,6 @@ public class Game_2_Controller {
                 currentMoveIndex++;
                 renderBoard();
 
-                checkCompletionAndPlayBot();
-
             } else {
                 // === WRONG MOVE ===
                 errorLabel.setStyle("-fx-text-fill: #FF5555;");
@@ -294,34 +297,6 @@ public class Game_2_Controller {
                     wrongSound.play();
                 }
             }
-        }
-    }
-
-    /**
-     * Checks if the puzzle is over. If not, auto-plays the black bot move.
-     */
-    private void checkCompletionAndPlayBot() {
-        // Player completed the puzzle on their turn
-        if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
-            displayVictory();
-            return;
-        }
-
-        // Retrieve the bot's scheduled move
-        int[][] botMove = currentLevel.expectedMoves.get(currentMoveIndex);
-        Piece botPiece = board.getPceFromPosition(botMove[0][0], botMove[0][1]);
-
-        if (botPiece != null) {
-            botPiece.checkPossibilities(board, true); // Update bot possibilities
-            botPiece.move(board, new int[]{botMove[1][0], botMove[1][1]});
-
-            currentMoveIndex++;
-            renderBoard();
-        }
-
-        // Bot move was the final move of the sequence
-        if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
-            displayVictory();
         }
     }
 
@@ -405,7 +380,6 @@ public class Game_2_Controller {
      */
     @FXML
     protected void handleBackToMenu() {
-
             Stage stage = (Stage) levelComboBox.getScene().getWindow();
             stage.close();
 

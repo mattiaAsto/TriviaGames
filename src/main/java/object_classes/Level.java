@@ -9,8 +9,8 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
- * Class representing a specific training level for Game 2.
- * It reads data from levels.json to dynamically create puzzles.
+ * Class representing a specific training level for Game 2 (Puzzle Mode).
+ * It reads data from a JSON file (levels.json) to dynamically create chess puzzles.
  */
 public class Level {
 
@@ -18,35 +18,58 @@ public class Level {
     public String levelName;
     public String instruction;
 
+    // Stores the initial pieces for the board.
     // Format: {String type, String color, int[] position}
     public ArrayList<Object[]> initialPieces = new ArrayList<>();
 
+    // Stores the sequence of valid moves to complete the puzzle.
     // Format: { {startY, startX}, {targetY, targetX} }
     public ArrayList<int[][]> expectedMoves = new ArrayList<>();
 
+    /**
+     * Constructor for the Level class.
+     *
+     * @param id The unique identifier of the level.
+     * @param name The descriptive name of the level.
+     * @param instruction The hint or instruction given to the player.
+     */
     public Level(int id, String name, String instruction) {
         this.levelId = id;
         this.levelName = name;
         this.instruction = instruction;
     }
 
+    /**
+     * Adds a piece to the initial layout of the board.
+     *
+     * @param type The type of the piece (e.g., "King", "Queen").
+     * @param color The color of the piece ("white" or "black").
+     * @param position The position array [y, x].
+     */
     public void addInitialPiece(String type, String color, int[] position) {
         this.initialPieces.add(new Object[]{type, color, position});
     }
 
+    /**
+     * Adds an expected valid move to the solution array.
+     *
+     * @param start The starting coordinates [y, x].
+     * @param target The target coordinates [y, x].
+     */
     public void addExpectedMove(int[] start, int[] target) {
         this.expectedMoves.add(new int[][]{start, target});
     }
 
     /**
      * Reads the levels.json database and generates the Level objects dynamically.
-     * @return An ArrayList containing the configured levels.
+     *
+     * @return An ArrayList containing all the configured levels from the file.
      */
     public static ArrayList<Level> generateLevels() {
         ArrayList<Level> levels = new ArrayList<>();
 
         try {
-            // Read the JSON file
+            // Read the JSON file from the databases directory
             String content = new String(Files.readAllBytes(Paths.get("src/main/databases/levels.json")));
             JSONArray jsonLevels = new JSONArray(content);
 
@@ -60,7 +83,7 @@ public class Level {
 
                 Level newLevel = new Level(id, name, instruction);
 
-                // Extract the pieces
+                // Extract and store the pieces
                 JSONArray piecesArray = jsonLevel.getJSONArray("pieces");
                 for (int j = 0; j < piecesArray.length(); j++) {
                     JSONObject piece = piecesArray.getJSONObject(j);
@@ -72,7 +95,7 @@ public class Level {
                     newLevel.addInitialPiece(type, color, pos);
                 }
 
-                // Extract the moves
+                // Extract and store the sequence of correct moves
                 JSONArray movesArray = jsonLevel.getJSONArray("moves");
                 for (int j = 0; j < movesArray.length(); j++) {
                     JSONArray move = movesArray.getJSONArray(j);
@@ -90,7 +113,7 @@ public class Level {
             }
 
         } catch (IOException e) {
-            System.out.println("Could not load levels.json. Check the file path!");
+            System.out.println("Warning: Could not load levels.json. Check the file path.");
             e.printStackTrace();
         }
 

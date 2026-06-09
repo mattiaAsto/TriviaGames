@@ -10,13 +10,13 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Objects;
 
 import main_page.MainPageApplication;
@@ -26,8 +26,8 @@ import object_classes.Piece;
 import object_classes.pieces.*;
 
 /**
- * Controller for Game 2 (Training/Puzzle Mode).
- * Evaluates strict correct moves, auto-plays bot moves, and provides hints.
+ * Controller for Game 2 (Training / Puzzle Mode).
+ * Handles the strict move validation, audio feedback, bot auto-play, and UI updates.
  */
 public class Game_2_Controller {
 
@@ -36,9 +36,9 @@ public class Game_2_Controller {
     @FXML private Label instructionLabel;
     @FXML private Label errorLabel;
 
-    // New buttons
     @FXML private Button toggleHelpButton;
     @FXML private Button hintButton;
+    @FXML private Button toggleSoundButton; // New Sound Button
 
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
@@ -48,19 +48,38 @@ public class Game_2_Controller {
     private ArrayList<Level> allLevels;
     private Level currentLevel;
 
+    // Tracks the progression inside the expected moves array
     private int currentMoveIndex = 0;
+
+    // Feature toggles
     private boolean useHelpPossibilities = true;
+    private boolean isSoundEnabled = true; // Controls audio playback
+
+    // Audio players for sound effects
+    private AudioClip wrongSound;
+    private AudioClip successSound;
 
     @FXML
     public void initialize() {
+        // Load sound files (Make sure the path matches your project structure)
+        try {
+            wrongSound = new AudioClip(getClass().getResource("/sounds/wrong.mp3").toExternalForm());
+            successSound = new AudioClip(getClass().getResource("/sounds/success.mp3").toExternalForm());
+        } catch (Exception e) {
+            System.out.println("Warning: Sound files not found in /sounds/ folder.");
+        }
+
         resetBoardStyle();
 
+        // Load the levels dynamically from the JSON file
         allLevels = Level.generateLevels();
 
+        // Populate the drop-down menu
         for (Level lvl : allLevels) {
             levelComboBox.getItems().add(lvl.levelName);
         }
 
+        // Listen for user selection in the ComboBox
         levelComboBox.setOnAction(event -> {
             int selectedIndex = levelComboBox.getSelectionModel().getSelectedIndex();
             if (selectedIndex >= 0) {
@@ -69,6 +88,9 @@ public class Game_2_Controller {
         });
     }
 
+    /**
+     * Initializes the visual grid of the chessboard and removes any highlights.
+     */
     private void resetBoardStyle() {
         chessBoard.getChildren().clear();
         for (int row = 0; row < BOARD_SIZE; row++) {
@@ -90,7 +112,16 @@ public class Game_2_Controller {
         }
     }
 
+    /**
+     * Loads a specific level, spawns the required pieces, and resets the board state.
+     *
+     * @param level The Level object containing piece data and expected moves.
+     */
     private void loadLevel(Level level) {
+        // FIX: Clean the board styles (removes hints and green selections)
+        resetBoardStyle();
+        selectedSquare = null;
+
         this.currentLevel = level;
         this.currentMoveIndex = 0;
         this.instructionLabel.setText(level.instruction);
@@ -101,13 +132,19 @@ public class Game_2_Controller {
         
          */
 
-        board = new Board(true);
+        // Create an empty board (false prevents default piece generation)
+        board = new Board(false);
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 board.boardPiecesPositions[i][j] = null;
             }
         }
 
+        // Disable castling by default to prevent unexpected engine behavior in puzzles
+        board.whiteCastle = false;
+        board.blackCastle = false;
+
+        // Spawn custom pieces based on the JSON configuration
         for (Object[] pieceData : level.initialPieces) {
             String type = (String) pieceData[0];
             String color = (String) pieceData[1];
@@ -116,10 +153,10 @@ public class Game_2_Controller {
             switch (type) {
                 case "King":
                     new King(board.boardPiecesPositions, color, pos);
-                    if(color.equalsIgnoreCase("white")){
+                    // Important: Update the engine's memory of the King's position
+                    if (color.equals("white")) {
                         board.whiteKingPos = pos;
-                    }
-                    else{
+                    } else {
                         board.blackKingPos = pos;
                     }
                     break;
@@ -141,6 +178,9 @@ public class Game_2_Controller {
         }
     }
 
+    /**
+     * Clears old images and renders the pieces currently stored in the Board logic.
+     */
     private void renderBoard() {
         for (int i = 0; i < BOARD_SIZE; i++) {
             for (int j = 0; j < BOARD_SIZE; j++) {
@@ -153,6 +193,9 @@ public class Game_2_Controller {
         }
     }
 
+    /**
+     * Helper method to attach an image to a specific square.
+     */
     private void addPieceToSquare(int row, int col, String imageName) {
         try {
             ImageView pieceView = new ImageView();
@@ -160,18 +203,20 @@ public class Game_2_Controller {
             pieceView.setFitHeight(60);
             pieceView.setPreserveRatio(true);
 
-            // Make sure this path matches your folder structure!
             Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/game_1/pictures/" + imageName)));
             pieceView.setImage(img);
             squares[row][col].getChildren().add(pieceView);
         } catch (Exception e) {
-            System.out.println("Image not found: /game_1/pictures/" + imageName);
+            System.out.println("Error: Image not found - /game_1/pictures/" + imageName);
         }
     }
 
+    /**
+     * Handles user clicks on the board. Strictly verifies the input against the solution.
+     */
     private void handleSquareClick(StackPane clickedSquare) {
         if (currentLevel == null || currentMoveIndex >= currentLevel.expectedMoves.size()) {
-            return;
+            return; // Puzzle not started or already completed
         }
 
         int targetY = GridPane.getRowIndex(clickedSquare);
@@ -182,15 +227,16 @@ public class Game_2_Controller {
             if (!clickedSquare.getChildren().isEmpty()) {
                 Piece selectedPiece = board.getPceFromPosition(targetY, targetX);
 
+                // Allow selection of White pieces only
                 if (selectedPiece != null && selectedPiece.color.equals("white")) {
                     selectedSquare = clickedSquare;
 
-                    // Highlight the selected piece
+                    // Highlight the selected square
                     String currentStyle = (String) clickedSquare.getUserData();
                     clickedSquare.setStyle(currentStyle + "-fx-border-color: #00FF00; -fx-border-width: 3px;");
                     errorLabel.setText("");
 
-                    // Display move helpers if enabled
+                    // Display possible moves if the helper is active
                     if (useHelpPossibilities) {
                         selectedPiece.checkPossibilities(board, true);
                         for (int[] move : selectedPiece.possibilities) {
@@ -202,24 +248,35 @@ public class Game_2_Controller {
                 }
             }
         }
-        // CASE 2: Executing a move
+        // CASE 2: Attempting a move
         else {
             int startY = GridPane.getRowIndex(selectedSquare);
             int startX = GridPane.getColumnIndex(selectedSquare);
 
+            // DESELECTION LOGIC: If the user clicks the exact same square, cancel move.
+            if (startY == targetY && startX == targetX) {
+                selectedSquare = null;
+                resetBoardStyle();
+                renderBoard();
+                errorLabel.setText("");
+                return;
+            }
+
+            // Retrieve the required move from the sequence
             int[][] expectedMove = currentLevel.expectedMoves.get(currentMoveIndex);
 
-            // Clean up styles
+            // Clean up visual selection
             resetBoardStyle();
             renderBoard();
             selectedSquare = null;
 
+            // Validate user input against the expected solution
             if (startY == expectedMove[0][0] && startX == expectedMove[0][1] &&
                     targetY == expectedMove[1][0] && targetX == expectedMove[1][1]) {
 
-                // CORRECT MOVE
+                // === CORRECT MOVE ===
                 Piece pieceToMove = board.getPceFromPosition(startY, startX);
-                pieceToMove.checkPossibilities(board, true); // Ensure piece knows it can move
+                pieceToMove.checkPossibilities(board, true); // Update possibilities before moving
                 pieceToMove.move(board, new int[]{targetY, targetX});
 
                 currentMoveIndex++;
@@ -228,44 +285,62 @@ public class Game_2_Controller {
                 checkCompletionAndPlayBot();
 
             } else {
-                // WRONG MOVE
+                // === WRONG MOVE ===
                 errorLabel.setStyle("-fx-text-fill: #FF5555;");
                 errorLabel.setText("Wrong move! Try again.");
+
+                // Play audio feedback only if sound is enabled
+                if (isSoundEnabled && wrongSound != null) {
+                    wrongSound.play();
+                }
             }
         }
     }
 
+    /**
+     * Checks if the puzzle is over. If not, auto-plays the black bot move.
+     */
     private void checkCompletionAndPlayBot() {
+        // Player completed the puzzle on their turn
         if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
-            instructionLabel.setText("Puzzle Solved! Great Job!");
-            errorLabel.setStyle("-fx-text-fill: #00FF00;");
-            errorLabel.setText("Completed.");
+            displayVictory();
             return;
         }
 
+        // Retrieve the bot's scheduled move
         int[][] botMove = currentLevel.expectedMoves.get(currentMoveIndex);
         Piece botPiece = board.getPceFromPosition(botMove[0][0], botMove[0][1]);
 
         if (botPiece != null) {
-            // ==========================================
-            // BUG FIX: The bot must calculate its possibilities before moving!
-            // ==========================================
-            botPiece.checkPossibilities(board, true);
-
+            botPiece.checkPossibilities(board, true); // Update bot possibilities
             botPiece.move(board, new int[]{botMove[1][0], botMove[1][1]});
+
             currentMoveIndex++;
             renderBoard();
         }
 
+        // Bot move was the final move of the sequence
         if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
-            instructionLabel.setText("Puzzle Solved! Great Job!");
-            errorLabel.setStyle("-fx-text-fill: #00FF00;");
-            errorLabel.setText("Completed.");
+            displayVictory();
         }
     }
 
     /**
-     * Toggles the green highlight helpers on and off.
+     * Helper method to handle UI updates when a puzzle is successfully completed.
+     */
+    private void displayVictory() {
+        instructionLabel.setText("Puzzle Solved! Great Job!");
+        errorLabel.setStyle("-fx-text-fill: #00FF00;");
+        errorLabel.setText("Completed.");
+
+        // Play victory audio only if sound is enabled
+        if (isSoundEnabled && successSound != null) {
+            successSound.play();
+        }
+    }
+
+    /**
+     * Toggles the display of green possible move indicators.
      */
     @FXML
     protected void handleToggleHelp() {
@@ -284,26 +359,40 @@ public class Game_2_Controller {
     }
 
     /**
-     * Gives a hint by highlighting the exact piece you need to move to solve the puzzle.
+     * Toggles the audio playback on and off.
+     */
+    @FXML
+    protected void handleToggleSound() {
+        isSoundEnabled = !isSoundEnabled;
+
+        if (isSoundEnabled) {
+            toggleSoundButton.setText("Sound: ON");
+        } else {
+            toggleSoundButton.setText("Sound: OFF");
+        }
+    }
+
+    /**
+     * Highlights the correct piece and its target destination in gold.
      */
     @FXML
     protected void handleHint() {
         if (currentLevel == null || currentMoveIndex >= currentLevel.expectedMoves.size()) {
-            return; // No hint if game is over or not started
+            return; // Game over or not started
         }
 
         resetBoardStyle();
         renderBoard();
         selectedSquare = null;
 
-        // Get the exact correct move from the puzzle solution
+        // Extract the correct move from the solution array
         int[][] expectedMove = currentLevel.expectedMoves.get(currentMoveIndex);
         int startY = expectedMove[0][0];
         int startX = expectedMove[0][1];
         int targetY = expectedMove[1][0];
         int targetX = expectedMove[1][1];
 
-        // Highlight the piece to move and where to put it in GOLD
+        // Apply a golden highlight to the piece and its destination
         StackPane pieceSquare = squares[startY][startX];
         StackPane targetSquare = squares[targetY][targetX];
 
@@ -311,17 +400,14 @@ public class Game_2_Controller {
         targetSquare.setStyle("-fx-background-color: #FFFACD; -fx-border-color: #FFD700; -fx-border-width: 4px;");
     }
 
+    /**
+     * Returns the user to the main menu.
+     */
     @FXML
     protected void handleBackToMenu() {
-        FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/main_page/main-page-scene-1.fxml"));
-        try {
+
             Stage stage = (Stage) levelComboBox.getScene().getWindow();
-            Scene scene = new Scene(fxmlLoader.load());
-            scene.getStylesheets().add(getClass().getResource("/main_page/style.css").toExternalForm());
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            stage.close();
+
     }
 }

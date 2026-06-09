@@ -25,7 +25,7 @@ import object_classes.pieces.*;
 
 /**
  * Controller for Game 2 (Training / Puzzle Mode).
- * Handles strict move validation, audio feedback, delayed bot auto-play, and UI updates.
+ * Handles strict move validation, audio feedback, instant bot auto-play, and UI updates.
  */
 public class Game_2_Controller {
 
@@ -52,9 +52,6 @@ public class Game_2_Controller {
     // Feature toggles
     private boolean useHelpPossibilities = true;
     private boolean isSoundEnabled = true;
-
-    // Prevents the player from clicking during the bot's delay
-    private boolean isBotThinking = false;
 
     // Audio players for sound effects
     private AudioClip wrongSound;
@@ -215,11 +212,6 @@ public class Game_2_Controller {
      * Handles user clicks on the board. Strictly verifies the input against the solution.
      */
     private void handleSquareClick(StackPane clickedSquare) {
-        // Block clicks if the bot is currently playing its delayed move
-        if (isBotThinking) {
-            return;
-        }
-
         if (currentLevel == null || currentMoveIndex >= currentLevel.expectedMoves.size()) {
             return; // Puzzle not started or already completed
         }
@@ -286,6 +278,29 @@ public class Game_2_Controller {
 
                 currentMoveIndex++;
                 renderBoard();
+
+                // Check if player's move finished the puzzle
+                if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
+                    displayVictory();
+                    return;
+                }
+
+                // === INSTANT BOT RESPONSE (No delay) ===
+                int[][] botMove = currentLevel.expectedMoves.get(currentMoveIndex);
+                Piece botPiece = board.getPceFromPosition(botMove[0][0], botMove[0][1]);
+
+                if (botPiece != null) {
+                    botPiece.checkPossibilities(board, true);
+                    botPiece.move(board, new int[]{botMove[1][0], botMove[1][1]});
+
+                    currentMoveIndex++;
+                    renderBoard();
+                }
+
+                // Check if bot's move finished the puzzle
+                if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
+                    displayVictory();
+                }
 
             } else {
                 // === WRONG MOVE ===
@@ -380,57 +395,9 @@ public class Game_2_Controller {
      */
     @FXML
     protected void handleBackToMenu() {
+
             Stage stage = (Stage) levelComboBox.getScene().getWindow();
             stage.close();
 
     }
 }
-/*
-
-
-                                @@@@@
-                                @@@@@@   @@@@@
-                          @@@@  @@@@@@  @@@@@@
-                         @@@@@@ @@@@@@@@@@@@@@
-                          @@@@@@ @@@@@@@@@@@@
-          @@@             @@@@@@@@@@@@@@@@@@@
-          @@@@@            @@@@@@@@@@@@@@@@@@
-          @@@@@@@           @@@@@@@@@@@@@@@@@
-          @@@@@@@@@          @@@@@@@@@@@@@@@@@
-          @@@@@@@@@@@        @@@@@@@@@@@@@@@@@
-          @@@@@@@@@@@@@   @@@@@@@@@@@@@@@@@@@
-          @@@@@@@@@@@@@@  @@@@@@@@@@@@@@@@@@
-          @@@@@@@@@@@@@@@@ @@@@ @@@@@@@@@@
-          @@@@@@@@@@@@@@@@@          @@@@
-          @@@@@@@@@@@@@@@@@@@         @@@
-          @@@@@@@@@@@@@@@@@@@@        @@@
-          @@@@@@@@@@%###%@@@@@@        @@
-          @@@@@@@=-==++****@@@@@       @@
-          @@@@@=:.:-==+****#@@-@@@    @@@
-          @@@@*=---==++*****@@.:@@@@@@@@
-          @@@@*++=++++*****#@#  .@@@@@@
-         @@@@@@**++*******#@@.   :@@@@@
-         @@@- @@%********@@*      -@@@@
-        @@@+   :%@@@@@@@%-         -@@@
-       @@@@:                       .*@@
-      @@@@#                          %@@
-     @@@@@-                          .@@@
-   @@@@@@@.                           =@@@
-   @@@ @@#                            .@@@
-  @@@ @@@.                             :@@@
-   @@ @@%                              .%@@
-   @@@@@*                               :@@
-   @@@@@:                                %@@
-    @@@%                                 +@@
-   @@@@*                                 -@@
-   @@@@-                                 .@@@
- @@@@@@.                                  @@@
-@@@@@@#              .::-:.               @@@
-@@@@@@+           =%@@@@@@@@@*.           @@@
- @@@@@-        -%@@@@@     @@@@%.        .@@@
-    @@:      -@@@@            @@@+       :@@@
-    @@:   .=@@@@                @@%.     =@@@
-    @@*.:*@@@                    @@@:    #@@
-    @@@@@@@                       @@@*.:*@@
-                                    @@@@@@
- */

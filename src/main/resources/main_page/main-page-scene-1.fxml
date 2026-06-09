@@ -43,20 +43,20 @@
 
     <HBox spacing="10" alignment="CENTER">
         <Button fx:id="addUserButton"
-                text="Add User"
+                text="➕ Add Players"
                 styleClass="util-button"
                 prefWidth="160"
                 onAction="#handleAddUser"/>
         <Button fx:id="statsButton"
-                text="P1 Statistics"
+                text="📊 P1 Statistics"
                 styleClass="util-button"
                 prefWidth="160"
                 onAction="#handleShowStats"/>
         <Button fx:id="settingsButton"
-        text="Settings"
-        styleClass="util-button"
-        prefWidth="160"
-        onAction="#handleSettings"/>
+            text="⚙️ Settings"
+            styleClass="util-button"
+            prefWidth="160"
+            onAction="#handleSettings"/>
     </HBox>
 
     <Separator/>
@@ -65,13 +65,13 @@
         <Label text="Choose a minigame" styleClass="section-label"/>
         <HBox spacing="15" alignment="CENTER">
             <Button fx:id="game1Button"
-                    text="🎯 Minigame 1"
+                    text="♟ Play chess"
                     styleClass="game-button"
                     prefWidth="160"
                     prefHeight="50"
                     onAction="#handleGame1"/>
             <Button fx:id="game2Button"
-                    text="🎲 Minigame 2"
+                    text="🎯 Training mode"
                     styleClass="game-button"
                     prefWidth="160"
                     prefHeight="50"

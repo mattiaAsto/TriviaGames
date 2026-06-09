@@ -63,8 +63,8 @@ public class Game_2_Controller {
     public void initialize() {
         // Load sound files (Make sure the path matches your project structure)
         try {
-            wrongSound = new AudioClip(getClass().getResource("/sounds/wrong.mp3").toExternalForm());
-            successSound = new AudioClip(getClass().getResource("/sounds/success.mp3").toExternalForm());
+            wrongSound = new AudioClip(getClass().getResource("/sounds/wrong.wav").toExternalForm());
+            successSound = new AudioClip(getClass().getResource("/sounds/success.wav").toExternalForm());
         } catch (Exception e) {
             System.out.println("Warning: Sound files not found in /sounds/ folder.");
         }

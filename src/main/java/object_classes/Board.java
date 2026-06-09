@@ -330,7 +330,6 @@ public class Board {
 
 
 
-
     /**
      * Helper for endGame
      * @return true if the king is dead

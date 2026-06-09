@@ -8,6 +8,24 @@
     -fx-background-color: white;
 }
 
+.vBoxBoard {
+    -fx-background-color: #3c3f41;
+    -fx-background-radius: 10;
+
+}
+
+/* container for the board: center content and allow it to grow vertically */
+.board-container, #boardContainer {
+    -fx-alignment: center;
+}
+
+/* ensure gridpane doesn't force extra insets */
+.chess-board {
+    -fx-padding: 0;
+    -fx-background-color: #3c3f41;
+    -fx-border-width: 0px;
+}
+
 .side-panel {
     -fx-background-color: #3c3f41;
     -fx-padding: 20;
@@ -17,6 +35,13 @@
 .status-label {
     -fx-font-size: 24px;
     -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.player-name-label {
+    -fx-min-height: 40px;
+    -fx-font-size: 20px;
+    -fx-text-fill: lightgray;
     -fx-font-weight: bold;
 }
 

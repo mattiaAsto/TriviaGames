@@ -12,15 +12,14 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
-        <Label styleClass="captured-label" fx:id="player2Label" text="" />
+    <VBox alignment="CENTER" HBox.hgrow="ALWAYS" styleClass="vBoxBoard">
+        <Label styleClass="player-name-label" fx:id="player2Label" text="" />
 
-        <GridPane fx:id="chessBoard" alignment="CENTER"
-                  maxHeight="-Infinity" maxWidth="-Infinity"
-                  prefHeight="640.0" prefWidth="640.0"
-                  styleClass="chess-board" />
+        <StackPane fx:id="boardContainer" VBox.vgrow="ALWAYS" alignment="CENTER">
+            <GridPane fx:id="chessBoard" alignment="CENTER" styleClass="chess-board" />
+        </StackPane>
 
-        <Label styleClass="captured-label" fx:id="player1Label" text="" />
+        <Label styleClass="player-name-label" fx:id="player1Label" text="" />
     </VBox>
 
     <VBox alignment="TOP_CENTER" minWidth="400.0" prefWidth="400.0"

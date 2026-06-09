@@ -43,6 +43,7 @@ public class Game_1_Controller {
 
     // --- UI Components injected from FXML ---
     @FXML private GridPane chessBoard;
+    @FXML private StackPane boardContainer;
     @FXML private Label turnLabel;
     @FXML private FlowPane whiteDeadBox;
     @FXML private FlowPane blackDeadBox;
@@ -56,6 +57,7 @@ public class Game_1_Controller {
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
+    private double tileSize = 80; // computed as boardContainer height / 8
     private boolean boardFlipped = false;
 
     private boolean useHelpPossibilities = true;
@@ -89,7 +91,7 @@ public class Game_1_Controller {
 
         // !!! Hellou dear professor, you are indeed looking for a way not to wait 5 fu*ing minutes to see if
         // the game stops by itself when player time runs out, well, you're in the right place ;)
-        // Chenge here --\/--
+        // Change here --\/--
         secondsPlayer1 = 5*60;
         secondsPlayer2 = 5*60;
         try {
@@ -133,7 +135,22 @@ public class Game_1_Controller {
 
         resetBoardStyle();
 
-        renderBoard(board.boardPiecesPositions);
+        // compute tileSize based on available container height and render afterwards
+        Platform.runLater(() -> {
+            computeTileSizeFromContainer();
+            applyTileSizeToSquares();
+            renderBoard(board.boardPiecesPositions);
+
+            // update on container height changes so board keeps taking max height
+            if (boardContainer != null) {
+                boardContainer.heightProperty().addListener((obs, oldV, newV) -> {
+                    computeTileSizeFromContainer();
+                    applyTileSizeToSquares();
+                    // resize existing pieces and graveyard
+                    renderBoard(board.boardPiecesPositions);
+                });
+            }
+        });
 
         // Initializing as array because yes
         AnimationTimer timer[] = {null};
@@ -228,8 +245,9 @@ public class Game_1_Controller {
         new Thread(() -> {
 
             int iterations = replayMoves.size();
+            int total_time = iterations + 10; // wait 10s on checkmate scene
 
-            for (int i = 0; i <= replayMoves.size(); i++) {
+            for (int i = 0; i <= total_time; i++) {
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -239,10 +257,11 @@ public class Game_1_Controller {
                 int currentStep = i;
 
                 Platform.runLater(() -> {
-                    if (currentStep == iterations){
+                    if (currentStep == total_time){
+
                         Stage stage = (Stage) chessBoard.getScene().getWindow();
                         stage.close();
-                    }else {
+                    }else if (currentStep < iterations){
                         historyBoard.doMoveOnReplay(currentStep, replayMoves);
 
                         resetBoardStyle();
@@ -284,7 +303,7 @@ public class Game_1_Controller {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
                 StackPane square = new StackPane();
-                square.setPrefSize(80, 80); // Force square size
+                square.setPrefSize(80, 80); // initial pref; will be overridden by computed tileSize
 
                 // Calculate alternating background colors
                 String baseStyle = ((row + col) % 2 == 0) ?
@@ -301,6 +320,43 @@ public class Game_1_Controller {
                 squares[row][col] = square;
                 chessBoard.add(square, col, row);
 
+            }
+        }
+    }
+
+    /**
+     * Compute tile size from the board container's current height and set chessBoard to be square.
+     */
+    private void computeTileSizeFromContainer() {
+        if (boardContainer == null) return;
+        double availableHeight = boardContainer.getHeight();
+        if (availableHeight <= 0) {
+            // fallback: use chessBoard prefHeight if available
+            availableHeight = chessBoard.getPrefHeight() > 0 ? chessBoard.getPrefHeight() : 640;
+        }
+
+        double computed = Math.floor(availableHeight / BOARD_SIZE);
+        if (computed <= 0) computed = 80;
+        tileSize = computed;
+
+        // make chessBoard square by setting its pref size
+        double boardSize = tileSize * BOARD_SIZE;
+        chessBoard.setPrefWidth(boardSize);
+        chessBoard.setPrefHeight(boardSize);
+    }
+
+    /**
+     * Apply the computed `tileSize` to each square's pref/min/max sizes.
+     */
+    private void applyTileSizeToSquares() {
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                StackPane square = squares[row][col];
+                if (square != null) {
+                    square.setPrefSize(tileSize, tileSize);
+                    square.setMinSize(tileSize, tileSize);
+                    square.setMaxSize(tileSize, tileSize);
+                }
             }
         }
     }
@@ -393,6 +449,8 @@ public class Game_1_Controller {
 
         //resetBoardStyle();
 
+        applyTileSizeToSquares();
+
         String colorTurn = (lastPlayingColor.equals("white")) ? "Player turn: Black" : "Player turn: White";
         turnLabel.setText(colorTurn);
 
@@ -430,8 +488,9 @@ public class Game_1_Controller {
     private void addPieceToSquare(int row, int col, String imageName) {
         try {
             ImageView pieceView = new ImageView();
-            pieceView.setFitWidth(60);
-            pieceView.setFitHeight(60);
+            double size = (tileSize > 0) ? tileSize * 0.85 : 60;
+            pieceView.setFitWidth(size);
+            pieceView.setFitHeight(size);
             pieceView.setPreserveRatio(true);
 
             Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + imageName)));
@@ -605,8 +664,9 @@ public class Game_1_Controller {
 
 
                 ImageView pieceView = new ImageView();
-                pieceView.setFitWidth(60);
-                pieceView.setFitHeight(60);
+                double graveSize = (tileSize > 0) ? tileSize * 0.7 : 60;
+                pieceView.setFitWidth(graveSize);
+                pieceView.setFitHeight(graveSize);
                 pieceView.setPreserveRatio(true);
 
                 Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() +".png")));
@@ -623,8 +683,9 @@ public class Game_1_Controller {
 
 
                 ImageView pieceView = new ImageView();
-                pieceView.setFitWidth(60);
-                pieceView.setFitHeight(60);
+                double graveSize2 = (tileSize > 0) ? tileSize * 0.7 : 60;
+                pieceView.setFitWidth(graveSize2);
+                pieceView.setFitHeight(graveSize2);
                 pieceView.setPreserveRatio(true);
 
                 Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() +".png")));

@@ -313,7 +313,11 @@ public class Board {
     /**
      * helper for endGame - Checks whether the same move has been played three times (three-move rule)
      */
-    private  static void tripleSamePosition(Board board) {
+    private static void tripleSamePosition(Board board) {
+        if (board.allPosition.isEmpty()){
+            return;
+        }
+
         Piece[][] positionActuelle = board.allPosition.get(board.allPosition.size()-1);
 
         int compteur = 0;

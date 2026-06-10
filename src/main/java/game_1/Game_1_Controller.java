@@ -232,7 +232,52 @@ public class Game_1_Controller {
         renderBoard(board.boardPiecesPositions);
     }
 
-    protected void runReplay() throws InterruptedException {
+
+    protected void runReplay() throws  InterruptedException {
+        // Add the last "screen" of the table to the allPositions
+        board.allPosition.add(board.boardPiecesPositions);
+        resetBoardStyle();
+        //Render the start of the match
+        renderBoard(board.allPosition.getFirst());
+
+        new Thread(() -> {
+
+            int iterations = board.allPosition.size();
+            int total_time = iterations + 10; // wait 10s on checkmate scene
+
+            // Skip the first position since its already displayed before the for loop
+            for (int i = 1; i <= total_time; i++) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                int currentStep = i;
+
+                Platform.runLater(() -> {
+                    if (currentStep == total_time){
+
+                        Stage stage = (Stage) chessBoard.getScene().getWindow();
+                        stage.close();
+                    }else if (currentStep <= iterations){
+                        Piece[][] situation = board.allPosition.get(currentStep);
+
+                        resetBoardStyle();
+                        renderBoard(situation);
+                    }
+                });
+            }
+
+
+
+        }).start();
+
+
+    }
+
+
+    protected void old_runReplay() throws InterruptedException {
 
         Board historyBoard = new Board(true);
         ArrayList<Object[]> replayMoves = new ArrayList<>(board.lastMoves);

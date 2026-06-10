@@ -42,6 +42,7 @@
     "instruction": "Criss-crossing Bishops are deadly. (Mate in 2)",
     "pieces": [
       {"type": "King", "color": "black", "pos": [0, 2]},
+      {"type": "Pawn", "color": "black", "pos": [1, 0]},
       {"type": "Pawn", "color": "black", "pos": [1, 1]},
       {"type": "Pawn", "color": "black", "pos": [2, 2]},
       {"type": "Pawn", "color": "black", "pos": [1, 3]},

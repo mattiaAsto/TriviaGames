@@ -5,5 +5,5 @@
     "player2": "No player selected",
     "useHelpers": true,
     "useChrono": false,
-    "randomizeWhitePlayer": false
+    "randomizeWhitePlayer": true
 }

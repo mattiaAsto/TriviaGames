@@ -82,7 +82,7 @@ public abstract class Piece {
         // eat
         if (board.boardPiecesPositions[target[0]][target[1]] != null) {
             if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
-                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]); // ✅ CORRIGÉ
+                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
             } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
                 board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
             }

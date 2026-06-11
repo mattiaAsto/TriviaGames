@@ -1,6 +1,8 @@
 package object_classes.pieces;
+
 import object_classes.Board;
 import object_classes.Piece;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -10,8 +12,8 @@ import java.util.Arrays;
 public class Pawn extends Piece {
     ArrayList<int[]> enPasssantPossibilities = new ArrayList<>();
 
-    public Pawn(Piece[][] board,String color, int[]position){
-        super(board,color,position, 1);
+    public Pawn(Piece[][] board, String color, int[] position) {
+        super(board, color, position, 1);
     }
 
 
@@ -43,7 +45,7 @@ public class Pawn extends Piece {
             }
         }
 
-        if(classicMove) {
+        if (classicMove) {
             super.move(board, target);
         }
 
@@ -51,7 +53,8 @@ public class Pawn extends Piece {
 
     /**
      * checkPossibilities function is used to find all possible moves for the pawn
-     * @param board : 8×8 array containing all the pieces on the chessboard;
+     *
+     * @param board       : 8×8 array containing all the pieces on the chessboard;
      * @param legalCheck: legalCheck allows you to test a chess move
      */
     public void checkPossibilities(Board board, boolean legalCheck) {
@@ -63,12 +66,12 @@ public class Pawn extends Piece {
         int init;
         int limit;
 
-        if(this.color.equalsIgnoreCase("white")){
+        if (this.color.equalsIgnoreCase("white")) {
             min = -1;
             max = -2;
             init = 6;
             limit = 0;
-        }else{
+        } else {
             min = 1;
             max = 2;
             init = 1;
@@ -76,40 +79,41 @@ public class Pawn extends Piece {
         }
 
         // do nothing if the pawn reaches the end of the board, wait for promotion
-        if (this.position[0] == limit){
+        if (this.position[0] == limit) {
             return;
         }
 
         //pawn avanced
-        if((board.boardPiecesPositions[this.position[0] + min ][this.position[1]] == null)){
-            if( this.position[0] == init && board.boardPiecesPositions[this.position[0]+ max][this.position[1]] == null ){
+        if ((board.boardPiecesPositions[this.position[0] + min][this.position[1]] == null)) {
+            if (this.position[0] == init && board.boardPiecesPositions[this.position[0] + max][this.position[1]] == null) {
                 this.possibilities.add(new int[]{this.position[0] + min, this.position[1]});
                 this.possibilities.add(new int[]{this.position[0] + max, this.position[1]});
-            }else{
+            } else {
                 this.possibilities.add(new int[]{this.position[0] + min, this.position[1]});
             }
         }
 
         // right case
-        if(this.position[1] != 7 && board.boardPiecesPositions[this.position[0]+min ][this.position[1]+1] != null && !board.boardPiecesPositions[this.position[0]+min][this.position[1]+1].color.equals(this.color)){
-            this.possibilities.add(new int[]{this.position[0] + min, this.position[1]+1});
+        if (this.position[1] != 7 && board.boardPiecesPositions[this.position[0] + min][this.position[1] + 1] != null && !board.boardPiecesPositions[this.position[0] + min][this.position[1] + 1].color.equals(this.color)) {
+            this.possibilities.add(new int[]{this.position[0] + min, this.position[1] + 1});
         }
 
         // left case
-        if(this.position[1] != 0 && board.boardPiecesPositions[this.position[0]+min][this.position[1]-1] != null && !board.boardPiecesPositions[this.position[0]+min][this.position[1]-1].color.equals(this.color)){
-            this.possibilities.add(new int[]{this.position[0] + min, this.position[1]-1});
+        if (this.position[1] != 0 && board.boardPiecesPositions[this.position[0] + min][this.position[1] - 1] != null && !board.boardPiecesPositions[this.position[0] + min][this.position[1] - 1].color.equals(this.color)) {
+            this.possibilities.add(new int[]{this.position[0] + min, this.position[1] - 1});
         }
 
-        if(legalCheck == true){
+        if (legalCheck) {
             enPassant(board);
             this.possibilities.addAll(this.enPasssantPossibilities);
-            this.possibilities = legalMove(this.possibilities,board,this);
+            this.possibilities = legalMove(this.possibilities, board, this);
         }
     }
 
 
     /**
      * This method handles the capture-and-pass move, as well as recording the move
+     *
      * @param board : 8×8 array containing all the pieces on the chessboard;
      */
     private void enPassant(Board board) {
@@ -123,7 +127,7 @@ public class Pawn extends Piece {
                 enPassantPossible = true;
             } else if (this.position[0] == 4 && this.color.equalsIgnoreCase("black")) {
                 max = +1;
-                enPassantPossible= true;
+                enPassantPossible = true;
             }
 
 
@@ -144,8 +148,6 @@ public class Pawn extends Piece {
             }
         }
     }
-
-
 
 
 }

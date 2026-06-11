@@ -1,32 +1,26 @@
 package game_2;
 
 //Import all the javafx we need
+
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
-import javafx.animation.PauseTransition;
 import javafx.util.Duration;
-
-//Import Errors
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Objects;
-
-//Import our classes
-import main_page.MainPageApplication;
 import object_classes.Board;
 import object_classes.Level;
 import object_classes.Piece;
 import object_classes.pieces.*;
+
+import java.util.ArrayList;
+import java.util.Objects;
 
 
 /**
@@ -35,19 +29,24 @@ import object_classes.pieces.*;
  */
 public class Game_2_Controller {
 
-    // Initialising FXML
-    @FXML private GridPane chessBoard;
-    @FXML private ComboBox<String> levelComboBox;
-    @FXML private Label instructionLabel;
-    @FXML private Label errorLabel;
-
-    @FXML private Button toggleHelpButton;
-    @FXML private Button hintButton;
-    @FXML private Button toggleSoundButton;
-
     // Creating the chess board
     private static final int BOARD_SIZE = 8;
-    private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
+    // Initialising FXML
+    @FXML
+    private GridPane chessBoard;
+    @FXML
+    private ComboBox<String> levelComboBox;
+    @FXML
+    private Label instructionLabel;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Button toggleHelpButton;
+    @FXML
+    private Button hintButton;
+    @FXML
+    private Button toggleSoundButton;
+    private final StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
 
     private Board board;
@@ -167,11 +166,21 @@ public class Game_2_Controller {
                         board.blackKingPos = pos;
                     }
                     break;
-                case "Queen": new Queen(board.boardPiecesPositions, color, pos); break;
-                case "Rook": new Rook(board.boardPiecesPositions, color, pos); break;
-                case "Bishop": new Bishop(board.boardPiecesPositions, color, pos); break;
-                case "Knight": new Knight(board.boardPiecesPositions, color, pos); break;
-                case "Pawn": new Pawn(board.boardPiecesPositions, color, pos); break;
+                case "Queen":
+                    new Queen(board.boardPiecesPositions, color, pos);
+                    break;
+                case "Rook":
+                    new Rook(board.boardPiecesPositions, color, pos);
+                    break;
+                case "Bishop":
+                    new Bishop(board.boardPiecesPositions, color, pos);
+                    break;
+                case "Knight":
+                    new Knight(board.boardPiecesPositions, color, pos);
+                    break;
+                case "Pawn":
+                    new Pawn(board.boardPiecesPositions, color, pos);
+                    break;
             }
         }
 
@@ -414,8 +423,8 @@ public class Game_2_Controller {
     @FXML
     protected void handleBackToMenu() {
 
-            Stage stage = (Stage) levelComboBox.getScene().getWindow();
-            stage.close();
+        Stage stage = (Stage) levelComboBox.getScene().getWindow();
+        stage.close();
 
     }
 }

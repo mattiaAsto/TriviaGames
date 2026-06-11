@@ -7,22 +7,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
-
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
@@ -36,59 +25,62 @@ import object_classes.pieces.Rook;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Objects;
+
 /**
  * Controller class for the JavaFX Chess Game.
  * Dynamically generates the 64 squares and places the 32 pieces for standalone UI testing.
  */
 public class Game_1_Controller {
 
-    // --- UI Components injected from FXML ---
-    @FXML private GridPane chessBoard;
-    @FXML private StackPane boardContainer;
-    @FXML private Label turnLabel;
-    @FXML private FlowPane whiteDeadBox;
-    @FXML private FlowPane blackDeadBox;
-    @FXML private Label checkLabel;
-    @FXML private Label player1Label;
-    @FXML public Label player2Label;
-    @FXML private Label clockLabel;
-    @FXML public VBox sidePanel;
-
-
     private static final int BOARD_SIZE = 8;
+    @FXML
+    public Label player2Label;
+    @FXML
+    public VBox sidePanel;
+    Board board = new Board(true);
+    ChessBot chessBot = new ChessBot("black", board);
+    boolean useBot = false;
+    long[] lastUpdate = {0};
+    // --- UI Components injected from FXML ---
+    @FXML
+    private GridPane chessBoard;
+    @FXML
+    private StackPane boardContainer;
+    @FXML
+    private Label turnLabel;
+    @FXML
+    private FlowPane whiteDeadBox;
+    @FXML
+    private FlowPane blackDeadBox;
+    @FXML
+    private Label checkLabel;
+    @FXML
+    private Label player1Label;
+    @FXML
+    private Label clockLabel;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
     private double tileSize = 80; // computed as boardContainer height / 8
-    private boolean boardFlipped = false;
-
+    private final boolean boardFlipped = false;
     private boolean useHelpPossibilities = true;
-
     private JSONObject jsonSettings = new JSONObject();
     private JSONArray jsonUsers = new JSONArray();
-
     private int player1Index;
     private int player2Index;
-
     // white always plays first
     private String lastPlayingColor = "black";
-
     private String promotionChoice = null;
-
     private String player1Username;
     private String player2Username;
-
     private int secondsPlayer1;
     private int secondsPlayer2;
-
     private int timePlayed;
-
-    Board board = new Board(true);
-
-    ChessBot chessBot = new ChessBot("black", board);
-
-    boolean useBot = false;
-
-    long[] lastUpdate = {0};
 
     @FXML
     public void initialize() {
@@ -96,15 +88,15 @@ public class Game_1_Controller {
         // !!! Hellou dear professor, you are indeed looking for a way not to wait 5 fu*ing minutes to see if
         // the game stops by itself when player time runs out, well, you're in the right place ;)
         // Change here --\/--
-        secondsPlayer1 = 5*60;
-        secondsPlayer2 = 5*60;
+        secondsPlayer1 = 5 * 60;
+        secondsPlayer2 = 5 * 60;
         try {
             String content = new String(
                     Files.readAllBytes(
                             Paths.get("src/main/databases/settings.json")));
             jsonSettings = new JSONObject(content);
 
-        }catch (IOException e){
+        } catch (IOException e) {
             e.getStackTrace();
         }
 
@@ -117,11 +109,11 @@ public class Game_1_Controller {
             jsonUsers = new JSONArray(content);
 
             for (int i = 0; i < jsonUsers.length(); i++) {
-                if (jsonUsers.getJSONObject(i).getString("username").equals(player1Username)){
+                if (jsonUsers.getJSONObject(i).getString("username").equals(player1Username)) {
                     player1Index = i;
                 }
 
-                if (jsonUsers.getJSONObject(i).getString("username").equals(player2Username)){
+                if (jsonUsers.getJSONObject(i).getString("username").equals(player2Username)) {
                     player2Index = i;
                 }
             }
@@ -159,7 +151,7 @@ public class Game_1_Controller {
         });
 
         // Initializing as array because yes
-        AnimationTimer timer[] = {null};
+        AnimationTimer[] timer = {null};
         //DONT ASK WHY, BUT THIS WORKS, OKAY ?!
         // I wantt to cry, this makes no sense (actually it does but I wanted to write something funny)
 
@@ -167,17 +159,17 @@ public class Game_1_Controller {
             @Override
             public void handle(long now) {
 
-                if (secondsPlayer1 <= 0){
+                if (secondsPlayer1 <= 0) {
                     timer[0].stop();
                     board.whiteCheckMate = true;
                     checkEndOfGame();
                     return;
-                } else if (secondsPlayer2 <= 0){
+                } else if (secondsPlayer2 <= 0) {
                     timer[0].stop();
                     board.blackCheckMate = true;
                     checkEndOfGame();
                     return;
-                } else if (timePlayed >= 7200){
+                } else if (timePlayed >= 7200) {
                     timer[0].stop();
                     System.out.println("they been playing for two hours and still no checkmate, wtff");
                     board.draw = true;
@@ -188,7 +180,7 @@ public class Game_1_Controller {
                 if (now - lastUpdate[0] >= 1_000_000_000L) {
                     lastUpdate[0] = now;
 
-                    if (jsonSettings.getBoolean("useChrono")){
+                    if (jsonSettings.getBoolean("useChrono")) {
                         if (lastPlayingColor.equals("white")) {
                             secondsPlayer2--;
 
@@ -225,7 +217,7 @@ public class Game_1_Controller {
     }
 
     @FXML
-    protected void handleUndo(){
+    protected void handleUndo() {
         if (useBot) board.undoMove();
         lastPlayingColor = board.undoMove();
         resetBoardStyle();
@@ -241,7 +233,7 @@ public class Game_1_Controller {
     }
 
 
-    protected void runReplay() throws  InterruptedException {
+    protected void runReplay() throws InterruptedException {
         // Add the last "screen" of the table to the allPositions
         board.allPosition.add(board.boardPiecesPositions);
         resetBoardStyle();
@@ -264,11 +256,11 @@ public class Game_1_Controller {
                 int currentStep = i;
 
                 Platform.runLater(() -> {
-                    if (currentStep == total_time){
+                    if (currentStep == total_time) {
 
                         Stage stage = (Stage) chessBoard.getScene().getWindow();
                         stage.close();
-                    }else if (currentStep <= iterations){
+                    } else if (currentStep <= iterations) {
                         Piece[][] situation = board.allPosition.get(currentStep);
 
                         resetBoardStyle();
@@ -276,7 +268,6 @@ public class Game_1_Controller {
                     }
                 });
             }
-
 
 
         }).start();
@@ -310,11 +301,11 @@ public class Game_1_Controller {
                 int currentStep = i;
 
                 Platform.runLater(() -> {
-                    if (currentStep == total_time){
+                    if (currentStep == total_time) {
 
                         Stage stage = (Stage) chessBoard.getScene().getWindow();
                         stage.close();
-                    }else if (currentStep < iterations){
+                    } else if (currentStep < iterations) {
                         historyBoard.doMoveOnReplay(currentStep, replayMoves);
 
                         resetBoardStyle();
@@ -324,14 +315,13 @@ public class Game_1_Controller {
             }
 
 
-
         }).start();
 
 
     }
 
     @FXML
-    protected void handleForfeit(){
+    protected void handleForfeit() {
         if (lastPlayingColor.equals("white")) {
 
             board.blackCheckMate = true;
@@ -418,12 +408,12 @@ public class Game_1_Controller {
      * Checks if one board has true variables on check, checkmate and draw
      *
      */
-    private void checkEndOfGame(){
+    private void checkEndOfGame() {
 
-        if (board.whiteCheckMate){
+        if (board.whiteCheckMate) {
             checkLabel.setText("White checkmate");
 
-            if (!player2Username.equals("No player selected")){
+            if (!player2Username.equals("No player selected")) {
                 // Incrementing winner wins
                 JSONObject player = jsonUsers.getJSONObject(player2Index);
                 player.put("wins", player.getInt("wins") + 1);
@@ -434,7 +424,7 @@ public class Game_1_Controller {
 
                 try {
                     Files.write(Paths.get("src/main/databases/stats.json"), jsonUsers.toString(4).getBytes());
-                }catch (IOException e){
+                } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
@@ -443,7 +433,7 @@ public class Game_1_Controller {
             endGamePopUp("Black", "Checkmate");
         }
 
-        if (board.blackCheckMate){
+        if (board.blackCheckMate) {
 
             checkLabel.setText("Black checkmate");
 
@@ -467,7 +457,7 @@ public class Game_1_Controller {
             endGamePopUp("White", "Checkmate");
         }
 
-        if (board.draw){
+        if (board.draw) {
             checkLabel.setText("Draw, no one wins");
 
             if (!player2Username.equals("No player selected")) {
@@ -496,34 +486,32 @@ public class Game_1_Controller {
 
     /**
      * Method to render the pieces on the board
+     *
      * @param piecesPositions 2d table with the positio ns
      */
-    private void renderBoard(Piece [][] piecesPositions){
-
-        //resetBoardStyle();
-
+    private void renderBoard(Piece[][] piecesPositions) {
         applyTileSizeToSquares();
 
         String colorTurn = (lastPlayingColor.equals("white")) ? "Player turn: Black" : "Player turn: White";
         turnLabel.setText(colorTurn);
 
         checkLabel.setText("");
-        if (board.whiteCheck){
+        if (board.whiteCheck) {
             checkLabel.setText("White is checked");
         }
-        if (board.blackCheck){
+        if (board.blackCheck) {
             checkLabel.setText("Black is checked");
         }
 
         checkEndOfGame();
 
-        for (int i = 0; i < BOARD_SIZE; i++){
-            for (int j = 0; j < BOARD_SIZE; j++){
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
                 if (squares[i][j] != null) {
                     squares[i][j].getChildren().clear();
                 }
 
-                if (piecesPositions[i][j] != null){
+                if (piecesPositions[i][j] != null) {
                     String imagePath = piecesPositions[i][j].getFormattedName() + ".png";
                     addPieceToSquare(i, j, imagePath);
                 }
@@ -549,7 +537,7 @@ public class Game_1_Controller {
             Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + imageName)));
             pieceView.setImage(img);
 
-            if (jsonSettings.getBoolean("tabletMode") && imageName.contains("b_")){
+            if (jsonSettings.getBoolean("tabletMode") && imageName.contains("b_")) {
                 pieceView.setRotate(180);
             }
 
@@ -560,7 +548,7 @@ public class Game_1_Controller {
         }
     }
 
-    private void highlightSquares(StackPane clickedSquare){
+    private void highlightSquares(StackPane clickedSquare) {
         int y = GridPane.getRowIndex(clickedSquare);
         int x = GridPane.getColumnIndex(clickedSquare);
 
@@ -620,7 +608,7 @@ public class Game_1_Controller {
 
                 Piece selectedPiece = board.getPceFromPosition(y, x);
 
-                if (selectedPiece.color.equals(lastPlayingColor)){
+                if (selectedPiece.color.equals(lastPlayingColor)) {
                     return;
                 }
 
@@ -660,9 +648,10 @@ public class Game_1_Controller {
 
                 boolean targetIsAcceptable = false;
 
-                for (int i = 0; i < piecePossibilities.size(); i++){
-                    if (Arrays.equals(target, piecePossibilities.get(i))){
+                for (int i = 0; i < piecePossibilities.size(); i++) {
+                    if (Arrays.equals(target, piecePossibilities.get(i))) {
                         targetIsAcceptable = true;
+                        break;
                     }
                 }
 
@@ -704,9 +693,8 @@ public class Game_1_Controller {
                         }).start();
 
 
-
                     }
-                } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)){
+                } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)) {
                     // click on same color but different piece
                     selectedSquare = clickedSquare;
 
@@ -729,16 +717,16 @@ public class Game_1_Controller {
     /**
      * Fill the graveyard on the UI with the eaten pieces
      */
-    private void populateGraveyard(){
+    private void populateGraveyard() {
 
         whiteDeadBox.getChildren().clear();
         blackDeadBox.getChildren().clear();
 
-        ArrayList<Piece> blackEatenPieces  = board.blackEatenPieces;
-        ArrayList<Piece> whiteEatenPieces  = board.whiteEatenPieces;
+        ArrayList<Piece> blackEatenPieces = board.blackEatenPieces;
+        ArrayList<Piece> whiteEatenPieces = board.whiteEatenPieces;
 
-        if (!blackEatenPieces.isEmpty()){
-            for (int i = 0; i < blackEatenPieces.size();i++) {
+        if (!blackEatenPieces.isEmpty()) {
+            for (int i = 0; i < blackEatenPieces.size(); i++) {
                 Piece piece = blackEatenPieces.get(i);
 
 
@@ -748,7 +736,7 @@ public class Game_1_Controller {
                 pieceView.setFitHeight(graveSize);
                 pieceView.setPreserveRatio(true);
 
-                Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() +".png")));
+                Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() + ".png")));
                 pieceView.setImage(img);
 
                 blackDeadBox.getChildren().add(pieceView);
@@ -756,8 +744,8 @@ public class Game_1_Controller {
             }
         }
 
-        if (!whiteEatenPieces.isEmpty()){
-            for (int i = 0; i < whiteEatenPieces.size();i++) {
+        if (!whiteEatenPieces.isEmpty()) {
+            for (int i = 0; i < whiteEatenPieces.size(); i++) {
                 Piece piece = whiteEatenPieces.get(i);
 
 
@@ -767,7 +755,7 @@ public class Game_1_Controller {
                 pieceView.setFitHeight(graveSize2);
                 pieceView.setPreserveRatio(true);
 
-                Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() +".png")));
+                Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("pictures/" + piece.getFormattedName() + ".png")));
                 pieceView.setImage(img);
 
                 whiteDeadBox.getChildren().add(pieceView);
@@ -780,10 +768,10 @@ public class Game_1_Controller {
 
     /**
      * Checks and manages the promotion of a pawn
-     * @param piece
-     * does a board refresh after promotion
+     *
+     * @param piece does a board refresh after promotion
      */
-    private void detectPromotion(Piece piece){
+    private void detectPromotion(Piece piece) {
         if (piece.getFormattedName().contains("PA")) {
             if (piece.color.equals("black") && piece.get_y() == 7) {
                 promotionPopUp("black", piece.get_y(), piece.get_x());
@@ -799,7 +787,7 @@ public class Game_1_Controller {
     }
 
     @FXML
-    private void promotionPopUp(String color, int y, int x){
+    private void promotionPopUp(String color, int y, int x) {
         // As default put a queen
         promoteOnTheBoard("QU", color, y, x);
 
@@ -818,7 +806,7 @@ public class Game_1_Controller {
             Scene scene = new Scene(root);
 
 
-            if (!jsonSettings.getBoolean("tabletMode")){
+            if (!jsonSettings.getBoolean("tabletMode")) {
                 scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
             } else {
                 scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
@@ -829,14 +817,14 @@ public class Game_1_Controller {
 
             stage.show();
 
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
     }
 
     @FXML
-    private void endGamePopUp(String color, String reason){
+    private void endGamePopUp(String color, String reason) {
 
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/game_1/game-1-scene-3.fxml"));
         try {
@@ -848,16 +836,16 @@ public class Game_1_Controller {
             Game1_EndGame_Controller ctrlr = fxmlLoader.getController();
             ctrlr.setController(this);
 
-            if (reason.equals("Draw")){
+            if (reason.equals("Draw")) {
                 ctrlr.winnerLabel.setText("Tie game");
                 ctrlr.reasonLabel.setText("Draw");
-            }else {
+            } else {
                 ctrlr.winnerLabel.setText(color + " wins !!");
                 ctrlr.reasonLabel.setText(reason);
             }
 
 
-            if (!jsonSettings.getBoolean("tabletMode")){
+            if (!jsonSettings.getBoolean("tabletMode")) {
                 //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
             } else {
                 //scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
@@ -870,12 +858,12 @@ public class Game_1_Controller {
 
             stage.show();
 
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private void promoteOnTheBoard(String type, String color, int y, int x){
+    private void promoteOnTheBoard(String type, String color, int y, int x) {
         int[] position = new int[]{y, x};
         Piece oldPiece = board.boardPiecesPositions[y][x];
 
@@ -884,7 +872,7 @@ public class Game_1_Controller {
 
         Piece newPiece = null;
 
-        switch (type){
+        switch (type) {
             case "QU":
                 newPiece = new Queen(board.boardPiecesPositions, color, position);
                 break;

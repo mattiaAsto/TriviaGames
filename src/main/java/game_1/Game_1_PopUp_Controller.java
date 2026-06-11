@@ -5,12 +5,17 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 import java.util.function.Consumer;
+
 public class Game_1_PopUp_Controller {
 
-    @FXML Button choiceQueen;
-    @FXML Button choiceBishop;
-    @FXML Button choiceRook;
-    @FXML Button choiceKnight;
+    @FXML
+    Button choiceQueen;
+    @FXML
+    Button choiceBishop;
+    @FXML
+    Button choiceRook;
+    @FXML
+    Button choiceKnight;
 
     private Consumer<String> onConfirm;
 

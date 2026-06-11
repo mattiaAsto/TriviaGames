@@ -1,4 +1,5 @@
 package object_classes.pieces;
+
 import object_classes.Board;
 import object_classes.Piece;
 
@@ -7,29 +8,30 @@ import object_classes.Piece;
  */
 public class Knight extends Piece {
 
-    public Knight(Piece[][] board,String color, int[]position){
-        super(board,color,position, 3);
+    public Knight(Piece[][] board, String color, int[] position) {
+        super(board, color, position, 3);
     }
 
 
     /**
      * checkPossibilities function is used to find all possible moves for the pawn
-     * @param board : 8×8 array containing all the pieces on the chessboard;
+     *
+     * @param board       : 8×8 array containing all the pieces on the chessboard;
      * @param legalCheck: legalCheck allows you to test a chess move
      */
     public void checkPossibilities(Board board, boolean legalCheck) {
         this.possibilities.clear();
-        int j =0;
+        int j = 0;
 
-        switch (j){
+        switch (j) {
             case 0:
                 // move x+1 ; y-2
-                if(this.position[0] == 0){
+                if (this.position[0] == 0) {
                     j = 4;
-                }else{
+                } else {
                     j++;
-                    if (this.position[0] != 1 && this.position[1]!=7){
-                        if(board.boardPiecesPositions[this.position[0]-2][this.position[1]+1] == null || !board.boardPiecesPositions[this.position[0]-2][this.position[1]+1].color.equals(this.color)) {
+                    if (this.position[0] != 1 && this.position[1] != 7) {
+                        if (board.boardPiecesPositions[this.position[0] - 2][this.position[1] + 1] == null || !board.boardPiecesPositions[this.position[0] - 2][this.position[1] + 1].color.equals(this.color)) {
                             this.possibilities.add(new int[]{this.position[0] - 2, this.position[1] + 1});
                         }
                     }
@@ -38,8 +40,8 @@ public class Knight extends Piece {
             case 1:
                 // move x-1 ; y-2
                 j++;
-                if (this.position[0] != 0 && this.position[0] != 1 && this.position[1] != 0 ){
-                    if(board.boardPiecesPositions[this.position[0]-2][this.position[1]-1] == null || !board.boardPiecesPositions[this.position[0]-2][this.position[1]-1].color.equals(this.color)) {
+                if (this.position[0] != 0 && this.position[0] != 1 && this.position[1] != 0) {
+                    if (board.boardPiecesPositions[this.position[0] - 2][this.position[1] - 1] == null || !board.boardPiecesPositions[this.position[0] - 2][this.position[1] - 1].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] - 2, this.position[1] - 1});
                     }
                 }
@@ -47,8 +49,8 @@ public class Knight extends Piece {
             case 2:
                 // move x+2 ; y-1
                 j++;
-                if(this.position[0] != 0 && this.position[1] !=6 && this.position[1]!= 7){
-                    if(board.boardPiecesPositions[this.position[0]-1][this.position[1]+2] == null || !board.boardPiecesPositions[this.position[0]-1][this.position[1]+2].color.equals(this.color)) {
+                if (this.position[0] != 0 && this.position[1] != 6 && this.position[1] != 7) {
+                    if (board.boardPiecesPositions[this.position[0] - 1][this.position[1] + 2] == null || !board.boardPiecesPositions[this.position[0] - 1][this.position[1] + 2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] + 2});
                     }
                 }
@@ -56,23 +58,23 @@ public class Knight extends Piece {
             case 3:
                 // move x-2 ; y-1
                 j++;
-                if(this.position[0] != 0 && this.position[1] != 0 && this.position[1] != 1){
-                    if(board.boardPiecesPositions[this.position[0]-1][this.position[1]-2] == null || !board.boardPiecesPositions[this.position[0]-1][this.position[1]-2].color.equals(this.color)) {
+                if (this.position[0] != 0 && this.position[1] != 0 && this.position[1] != 1) {
+                    if (board.boardPiecesPositions[this.position[0] - 1][this.position[1] - 2] == null || !board.boardPiecesPositions[this.position[0] - 1][this.position[1] - 2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] - 1, this.position[1] - 2});
                     }
                 }
 
             case 4:
                 // move x+1 ; y+2
-                if(this.position[0] == 7){
+                if (this.position[0] == 7) {
                     break;
-                }else{
-                    if(this.position[0] == 6){
+                } else {
+                    if (this.position[0] == 6) {
                         j = 6;
-                    }else{
+                    } else {
                         j++;
-                        if(this.position[1]!=7){
-                            if(board.boardPiecesPositions[this.position[0]+2][this.position[1]+1] == null || !board.boardPiecesPositions[this.position[0]+2][this.position[1]+1].color.equals(this.color)) {
+                        if (this.position[1] != 7) {
+                            if (board.boardPiecesPositions[this.position[0] + 2][this.position[1] + 1] == null || !board.boardPiecesPositions[this.position[0] + 2][this.position[1] + 1].color.equals(this.color)) {
                                 this.possibilities.add(new int[]{this.position[0] + 2, this.position[1] + 1});
                             }
                         }
@@ -82,8 +84,8 @@ public class Knight extends Piece {
             case 5:
                 // move x-1 ; y+2
                 j++;
-                if(this.position[1]!=0 && this.position[0] + 2 < 8){
-                    if(board.boardPiecesPositions[this.position[0]+2][this.position[1]-1] == null || !board.boardPiecesPositions[this.position[0]+2][this.position[1]-1].color.equals(this.color)) {
+                if (this.position[1] != 0 && this.position[0] + 2 < 8) {
+                    if (board.boardPiecesPositions[this.position[0] + 2][this.position[1] - 1] == null || !board.boardPiecesPositions[this.position[0] + 2][this.position[1] - 1].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] + 2, this.position[1] - 1});
                     }
                 }
@@ -91,24 +93,24 @@ public class Knight extends Piece {
             case 6:
                 // move x+2 ; y+1
                 j++;
-                if(this.position[1]!= 6 && this.position[1] != 7){
-                    if(board.boardPiecesPositions[this.position[0]+1][this.position[1] +2] == null || !board.boardPiecesPositions[this.position[0]+1][this.position[1]+2].color.equals(this.color)) {
+                if (this.position[1] != 6 && this.position[1] != 7) {
+                    if (board.boardPiecesPositions[this.position[0] + 1][this.position[1] + 2] == null || !board.boardPiecesPositions[this.position[0] + 1][this.position[1] + 2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] + 1, this.position[1] + 2});
                     }
                 }
 
             case 7:
                 // move x-2 ; y+1
-                if(this.position[1]!= 0 && this.position[1] != 1){
-                    if(board.boardPiecesPositions[this.position[0]+1][this.position[1] -2] == null || !board.boardPiecesPositions[this.position[0]+1][this.position[1]-2].color.equals(this.color)) {
+                if (this.position[1] != 0 && this.position[1] != 1) {
+                    if (board.boardPiecesPositions[this.position[0] + 1][this.position[1] - 2] == null || !board.boardPiecesPositions[this.position[0] + 1][this.position[1] - 2].color.equals(this.color)) {
                         this.possibilities.add(new int[]{this.position[0] + 1, this.position[1] - 2});
                     }
                 }
 
         }
 
-        if(legalCheck == true){
-            this.possibilities = legalMove(this.possibilities,board,this);
+        if (legalCheck) {
+            this.possibilities = legalMove(this.possibilities, board, this);
         }
     }
 }

@@ -1,34 +1,33 @@
 package user_management;
 
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
 import object_classes.Player;
 import org.json.JSONArray;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import org.json.JSONObject;
-
-import java.io.File;
 import java.io.IOException;
-
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 
 public class UserManagementAddUser {
-    @FXML private TextField usernameField;
-    @FXML private Button confirmButton;
-    @FXML private Button cancelButton;
-    @FXML private Label errorLabel;
+    @FXML
+    private TextField usernameField;
+    @FXML
+    private Button confirmButton;
+    @FXML
+    private Button cancelButton;
+    @FXML
+    private Label errorLabel;
 
     @FXML
-    protected void handleCancel(){
+    protected void handleCancel() {
 
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/main_page/main-page-scene-1.fxml"));
         try {
@@ -44,7 +43,7 @@ public class UserManagementAddUser {
             stage.setMaximized(true);//change to false to have it small version
 
             stage.show();
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
@@ -55,7 +54,7 @@ public class UserManagementAddUser {
         JSONArray users = Player.getJsonDataArray("stats");
 
         String[] usernames = new String[users.length()];
-        for (int i = 0; i < users.length(); i++){
+        for (int i = 0; i < users.length(); i++) {
             usernames[i] = users.getJSONObject(i).getString("username");
         }
 
@@ -64,7 +63,7 @@ public class UserManagementAddUser {
                 .collect(Collectors.toList())
                 .contains(usernameField
                         .getText()
-                        .toLowerCase())){
+                        .toLowerCase())) {
             errorLabel.setText("Username already exists");
         } else {
             Player newPlayer = new Player(usernameField.getText());

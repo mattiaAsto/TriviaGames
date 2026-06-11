@@ -4,13 +4,11 @@ import java.util.ArrayList;
 
 public class ChessBot {
 
-    public String botColor;
-
     private final int futureMovesIterations = 3;
-
+    public String botColor;
     Board boardUnderAnalysis;
 
-    public ChessBot(String color, Board board){
+    public ChessBot(String color, Board board) {
         this.botColor = color;
         boardUnderAnalysis = board;
     }
@@ -192,6 +190,7 @@ public class ChessBot {
         return pieceToMove.color;
 
     }
+
     //Claude AI has proposed this solution to avoid 0 balance moves
     private int positionalBonus(int[] targetPosition, String color) {
         int bonus = 0;
@@ -209,28 +208,28 @@ public class ChessBot {
         return bonus;
     }
 
-    private boolean takeMove(int botMoney, int playerMoney, int botMoneyFinal, int playerMoneyFinal){
+    private boolean takeMove(int botMoney, int playerMoney, int botMoneyFinal, int playerMoneyFinal) {
         return (botMoney - playerMoney) > (botMoneyFinal - playerMoneyFinal);
     }
 
-    private ArrayList<Object[]> generateMovesFromScenario(Board startingScenario, String specificBotColor){
+    private ArrayList<Object[]> generateMovesFromScenario(Board startingScenario, String specificBotColor) {
         ArrayList<Object[]> allPossibleScenarios = new ArrayList<>();
 
         Board currentBoardStatus = startingScenario.copyOfBoard();
 
-        for (int i = 0; i < 8; i++){
-            for (int j = 0; j < 8; j++){
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
 
                 Piece piece = currentBoardStatus.getPceFromPosition(i, j);
 
-                if (piece != null && piece.color.equals(specificBotColor)){
+                if (piece != null && piece.color.equals(specificBotColor)) {
 
 
                     piece.checkPossibilities(currentBoardStatus, true);
 
                     if (piece.possibilities.isEmpty()) continue;
 
-                    for (int k = 0; k < piece.possibilities.size(); k++){
+                    for (int k = 0; k < piece.possibilities.size(); k++) {
 
                         Board tempBoard = currentBoardStatus.copyOfBoard();
 
@@ -238,12 +237,12 @@ public class ChessBot {
 
                         tempPiece.checkPossibilities(tempBoard, true);
 
-                        int money = 0  ;
+                        int money = 0;
 
                         int[] start = tempPiece.position;
                         int[] target = tempPiece.possibilities.get(k);
 
-                        if (tempBoard.getPceFromPosition(tempPiece.possibilities.get(k)[0], tempPiece.possibilities.get(k)[1]) != null){
+                        if (tempBoard.getPceFromPosition(tempPiece.possibilities.get(k)[0], tempPiece.possibilities.get(k)[1]) != null) {
                             money += tempBoard.getPceFromPosition(target[0], target[1]).botValue;
                         }
 
@@ -251,7 +250,7 @@ public class ChessBot {
                         tempPiece.move(tempBoard, tempPiece.possibilities.get(k));
 
 
-                        Object[] infos = new Object[] {tempBoard, money, start, target};
+                        Object[] infos = new Object[]{tempBoard, money, start, target};
                         allPossibleScenarios.add(infos);
                     }
 

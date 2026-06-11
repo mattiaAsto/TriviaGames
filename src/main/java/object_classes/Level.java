@@ -1,10 +1,10 @@
 package object_classes;
 
 //Import json
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-//Import errors
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -29,35 +29,14 @@ public class Level {
     /**
      * Constructor for the Level class.
      *
-     * @param id The unique identifier of the level.
-     * @param name The descriptive name of the level.
+     * @param id          The unique identifier of the level.
+     * @param name        The descriptive name of the level.
      * @param instruction The hint or instruction given to the player.
      */
     public Level(int id, String name, String instruction) {
         this.levelId = id;
         this.levelName = name;
         this.instruction = instruction;
-    }
-
-    /**
-     * Adds a piece to the initial layout of the board.
-     *
-     * @param type The type of the piece
-     * @param color The color of the piece
-     * @param position The position array
-     */
-    public void addInitialPiece(String type, String color, int[] position) {
-        this.initialPieces.add(new Object[]{type, color, position});
-    }
-
-    /**
-     * Adds an expected valid move to the solution array.
-     *
-     * @param start The starting coordinates [y, x].
-     * @param target The target coordinates [y, x].
-     */
-    public void addExpectedMove(int[] start, int[] target) {
-        this.expectedMoves.add(new int[][]{start, target});
     }
 
     /**
@@ -118,6 +97,27 @@ public class Level {
         }
 
         return levels;
+    }
+
+    /**
+     * Adds a piece to the initial layout of the board.
+     *
+     * @param type     The type of the piece
+     * @param color    The color of the piece
+     * @param position The position array
+     */
+    public void addInitialPiece(String type, String color, int[] position) {
+        this.initialPieces.add(new Object[]{type, color, position});
+    }
+
+    /**
+     * Adds an expected valid move to the solution array.
+     *
+     * @param start  The starting coordinates [y, x].
+     * @param target The target coordinates [y, x].
+     */
+    public void addExpectedMove(int[] start, int[] target) {
+        this.expectedMoves.add(new int[][]{start, target});
     }
 }
 /*

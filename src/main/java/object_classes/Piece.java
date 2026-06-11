@@ -1,4 +1,5 @@
 package object_classes;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -12,7 +13,7 @@ public abstract class Piece {
     public int botValue;
 
 
-// constructor
+    // constructor
     public Piece(Piece[][] board, String color, int[] position, int botValue) {
         this.color = color;
         this.position = position;
@@ -21,65 +22,13 @@ public abstract class Piece {
 
     }
 
-    // abstract method that checks the possible moves of a piece
-    public abstract void checkPossibilities(Board board, boolean legalCheck);
-
-    public int get_x() {
-        return this.position[1];
-    }
-    public int get_y() {
-        return this.position[0];
-    }
-
-    public int getBotValue(){return this.botValue;}
-
-
-    public void set_x(int x){
-        this.position[1] = x;
-    }
-    public void set_y(int y){
-        this.position[0] = y;
-    }
-
-    //allows you to retrieve the ID of a part
-    public String getFormattedName(){
-        String type = this.getClass().getSimpleName().substring(0, 2).toUpperCase();
-        String shortColor = this.color.substring(0, 1);
-        return shortColor + "_" + type;
-    }
-
-
-    /**
-     * method that checks whether the requested movement is permitted and then moves, this method simulates a movement
-     * @param board : array containing the chessboard and the pieces
-     * @param target : move requested by the player
-     */
-    public void move(Board board, int[] target) {
-        boolean movePossibilities = false;
-
-        for (int[] move : this.possibilities) {
-            if (Arrays.equals(move, target)) {
-                movePossibilities = true;
-                break;
-            }
-        }
-
-        if (movePossibilities) {
-            doneMove(board, this, target, true);
-        }
-
-        // check player check
-        Board.controlCheck(board);
-    }
-
-
-
     /**
      * This function performs the requested movement and updates the actual position on the turntable
-     * @param board : array containing the chessboard and the pieces
-     * @param piece : array containing the chessboard and the pieces
+     *
+     * @param board  : array containing the chessboard and the pieces
+     * @param piece  : array containing the chessboard and the pieces
      * @param target : target piece move
-     * @param save : This setting prevents infinite loops during motion simulations
+     * @param save   : This setting prevents infinite loops during motion simulations
      */
     protected static void doneMove(Board board, Piece piece, int[] target, Boolean save) {
         int[] copyPosition = new int[]{piece.position[0], piece.position[1]};
@@ -95,7 +44,7 @@ public abstract class Piece {
 
         // update king position
         if (piece.getClass().getSimpleName().equals("King")) {
-            if(piece.color.equalsIgnoreCase("white")){
+            if (piece.color.equalsIgnoreCase("white")) {
                 board.whiteKingPos[0] = target[0];
                 board.whiteKingPos[1] = target[1];
             } else {
@@ -104,7 +53,7 @@ public abstract class Piece {
             }
         }
 
-        if(save) {
+        if (save) {
             saveMove(board, piece, copyPosition, board.boardPiecesPositions[target[0]][target[1]], "", target);
         }
 
@@ -116,8 +65,9 @@ public abstract class Piece {
 
     /**
      * save the last move, This method then allows you to go back
-     * @param board : array containing the chessboard and the pieces
-     * @param piece : array containing the chessboard and the pieces
+     *
+     * @param board    : array containing the chessboard and the pieces
+     * @param piece    : array containing the chessboard and the pieces
      * @param startPos : save the initial position bevor the move
      * @param eatpiece : save if this move eat a piece
      * @param infoMove : save if it's a promot move or a castle move
@@ -131,22 +81,18 @@ public abstract class Piece {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 Piece pieceOriginale = board.boardPiecesPositions[i][j];
-                if (pieceOriginale != null) {
-                    copy[i][j] = pieceOriginale;
-                } else {
-                    copy[i][j] = null;
-                }
+                copy[i][j] = pieceOriginale;
             }
         }
         board.allPosition.add(copy);
     }
 
-
     /**
      * Check if the move puts the player's king in check,
+     *
      * @param possibilities : all possibilities for a move piece
-     * @param board : array containing the chessboard and the pieces
-     * @param piece : piece ( king, queen ..) who contains position, possibilities ...
+     * @param board         : array containing the chessboard and the pieces
+     * @param piece         : piece ( king, queen ..) who contains position, possibilities ...
      * @return : return a new list of the reel piece possibilities
      */
     public static ArrayList<int[]> legalMove(ArrayList<int[]> possibilities, Board board, Piece piece) {
@@ -167,7 +113,7 @@ public abstract class Piece {
             board.boardPiecesPositions[targetY][targetX] = piece;
             piece.position = new int[]{targetY, targetX};
 
-           if (isKing) {
+            if (isKing) {
                 kingPosToCheck = new int[]{targetY, targetX};
             } else {
                 kingPosToCheck = piece.color.equalsIgnoreCase("white") ? board.whiteKingPos : board.blackKingPos;
@@ -187,11 +133,11 @@ public abstract class Piece {
         return returnPossibilities;
     }
 
-
     /**
      * this method of checking whether the king is in check
-     * @param board : array containing the chessboard and the pieces
-     * @param color : king's check color
+     *
+     * @param board        : array containing the chessboard and the pieces
+     * @param color        : king's check color
      * @param kingPosition : We need to enter the king's position because this method is sometimes used to simulate a move
      * @return : return the pieces that threaten the king
      */
@@ -215,9 +161,59 @@ public abstract class Piece {
         return dangerousPiece;
     }
 
+    // abstract method that checks the possible moves of a piece
+    public abstract void checkPossibilities(Board board, boolean legalCheck);
 
+    public int get_x() {
+        return this.position[1];
+    }
 
+    public void set_x(int x) {
+        this.position[1] = x;
+    }
 
+    public int get_y() {
+        return this.position[0];
+    }
+
+    public void set_y(int y) {
+        this.position[0] = y;
+    }
+
+    public int getBotValue() {
+        return this.botValue;
+    }
+
+    //allows you to retrieve the ID of a part
+    public String getFormattedName() {
+        String type = this.getClass().getSimpleName().substring(0, 2).toUpperCase();
+        String shortColor = this.color.substring(0, 1);
+        return shortColor + "_" + type;
+    }
+
+    /**
+     * method that checks whether the requested movement is permitted and then moves, this method simulates a movement
+     *
+     * @param board  : array containing the chessboard and the pieces
+     * @param target : move requested by the player
+     */
+    public void move(Board board, int[] target) {
+        boolean movePossibilities = false;
+
+        for (int[] move : this.possibilities) {
+            if (Arrays.equals(move, target)) {
+                movePossibilities = true;
+                break;
+            }
+        }
+
+        if (movePossibilities) {
+            doneMove(board, this, target, true);
+        }
+
+        // check player check
+        Board.controlCheck(board);
+    }
 
     // debug methode
     public void getInfo() {

@@ -16,5 +16,5 @@ module main_page {
     exports game_2;
 
     opens user_management to javafx.fxml;
-    exports  user_management;
+    exports user_management;
 }

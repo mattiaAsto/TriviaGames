@@ -5,7 +5,7 @@ import object_classes.Piece;
 
 public class TEST {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Board board = new Board(true);
         printBoard(board.boardPiecesPositions);
@@ -27,13 +27,10 @@ public class TEST {
         // 2. Pion Noir e5
 
 
-
         board.undoMove();
 
 
         printBoard(board.boardPiecesPositions);
-
-
 
 
         //System.out.println("print king position: "+ board.whiteKingPos[0]+ board.whiteKingPos[1]);
@@ -65,7 +62,6 @@ public class TEST {
         //printBoard(board.boardPiecesPositions);
 
 
-
     }
 
     public static void playMove(Board board, int startY, int startX, int endY, int endX, String desc) {
@@ -82,7 +78,6 @@ public class TEST {
         piece.move(board, new int[]{endY, endX});
         printBoard(board.boardPiecesPositions);
     }
-
 
 
     public static void printBoard(Piece[][] board) {

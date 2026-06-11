@@ -14,14 +14,29 @@ public class Player {
     public int losses;
     public int ties;
 
-    public Player(String un){
+    public Player(String un) {
         username = un;
         wins = 0;
         losses = 0;
         ties = 0;
     }
 
-    public void addToDatabase(){
+    public static JSONArray getJsonDataArray(String fileName) {
+        JSONArray data = new JSONArray();
+        try {
+            String content = new String(
+                    Files.readAllBytes(
+                            Paths.get("src/main/databases/" + fileName + ".json")));
+            data = new JSONArray(content);
+
+        } catch (IOException e) {
+            e.getStackTrace();
+        }
+
+        return data;
+    }
+
+    public void addToDatabase() {
         JSONArray users = getJsonDataArray("stats");
 
         JSONObject user = new JSONObject();
@@ -34,25 +49,10 @@ public class Player {
 
         try {
             Files.write(Paths.get("src/main/databases/stats.json"), users.toString(4).getBytes());
-        }catch (IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
-    }
-
-    public static JSONArray getJsonDataArray(String fileName) {
-        JSONArray data = new JSONArray();
-        try {
-            String content = new String(
-                    Files.readAllBytes(
-                            Paths.get("src/main/databases/" + fileName + ".json")));
-            data = new JSONArray(content);
-
-        }catch (IOException e){
-            e.getStackTrace();
-        }
-
-        return data;
     }
 
 }

@@ -1,39 +1,39 @@
 package main_page;
 
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-
-import java.util.*;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import javafx.collections.FXCollections;
-
-import java.io.IOException;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 import user_management.UserManagementStatistics;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Random;
 
 public class MainPageController {
 
-    @FXML private Label welcomeText;
-    @FXML private Button addUserButton;
-    @FXML private Button game1Button;
-    @FXML private ComboBox player1ComboBox;
-    @FXML private ComboBox player2ComboBox;
-
-    private JSONObject jsonSettings = new JSONObject();
-
     private final Random random = new Random();
     @FXML
-    protected void initialize(){
+    private Label welcomeText;
+    @FXML
+    private Button addUserButton;
+    @FXML
+    private Button game1Button;
+    @FXML
+    private ComboBox player1ComboBox;
+    @FXML
+    private ComboBox player2ComboBox;
+    private JSONObject jsonSettings = new JSONObject();
+
+    @FXML
+    protected void initialize() {
 
         loadJson();
 
@@ -69,21 +69,21 @@ public class MainPageController {
         });
     }
 
-    protected void loadJson(){
+    protected void loadJson() {
         try {
             String content = new String(
                     Files.readAllBytes(
                             Paths.get("src/main/databases/settings.json")));
             jsonSettings = new JSONObject(content);
 
-        }catch (IOException e){
+        } catch (IOException e) {
             e.getStackTrace();
         }
     }
 
 
     @FXML
-    protected void handleAddUser(){
+    protected void handleAddUser() {
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/user_management/user-management-scene-1.fxml"));
         try {
 
@@ -98,14 +98,14 @@ public class MainPageController {
             stage.setMaximized(true);//change to false to have it small version
 
             stage.show();
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
 
     @FXML
-    protected void handleShowStats(){
+    protected void handleShowStats() {
 
         String playerSelected = player1ComboBox.getValue().toString();
 
@@ -128,14 +128,12 @@ public class MainPageController {
             stage.setMaximized(true);//change to false to have it small version
 
             stage.show();
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
 
     }
-
-
 
 
     @FXML
@@ -144,11 +142,11 @@ public class MainPageController {
         // Since the settings scene is just a popup, eventual changes to settings need to be reloaded
         loadJson();
 
-        if (player1ComboBox.getValue() == null || player2ComboBox.getValue() == null){
+        if (player1ComboBox.getValue() == null || player2ComboBox.getValue() == null) {
             //Play without selected players
             jsonSettings.put("player1", "No player selected");
             jsonSettings.put("player2", "No player selected");
-        }else{
+        } else {
             if (!jsonSettings.getBoolean("randomizeWhitePlayer")) {
 
                 jsonSettings.put("player1", player1ComboBox.getValue());
@@ -167,11 +165,9 @@ public class MainPageController {
         }
 
 
-
-
         try {
             Files.write(Paths.get("src/main/databases/settings.json"), jsonSettings.toString(4).getBytes());
-        }catch (IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
@@ -183,7 +179,7 @@ public class MainPageController {
             Stage stage = new Stage();
             Scene scene = new Scene(fxmlLoader.load());
 
-            if (!jsonSettings.getBoolean("tabletMode")){
+            if (!jsonSettings.getBoolean("tabletMode")) {
                 scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
             } else {
                 scene.getStylesheets().add(getClass().getResource("/game_1/styleTablet.css").toExternalForm());
@@ -195,7 +191,7 @@ public class MainPageController {
             stage.setMaximized(true);//change to false to have it small version
 
             stage.show();
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
@@ -217,7 +213,7 @@ public class MainPageController {
 
             // Apply the appropriate CSS based on tablet mode setting
             // Assuming we reuse the board styles from game 1, adjust paths if you made new ones for game 2
-            if (!jsonSettings.getBoolean("tabletMode")){
+            if (!jsonSettings.getBoolean("tabletMode")) {
                 scene.getStylesheets().add(getClass().getResource("/game_1/style1.css").toExternalForm());
             } else {
                 scene.getStylesheets().add(getClass().getResource("/game_1/styleTablet.css").toExternalForm());
@@ -235,7 +231,7 @@ public class MainPageController {
     }
 
     @FXML
-    protected void handleSettings(){
+    protected void handleSettings() {
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/user_management/settings-scene-1.fxml"));
         try {
 
@@ -250,7 +246,7 @@ public class MainPageController {
             stage.setMaximized(true);//change to false to have it small version
 
             stage.show();
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 

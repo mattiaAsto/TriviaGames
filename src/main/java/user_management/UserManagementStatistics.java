@@ -3,54 +3,60 @@ package user_management;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
-
-import javafx.scene.control.*;
 import object_classes.Player;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import org.json.JSONObject;
-
 public class UserManagementStatistics {
 
-    @FXML protected Button backButton;
-    @FXML protected Label playerNameLabel;
-    @FXML protected Label gamesPlayedValue;
-    @FXML protected Label winsValue;
-    @FXML protected Label lossesValue;
-    @FXML protected Label tiesValue;
-    @FXML protected Label winRateValue;
+    @FXML
+    protected Button backButton;
+    @FXML
+    protected Label playerNameLabel;
+    @FXML
+    protected Label gamesPlayedValue;
+    @FXML
+    protected Label winsValue;
+    @FXML
+    protected Label lossesValue;
+    @FXML
+    protected Label tiesValue;
+    @FXML
+    protected Label winRateValue;
 
 
     private String username;
     private JSONObject user = null;
 
     @FXML
-    protected void initialize(){
+    protected void initialize() {
     }
 
-    public void initializeUsernameAndStats(String username){
+    public void initializeUsernameAndStats(String username) {
         this.username = username;
         playerNameLabel.setText(username);
 
 
         JSONArray users = Player.getJsonDataArray("stats");
-        for (int i = 0; i < users.length(); i++){
+        for (int i = 0; i < users.length(); i++) {
             System.out.println(users.getJSONObject(i).getString("username"));
             System.out.println(username);
-            if (users.getJSONObject(i).getString("username").equals(username)){
+            if (users.getJSONObject(i).getString("username").equals(username)) {
                 user = users.getJSONObject(i);
                 break;
             }
         }
 
 
-        if (user != null){
+        if (user != null) {
             System.out.println("entered stats");
 
             int wins = user.getInt("wins");
@@ -66,17 +72,17 @@ public class UserManagementStatistics {
             gamesPlayedValue.setText(Integer.toString(total));
 
 
-            if (total != 0){
+            if (total != 0) {
 
                 // UGLY ASS DOUBLE CASTING cause I need an int for the display
-                int winRаte =(int) (((float) wins / total) * 100);
+                int winRаte = (int) (((float) wins / total) * 100);
                 // YESSSS  I know it approximates by defect, but I don't give a ...
                 // thinking about it, could have converted float to string and sliced it...
 
                 // guess I'll do it then...
                 float tempRate = (float) (wins * 100) / total;
 
-                String winRate = Float.toString(tempRate).substring(0,2);
+                String winRate = Float.toString(tempRate).substring(0, 2);
 
                 // WHELPPP I think Float.toString also approximates by defect :((((( I'm cooked
 
@@ -90,8 +96,7 @@ public class UserManagementStatistics {
                 winRateValue.setText(winRate + "%");
 
 
-
-            } else{
+            } else {
                 winRateValue.setText("Not enough data");
             }
 
@@ -101,7 +106,7 @@ public class UserManagementStatistics {
     }
 
     @FXML
-    protected void handleBack(){
+    protected void handleBack() {
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/main_page/main-page-scene-1.fxml"));
         try {
 
@@ -116,32 +121,31 @@ public class UserManagementStatistics {
             stage.setMaximized(true);//change to false to have it small version
 
             stage.show();
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     @FXML
-    protected void handleDelete(){
+    protected void handleDelete() {
 
         try {
             String content = new String(Files.readAllBytes(Paths.get("src/main/databases/stats.json")));
             JSONArray users = new JSONArray(content);
 
-            for (int i = 0; i < users.length(); i++){
+            for (int i = 0; i < users.length(); i++) {
                 String foundUsername = users.getJSONObject(i).getString("username");
                 System.out.println(foundUsername + " " + username);
-                if (foundUsername.equals(username)){
+                if (foundUsername.equals(username)) {
                     users.remove(i);
                 }
 
                 try {
                     Files.write(Paths.get("src/main/databases/stats.json"), users.toString(4).getBytes());
-                }catch (IOException e){
+                } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
-
 
 
         } catch (IOException e) {

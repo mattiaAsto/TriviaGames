@@ -9,11 +9,14 @@ public abstract class Piece {
     public String color;
     public int[] position = new int[2];
     public ArrayList<int[]> possibilities = new ArrayList<>();
+    public int botValue;
+
 
 // constructor
-    public Piece(Piece[][] board, String color, int[] position) {
+    public Piece(Piece[][] board, String color, int[] position, int botValue) {
         this.color = color;
         this.position = position;
+        this.botValue = botValue;
         board[position[0]][position[1]] = this;
 
     }
@@ -27,6 +30,8 @@ public abstract class Piece {
     public int get_y() {
         return this.position[0];
     }
+
+    public int getBotValue(){return this.botValue;}
 
 
     public void set_x(int x){
@@ -82,7 +87,7 @@ public abstract class Piece {
         // eat
         if (board.boardPiecesPositions[target[0]][target[1]] != null) {
             if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("white")) {
-                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]); // ✅ CORRIGÉ
+                board.whiteEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
             } else if (board.boardPiecesPositions[target[0]][target[1]].color.equalsIgnoreCase("black")) {
                 board.blackEatenPieces.add(board.boardPiecesPositions[target[0]][target[1]]);
             }

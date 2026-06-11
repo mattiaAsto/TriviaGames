@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Rook extends Piece{
 
     public Rook(Piece[][] board,String color, int[]position){
-        super(board,color,position);
+        super(board,color,position, 5);
     }
 
     /**

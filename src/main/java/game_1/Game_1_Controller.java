@@ -27,6 +27,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main_page.MainPageApplication;
 import object_classes.Board;
+import object_classes.ChessBot;
 import object_classes.Piece;
 import object_classes.pieces.Bishop;
 import object_classes.pieces.Knight;
@@ -83,6 +84,9 @@ public class Game_1_Controller {
 
     Board board = new Board(true);
 
+    ChessBot chessBot = new ChessBot("black", board);
+
+    boolean useBot = true;
 
     long[] lastUpdate = {0};
 
@@ -220,10 +224,12 @@ public class Game_1_Controller {
 
     @FXML
     protected void handleUndo(){
+        if (useBot) board.undoMove();
         lastPlayingColor = board.undoMove();
         resetBoardStyle();
         renderBoard(board.boardPiecesPositions);
         populateGraveyard();
+
     }
 
     @FXML
@@ -661,7 +667,12 @@ public class Game_1_Controller {
                 if (targetIsAcceptable) {
                     selectedPiece.move(board, target);
 
-                    lastPlayingColor = selectedPiece.color;
+                    lastPlayingColor = (chessBot.botColor.equals("white")) ? "black" : "white";
+
+                    if (!useBot) {
+                        lastPlayingColor = selectedPiece.color;
+                    }
+                    selectedPiece.getInfo();
 
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
@@ -672,6 +683,27 @@ public class Game_1_Controller {
 
                     lastUpdate[0] = 1_000_000_000L;
 
+                    if (useBot) {
+
+                        //lastPlayingColor = chessBot.runNextMove(board);
+                        //resetBoardStyle();
+                        //renderBoard(board.boardPiecesPositions);
+                        //selectedSquare = null;
+
+
+                        new Thread(() -> {
+                            lastPlayingColor = chessBot.runNextMove(board);
+
+                            Platform.runLater(() -> {
+                                resetBoardStyle();
+                                renderBoard(board.boardPiecesPositions);
+                                selectedSquare = null;
+                            });
+                        }).start();
+
+
+
+                    }
                 } else if (board.getPceFromPosition(y_target, x_target) != null && !board.getPceFromPosition(y_target, x_target).color.equals(lastPlayingColor)){
                     // click on same color but different piece
                     selectedSquare = clickedSquare;

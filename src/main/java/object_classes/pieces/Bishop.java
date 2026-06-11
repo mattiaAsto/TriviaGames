@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class Bishop extends Piece {
 
     public Bishop(Piece[][] board,String color, int[] position){
-        super(board,color, position);
+        super(board ,color, position, 3);
     }
 
 

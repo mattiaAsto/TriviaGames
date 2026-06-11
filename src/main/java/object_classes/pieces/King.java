@@ -11,7 +11,8 @@ public class King extends Piece {
     ArrayList<int[]> castlePossibilities = new ArrayList<>();
 
     public King(Piece[][] board,String color, int[] position){
-        super(board,color, position);
+
+        super(board,color, position, 1000);
 
     }
 

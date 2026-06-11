@@ -8,7 +8,7 @@ import object_classes.Piece;
 public class Queen extends Piece {
 
     public Queen(Piece[][] board,String color, int[]position){
-        super(board,color,position);
+        super(board,color,position, 9);
     }
 
     /**

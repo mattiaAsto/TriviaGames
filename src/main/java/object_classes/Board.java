@@ -41,8 +41,58 @@ public class Board {
         if (default_){
             initializeBoard();
         }else{
-            initializeBoardSpecialCase();
+            initializeEmptyBoard();
         }
+    }
+
+    public void printBoard(){
+        for (int i = 0; i < 8; i++){
+            for (int j = 0; j < 8; j++){
+                if (getPceFromPosition(i, j) == null){
+                    System.out.print("[----]");
+                }else {
+                    System.out.print("[" + getPceFromPosition(i, j).getFormattedName() + "]");
+                }
+                    if (j == 7){
+                    System.out.print("\n");
+                }
+            }
+        }
+    }
+
+    public Board copyOfBoard() {
+        Board copiedBoard = new Board(false);
+
+
+        copiedBoard.whiteCheck = this.whiteCheck;
+        copiedBoard.blackCheck = this.blackCheck;
+        copiedBoard.whiteKingPos = this.whiteKingPos.clone();
+        copiedBoard.blackKingPos = this.blackKingPos.clone();
+        copiedBoard.whiteCastle = this.whiteCastle;
+        copiedBoard.blackCastle = this.blackCastle;
+
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                Piece toCopy = this.getPceFromPosition(i, j);
+                if (toCopy == null) continue;
+
+                int[] pos = toCopy.position.clone();
+                String color = toCopy.color;
+                Piece[][] b = copiedBoard.boardPiecesPositions;
+
+                copiedBoard.boardPiecesPositions[i][j] = switch (toCopy.getClass().getSimpleName()) {
+                    case "Pawn"   -> new Pawn(b, color, pos);
+                    case "Queen"  -> new Queen(b, color, pos);
+                    case "Bishop" -> new Bishop(b, color, pos);
+                    case "Knight" -> new Knight(b, color, pos);
+                    case "King"   -> new King(b, color, pos);
+                    case "Rook"   -> new Rook(b, color, pos);
+                    default -> null;
+                };
+            }
+        }
+
+        return copiedBoard;
     }
 
     /**
@@ -85,10 +135,8 @@ public class Board {
     /**
      * Initializhe a specific board for testing mode
      */
-    public void initializeBoardSpecialCase(){
-        // initialized for promotion testing
-        Pawn pawn = new Pawn(boardPiecesPositions, "white", new int[]{1,0});
-    }
+    public void initializeEmptyBoard(){}
+
 
 
     /**
@@ -275,7 +323,7 @@ public class Board {
      *
      */
     public Piece getPceFromPosition(int y, int x){
-        return boardPiecesPositions[y][x];
+        return this.boardPiecesPositions[y][x];
     }
 
 

@@ -86,7 +86,7 @@ public class Game_1_Controller {
 
     ChessBot chessBot = new ChessBot("black", board);
 
-    boolean useBot = true;
+    boolean useBot = false;
 
     long[] lastUpdate = {0};
 
@@ -138,6 +138,8 @@ public class Game_1_Controller {
         player2Label.setText(player2Username);
 
         resetBoardStyle();
+
+        useBot = jsonSettings.getBoolean("funnyMode");
 
         // compute tileSize based on available container height and render afterwards
         Platform.runLater(() -> {

@@ -1,8 +1,10 @@
 package object_classes;
 
+//Import json
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+//Import errors
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -19,11 +21,9 @@ public class Level {
     public String instruction;
 
     // Stores the initial pieces for the board.
-    // Format: {String type, String color, int[] position}
     public ArrayList<Object[]> initialPieces = new ArrayList<>();
 
     // Stores the sequence of valid moves to complete the puzzle.
-    // Format: { {startY, startX}, {targetY, targetX} }
     public ArrayList<int[][]> expectedMoves = new ArrayList<>();
 
     /**
@@ -42,9 +42,9 @@ public class Level {
     /**
      * Adds a piece to the initial layout of the board.
      *
-     * @param type The type of the piece (e.g., "King", "Queen").
-     * @param color The color of the piece ("white" or "black").
-     * @param position The position array [y, x].
+     * @param type The type of the piece
+     * @param color The color of the piece
+     * @param position The position array
      */
     public void addInitialPiece(String type, String color, int[] position) {
         this.initialPieces.add(new Object[]{type, color, position});
@@ -120,3 +120,50 @@ public class Level {
         return levels;
     }
 }
+/*
+                                @@@@@
+                                @@@@@@   @@@@@
+                          @@@@  @@@@@@  @@@@@@
+                         @@@@@@ @@@@@@@@@@@@@@
+                          @@@@@@ @@@@@@@@@@@@
+          @@@             @@@@@@@@@@@@@@@@@@@
+          @@@@@            @@@@@@@@@@@@@@@@@@
+          @@@@@@@           @@@@@@@@@@@@@@@@@
+          @@@@@@@@@          @@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@        @@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@@@   @@@@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@@@@  @@@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@@@@@@ @@@@ @@@@@@@@@@
+          @@@@@@@@@@@@@@@@@          @@@@
+          @@@@@@@@@@@@@@@@@@@         @@@
+          @@@@@@@@@@@@@@@@@@@@        @@@
+          @@@@@@@@@@%###%@@@@@@        @@
+          @@@@@@@=-==++****@@@@@       @@
+          @@@@@=:.:-==+****#@@-@@@    @@@
+          @@@@*=---==++*****@@.:@@@@@@@@
+          @@@@*++=++++*****#@#  .@@@@@@
+         @@@@@@**++*******#@@.   :@@@@@
+         @@@- @@%********@@*      -@@@@
+        @@@+   :%@@@@@@@%-         -@@@
+       @@@@:                       .*@@
+      @@@@#                          %@@
+     @@@@@-                          .@@@
+   @@@@@@@.                           =@@@
+   @@@ @@#                            .@@@
+  @@@ @@@.                             :@@@
+   @@ @@%                              .%@@
+   @@@@@*                               :@@
+   @@@@@:                                %@@
+    @@@%                                 +@@
+   @@@@*                                 -@@
+   @@@@-                                 .@@@
+ @@@@@@.                                  @@@
+@@@@@@#              .::-:.               @@@
+@@@@@@+           =%@@@@@@@@@*.           @@@
+ @@@@@-        -%@@@@@     @@@@%.        .@@@
+    @@:      -@@@@            @@@+       :@@@
+    @@:   .=@@@@                @@%.     =@@@
+    @@*.:*@@@                    @@@:    #@@
+    @@@@@@@                       @@@*.:*@@
+                                    @@@@@@
+ */

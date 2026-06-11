@@ -1,5 +1,6 @@
 package game_2;
 
+//Import all the javafx we need
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -12,16 +13,21 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
+//Import Errors
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 
+//Import our classes
 import main_page.MainPageApplication;
 import object_classes.Board;
 import object_classes.Level;
 import object_classes.Piece;
 import object_classes.pieces.*;
+
 
 /**
  * Controller for Game 2 (Training / Puzzle Mode).
@@ -29,6 +35,7 @@ import object_classes.pieces.*;
  */
 public class Game_2_Controller {
 
+    // Initialising FXML
     @FXML private GridPane chessBoard;
     @FXML private ComboBox<String> levelComboBox;
     @FXML private Label instructionLabel;
@@ -38,12 +45,15 @@ public class Game_2_Controller {
     @FXML private Button hintButton;
     @FXML private Button toggleSoundButton;
 
+    // Creating the chess board
     private static final int BOARD_SIZE = 8;
     private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
 
     private Board board;
     private ArrayList<Level> allLevels;
+
+    //Choosing the lvl
     private Level currentLevel;
 
     // Tracks the progression inside the expected moves array
@@ -59,7 +69,7 @@ public class Game_2_Controller {
 
     @FXML
     public void initialize() {
-        // Load sound files (Ensure /sounds/ folder exists in resources)
+        // Load sound files
         try {
             wrongSound = new AudioClip(getClass().getResource("/sounds/wrong.mp3").toExternalForm());
             successSound = new AudioClip(getClass().getResource("/sounds/success.mp3").toExternalForm());
@@ -69,7 +79,7 @@ public class Game_2_Controller {
 
         resetBoardStyle();
 
-        // Load the levels dynamically from the JSON file
+        // Load the levels from the JSON file
         allLevels = Level.generateLevels();
 
         // Populate the drop-down menu
@@ -77,7 +87,7 @@ public class Game_2_Controller {
             levelComboBox.getItems().add(lvl.levelName);
         }
 
-        // Listen for user selection in the ComboBox
+        // Use for user selection in the ComboBox
         levelComboBox.setOnAction(event -> {
             int selectedIndex = levelComboBox.getSelectionModel().getSelectedIndex();
             if (selectedIndex >= 0) {
@@ -144,13 +154,13 @@ public class Game_2_Controller {
             int[] originalPos = (int[]) pieceData[2];
 
             // Create a strict copy of the array so moving the piece
-            // doesn't overwrite the Level's initial database memory (Fixes Reset Bug)
+            // doesn't overwrite the Level's initial database memory
             int[] pos = new int[]{originalPos[0], originalPos[1]};
 
             switch (type) {
                 case "King":
                     new King(board.boardPiecesPositions, color, pos);
-                    // Important: Update the engine's memory of the King's position
+                    // Used to bypass the orignial pos in the King class
                     if (color.equals("white")) {
                         board.whiteKingPos = pos;
                     } else {
@@ -168,6 +178,9 @@ public class Game_2_Controller {
         renderBoard();
     }
 
+    /**
+     * Reset the level to the beginning when the reset button is clicked
+     */
     @FXML
     protected void handleRestartLevel() {
         if (currentLevel != null) {
@@ -250,7 +263,7 @@ public class Game_2_Controller {
             int startY = GridPane.getRowIndex(selectedSquare);
             int startX = GridPane.getColumnIndex(selectedSquare);
 
-            // DESELECTION LOGIC: If the user clicks the exact same square, cancel move.
+            //If the user clicks the exact same square, cancel move, so with that there's no error when deselectionning the piece
             if (startY == targetY && startX == targetX) {
                 selectedSquare = null;
                 resetBoardStyle();
@@ -271,7 +284,7 @@ public class Game_2_Controller {
             if (startY == expectedMove[0][0] && startX == expectedMove[0][1] &&
                     targetY == expectedMove[1][0] && targetX == expectedMove[1][1]) {
 
-                // === CORRECT MOVE ===
+                //Correct move
                 Piece pieceToMove = board.getPceFromPosition(startY, startX);
                 pieceToMove.checkPossibilities(board, true); // Update possibilities before moving
                 pieceToMove.move(board, new int[]{targetY, targetX});
@@ -285,25 +298,30 @@ public class Game_2_Controller {
                     return;
                 }
 
-                // === INSTANT BOT RESPONSE (No delay) ===
+                // Delayed bot response
                 int[][] botMove = currentLevel.expectedMoves.get(currentMoveIndex);
                 Piece botPiece = board.getPceFromPosition(botMove[0][0], botMove[0][1]);
+                PauseTransition pause = new PauseTransition(Duration.seconds(0.5));
 
-                if (botPiece != null) {
-                    botPiece.checkPossibilities(board, true);
-                    botPiece.move(board, new int[]{botMove[1][0], botMove[1][1]});
+                pause.setOnFinished(event -> {
+                    if (botPiece != null) {
+                        botPiece.checkPossibilities(board, true);
 
-                    currentMoveIndex++;
-                    renderBoard();
-                }
+                        botPiece.move(board, new int[]{botMove[1][0], botMove[1][1]});
 
+                        currentMoveIndex++;
+                        renderBoard();
+                    }
+                });
+
+                pause.play();
                 // Check if bot's move finished the puzzle
                 if (currentMoveIndex >= currentLevel.expectedMoves.size()) {
                     displayVictory();
                 }
 
             } else {
-                // === WRONG MOVE ===
+                //Wrong move
                 errorLabel.setStyle("-fx-text-fill: #FF5555;");
                 errorLabel.setText("Wrong move! Try again.");
 
@@ -401,3 +419,50 @@ public class Game_2_Controller {
 
     }
 }
+/*
+                                @@@@@
+                                @@@@@@   @@@@@
+                          @@@@  @@@@@@  @@@@@@
+                         @@@@@@ @@@@@@@@@@@@@@
+                          @@@@@@ @@@@@@@@@@@@
+          @@@             @@@@@@@@@@@@@@@@@@@
+          @@@@@            @@@@@@@@@@@@@@@@@@
+          @@@@@@@           @@@@@@@@@@@@@@@@@
+          @@@@@@@@@          @@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@        @@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@@@   @@@@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@@@@  @@@@@@@@@@@@@@@@@@
+          @@@@@@@@@@@@@@@@ @@@@ @@@@@@@@@@
+          @@@@@@@@@@@@@@@@@          @@@@
+          @@@@@@@@@@@@@@@@@@@         @@@
+          @@@@@@@@@@@@@@@@@@@@        @@@
+          @@@@@@@@@@%###%@@@@@@        @@
+          @@@@@@@=-==++****@@@@@       @@
+          @@@@@=:.:-==+****#@@-@@@    @@@
+          @@@@*=---==++*****@@.:@@@@@@@@
+          @@@@*++=++++*****#@#  .@@@@@@
+         @@@@@@**++*******#@@.   :@@@@@
+         @@@- @@%********@@*      -@@@@
+        @@@+   :%@@@@@@@%-         -@@@
+       @@@@:                       .*@@
+      @@@@#                          %@@
+     @@@@@-                          .@@@
+   @@@@@@@.                           =@@@
+   @@@ @@#                            .@@@
+  @@@ @@@.                             :@@@
+   @@ @@%                              .%@@
+   @@@@@*                               :@@
+   @@@@@:                                %@@
+    @@@%                                 +@@
+   @@@@*                                 -@@
+   @@@@-                                 .@@@
+ @@@@@@.                                  @@@
+@@@@@@#              .::-:.               @@@
+@@@@@@+           =%@@@@@@@@@*.           @@@
+ @@@@@-        -%@@@@@     @@@@%.        .@@@
+    @@:      -@@@@            @@@+       :@@@
+    @@:   .=@@@@                @@%.     =@@@
+    @@*.:*@@@                    @@@:    #@@
+    @@@@@@@                       @@@*.:*@@
+                                    @@@@@@
+ */

@@ -11,7 +11,7 @@ public class Pawn extends Piece {
     ArrayList<int[]> enPasssantPossibilities = new ArrayList<>();
 
     public Pawn(Piece[][] board,String color, int[]position){
-        super(board,color,position, 1);
+        super(board,color,position, 100);
     }
 
 

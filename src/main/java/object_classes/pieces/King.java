@@ -12,7 +12,7 @@ public class King extends Piece {
 
     public King(Piece[][] board,String color, int[] position){
 
-        super(board,color, position, 1000);
+        super(board,color, position, 100000);
 
     }
 

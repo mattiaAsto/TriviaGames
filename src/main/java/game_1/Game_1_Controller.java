@@ -554,7 +554,6 @@ public class Game_1_Controller {
 
         Piece selectedPiece = board.getPceFromPosition(y, x);
 
-        // ✅ Vérifier que la pièce existe avant de calculer les possibilités
         if (selectedPiece == null) {
             selectedSquare = null;
             return;
@@ -676,16 +675,11 @@ public class Game_1_Controller {
 
                     if (useBot) {
 
-                        //lastPlayingColor = chessBot.runNextMove(board);
-                        //resetBoardStyle();
-                        //renderBoard(board.boardPiecesPositions);
-                        //selectedSquare = null;
-
-
                         new Thread(() -> {
                             lastPlayingColor = chessBot.runNextMove(board);
 
                             Platform.runLater(() -> {
+                                autoPromoteBotPawns();
                                 resetBoardStyle();
                                 renderBoard(board.boardPiecesPositions);
                                 selectedSquare = null;
@@ -867,7 +861,6 @@ public class Game_1_Controller {
         int[] position = new int[]{y, x};
         Piece oldPiece = board.boardPiecesPositions[y][x];
 
-        // Nettoyer la position AVANT de créer la nouvelle pièce
         board.boardPiecesPositions[y][x] = null;
 
         Piece newPiece = null;
@@ -899,4 +892,18 @@ public class Game_1_Controller {
         }
     }
 
+    /**
+     * Scans the bot's promotion row and automatically promotes its pieces to queens     *
+     */
+    private void autoPromoteBotPawns() {
+        int botPromotionRow = chessBot.botColor.equals("white") ? 0 : 7;
+
+        for (int col = 0; col < BOARD_SIZE; col++) {
+            Piece piece = board.getPceFromPosition(botPromotionRow, col);
+
+            if (piece != null && piece.color.equals(chessBot.botColor) && piece.getFormattedName().contains("PA")) {
+                promoteOnTheBoard("QU", chessBot.botColor, botPromotionRow, col);
+            }
+        }
+    }
 }

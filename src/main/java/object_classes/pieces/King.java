@@ -91,7 +91,7 @@ public class King extends Piece {
 
         if (legalCheck) {
             this.possibilities = legalMove(this.possibilities, board, this);
-            castleCheck(board );
+            castleCheck(board, this.color);
             this.possibilities.addAll(this.castlePossibilities); // ✅ après legalMove seulement
         }
 
@@ -105,42 +105,44 @@ public class King extends Piece {
      * This method handles the king's rook
      * @param board : 8×8 array containing all the pieces on the chessboard;
      */
-    private void castleCheck(Board board){
-        this.castlePossibilities.clear();
+    private void castleCheck(Board board, String color) {
 
-        boolean castleTrue= false;
-        if(this.color.equalsIgnoreCase("white") && board.whiteCastle) {
-            castleTrue = true;
-        } else if (this.color.equalsIgnoreCase("black") && board.blackCastle){
-            castleTrue = true;
-        }
-
-        if (castleTrue){
-
-            ArrayList<int[]> rightPossibilities = new ArrayList<>();
-            rightPossibilities.add(new int[]{this.position[0],5});
-            rightPossibilities.add(new int[]{this.position[0],6});
-
-            ArrayList<int[]> leftPossibilities = new ArrayList<>();
-            leftPossibilities.add(new int[]{this.position[0],3});
-            leftPossibilities.add(new int[]{this.position[0],2});
-
-            // right castle
-            if(legalMove(rightPossibilities,board,this).size() == 2){
-                if(board.boardPiecesPositions[this.position[0]][5] == null && board.boardPiecesPositions[this.position[0]][6] == null  && board.boardPiecesPositions[this.position[0]][7]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][7].color.equalsIgnoreCase(this.color)){
-                    this.castlePossibilities.add(new int[]{this.position[0],6});
-                }
+        if ((color.equalsIgnoreCase("white") && !board.whiteCheck) || (color.equalsIgnoreCase("black") && !board.blackCheck)) {
+            this.castlePossibilities.clear();
+            boolean castleTrue = false;
+            if (this.color.equalsIgnoreCase("white") && board.whiteCastle) {
+                castleTrue = true;
+            } else if (this.color.equalsIgnoreCase("black") && board.blackCastle) {
+                castleTrue = true;
             }
 
-            // left castle
-            if(legalMove(leftPossibilities,board,this).size() == 2){
-                if(board.boardPiecesPositions[this.position[0]][3] == null && board.boardPiecesPositions[this.position[0]][2] == null&& board.boardPiecesPositions[this.position[0]][1] == null  && board.boardPiecesPositions[this.position[0]][0]instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)){
-                    this.castlePossibilities.add(new int[]{this.position[0],2});
+            if (castleTrue) {
+
+                ArrayList<int[]> rightPossibilities = new ArrayList<>();
+                rightPossibilities.add(new int[]{this.position[0], 5});
+                rightPossibilities.add(new int[]{this.position[0], 6});
+
+                ArrayList<int[]> leftPossibilities = new ArrayList<>();
+                leftPossibilities.add(new int[]{this.position[0], 3});
+                leftPossibilities.add(new int[]{this.position[0], 2});
+
+                // right castle
+                if (legalMove(rightPossibilities, board, this).size() == 2) {
+                    if (board.boardPiecesPositions[this.position[0]][5] == null && board.boardPiecesPositions[this.position[0]][6] == null && board.boardPiecesPositions[this.position[0]][7] instanceof Rook rook && board.boardPiecesPositions[this.position[0]][7].color.equalsIgnoreCase(this.color)) {
+                        this.castlePossibilities.add(new int[]{this.position[0], 6});
+                    }
                 }
+
+                // left castle
+                if (legalMove(leftPossibilities, board, this).size() == 2) {
+                    if (board.boardPiecesPositions[this.position[0]][3] == null && board.boardPiecesPositions[this.position[0]][2] == null && board.boardPiecesPositions[this.position[0]][1] == null && board.boardPiecesPositions[this.position[0]][0] instanceof Rook rook && board.boardPiecesPositions[this.position[0]][0].color.equalsIgnoreCase(this.color)) {
+                        this.castlePossibilities.add(new int[]{this.position[0], 2});
+                    }
+                }
+
             }
 
         }
-
     }
 
 }

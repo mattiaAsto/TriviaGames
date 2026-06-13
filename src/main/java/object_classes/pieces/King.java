@@ -1,18 +1,20 @@
 package object_classes.pieces;
+
 import object_classes.Board;
 import object_classes.Piece;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- *  King: managing the king's possible moves
+ * King: managing the king's possible moves
  */
 public class King extends Piece {
     ArrayList<int[]> castlePossibilities = new ArrayList<>();
 
-    public King(Piece[][] board,String color, int[] position){
+    public King(Piece[][] board, String color, int[] position) {
 
-        super(board,color, position, 100000);
+        super(board, color, position, 100000);
 
     }
 
@@ -26,15 +28,15 @@ public class King extends Piece {
         for (int[] move : this.castlePossibilities) {
             if (Arrays.equals(move, target)) {
                 int KingRow = this.position[1];
-                doneMove(board,this, target,false);
+                doneMove(board, this, target, false);
 
-                if(target[1] == 6) {
+                if (target[1] == 6) {
 
-                    doneMove(board,board.boardPiecesPositions[target[0]][7], new int[]{this.position[0],5}, true);
+                    doneMove(board, board.boardPiecesPositions[target[0]][7], new int[]{this.position[0], 5}, true);
                 }
 
-                if(target[1] == 2) {
-                    doneMove(board,board.boardPiecesPositions[target[0]][0], new int[]{this.position[0],3},true);
+                if (target[1] == 2) {
+                    doneMove(board, board.boardPiecesPositions[target[0]][0], new int[]{this.position[0], 3}, true);
                 }
                 saveMove(board, this, new int[]{this.position[0], KingRow}, null, "castle", target);
                 classicMove = false;
@@ -42,11 +44,11 @@ public class King extends Piece {
             }
         }
 
-        if(classicMove) {
+        if (classicMove) {
             super.move(board, target);
         } else {
             // Update the king's position and call controlCheck
-            if(this.color.equalsIgnoreCase("white")){
+            if (this.color.equalsIgnoreCase("white")) {
                 board.whiteKingPos = this.position;
             } else {
                 board.blackKingPos = this.position;
@@ -54,7 +56,7 @@ public class King extends Piece {
             Board.controlCheck(board);
         }
 
-        if(this.color.equalsIgnoreCase("white")){
+        if (this.color.equalsIgnoreCase("white")) {
             board.whiteCastle = false;
         } else {
             board.blackCastle = false;
@@ -63,7 +65,8 @@ public class King extends Piece {
 
     /**
      * checkPossibilities function is used to find all possible moves for the pawn
-     * @param board : 8×8 array containing all the pieces on the chessboard;
+     *
+     * @param board       : 8×8 array containing all the pieces on the chessboard;
      * @param legalCheck: legalCheck allows you to test a chess move
      */
     @Override
@@ -96,13 +99,12 @@ public class King extends Piece {
         }
 
 
-
-
     }
 
 
     /**
      * This method handles the king's rook
+     *
      * @param board : 8×8 array containing all the pieces on the chessboard;
      */
     private void castleCheck(Board board, String color) {

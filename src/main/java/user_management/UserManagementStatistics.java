@@ -42,6 +42,7 @@ public class UserManagementStatistics {
 
     /**
      * Fill the UI statistics with the player info from JSON
+     *
      * @param username of the player to show
      */
     public void initializeUsernameAndStats(String username) {

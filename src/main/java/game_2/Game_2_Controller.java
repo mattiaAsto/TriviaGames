@@ -31,6 +31,7 @@ public class Game_2_Controller {
 
     // Creating the chess board
     private static final int BOARD_SIZE = 8;
+    private final StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     // Initialising FXML
     @FXML
     private GridPane chessBoard;
@@ -46,7 +47,6 @@ public class Game_2_Controller {
     private Button hintButton;
     @FXML
     private Button toggleSoundButton;
-    private final StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
     private StackPane selectedSquare = null;
 
     private Board board;

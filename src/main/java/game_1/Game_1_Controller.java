@@ -38,6 +38,7 @@ import java.util.Objects;
  */
 public class Game_1_Controller {
 
+    private final boolean boardFlipped = false;
     @FXML
     public Label player2Label;
     @FXML
@@ -66,7 +67,6 @@ public class Game_1_Controller {
     private StackPane[][] squares = new StackPane[8][8];
     private StackPane selectedSquare = null;
     private double tileSize = 80; // computed as boardContainer height / 8
-    private final boolean boardFlipped = false;
     private boolean useHelpPossibilities = true;
     private JSONObject jsonSettings = new JSONObject();
     private JSONArray jsonUsers = new JSONArray();

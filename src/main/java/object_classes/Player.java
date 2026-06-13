@@ -19,6 +19,7 @@ public class Player {
 
     /**
      * Initialize a new player (Constructor)
+     *
      * @param un short for username
      */
     public Player(String un) {
@@ -30,6 +31,7 @@ public class Player {
 
     /**
      * Method to retrieve players database
+     *
      * @param fileName name of database
      * @return JSONArray object with all players
      */

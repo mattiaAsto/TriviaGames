@@ -13,7 +13,14 @@ public abstract class Piece {
     public int botValue;
 
 
-    // constructor
+    /**
+     * COnstructor pf the piece
+     *
+     * @param board    Board needed to position the piece on the board
+     * @param color    color of the piece
+     * @param position bosition wanted for the piece
+     * @param botValue value used in bot simuoation of moves, especially for when pieces are eaten
+     */
     public Piece(Piece[][] board, String color, int[] position, int botValue) {
         this.color = color;
         this.position = position;
@@ -215,7 +222,9 @@ public abstract class Piece {
         Board.controlCheck(board);
     }
 
-    // debug methode
+    /**
+     * Debug method that prints info about a piece and its possibilities
+     */
     public void getInfo() {
         System.out.println("Color: " + this.color + "\n position: " + java.util.Arrays.toString(this.position) + "\n Possibilité:");
         for (int i = 0; i < possibilities.size(); i++) {

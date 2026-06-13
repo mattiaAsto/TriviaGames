@@ -38,7 +38,6 @@ import java.util.Objects;
  */
 public class Game_1_Controller {
 
-    private static final int BOARD_SIZE = 8;
     @FXML
     public Label player2Label;
     @FXML
@@ -64,7 +63,7 @@ public class Game_1_Controller {
     private Label player1Label;
     @FXML
     private Label clockLabel;
-    private StackPane[][] squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
+    private StackPane[][] squares = new StackPane[8][8];
     private StackPane selectedSquare = null;
     private double tileSize = 80; // computed as boardContainer height / 8
     private final boolean boardFlipped = false;
@@ -341,10 +340,10 @@ public class Game_1_Controller {
      */
     private void resetBoardStyle() {
         chessBoard.getChildren().clear();
-        squares = new StackPane[BOARD_SIZE][BOARD_SIZE];
+        squares = new StackPane[8][8];
 
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
                 StackPane square = new StackPane();
                 square.setPrefSize(80, 80); // initial pref; will be overridden by computed tileSize
 
@@ -378,12 +377,12 @@ public class Game_1_Controller {
             availableHeight = chessBoard.getPrefHeight() > 0 ? chessBoard.getPrefHeight() : 640;
         }
 
-        double computed = Math.floor(availableHeight / BOARD_SIZE);
+        double computed = Math.floor(availableHeight / 8);
         if (computed <= 0) computed = 80;
         tileSize = computed;
 
         // make chessBoard square by setting its pref size
-        double boardSize = tileSize * BOARD_SIZE;
+        double boardSize = tileSize * 8;
         chessBoard.setPrefWidth(boardSize);
         chessBoard.setPrefHeight(boardSize);
     }
@@ -392,8 +391,8 @@ public class Game_1_Controller {
      * Apply the computed `tileSize` to each square's pref/min/max sizes.
      */
     private void applyTileSizeToSquares() {
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
                 StackPane square = squares[row][col];
                 if (square != null) {
                     square.setPrefSize(tileSize, tileSize);
@@ -505,8 +504,8 @@ public class Game_1_Controller {
 
         checkEndOfGame();
 
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            for (int j = 0; j < BOARD_SIZE; j++) {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
                 if (squares[i][j] != null) {
                     squares[i][j].getChildren().clear();
                 }
@@ -662,7 +661,7 @@ public class Game_1_Controller {
                     if (!useBot) {
                         lastPlayingColor = selectedPiece.color;
                     }
-                    selectedPiece.getInfo();
+                    //selectedPiece.getInfo();
 
                     resetBoardStyle();
                     renderBoard(board.boardPiecesPositions);
@@ -898,7 +897,7 @@ public class Game_1_Controller {
     private void autoPromoteBotPawns() {
         int botPromotionRow = chessBot.botColor.equals("white") ? 0 : 7;
 
-        for (int col = 0; col < BOARD_SIZE; col++) {
+        for (int col = 0; col < 8; col++) {
             Piece piece = board.getPceFromPosition(botPromotionRow, col);
 
             if (piece != null && piece.color.equals(chessBot.botColor) && piece.getFormattedName().contains("PA")) {

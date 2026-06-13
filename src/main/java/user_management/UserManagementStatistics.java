@@ -40,6 +40,10 @@ public class UserManagementStatistics {
     protected void initialize() {
     }
 
+    /**
+     * Fill the UI statistics with the player info from JSON
+     * @param username of the player to show
+     */
     public void initializeUsernameAndStats(String username) {
         this.username = username;
         playerNameLabel.setText(username);
@@ -47,8 +51,6 @@ public class UserManagementStatistics {
 
         JSONArray users = Player.getJsonDataArray("stats");
         for (int i = 0; i < users.length(); i++) {
-            System.out.println(users.getJSONObject(i).getString("username"));
-            System.out.println(username);
             if (users.getJSONObject(i).getString("username").equals(username)) {
                 user = users.getJSONObject(i);
                 break;
@@ -57,7 +59,6 @@ public class UserManagementStatistics {
 
 
         if (user != null) {
-            System.out.println("entered stats");
 
             int wins = user.getInt("wins");
             int losses = user.getInt("losses");
@@ -105,6 +106,10 @@ public class UserManagementStatistics {
 
     }
 
+
+    /**
+     * Handle go back to home
+     */
     @FXML
     protected void handleBack() {
         FXMLLoader fxmlLoader = new FXMLLoader(MainPageApplication.class.getResource("/main_page/main-page-scene-1.fxml"));
@@ -126,6 +131,9 @@ public class UserManagementStatistics {
         }
     }
 
+    /**
+     * Delete user from json database
+     */
     @FXML
     protected void handleDelete() {
 
@@ -135,7 +143,6 @@ public class UserManagementStatistics {
 
             for (int i = 0; i < users.length(); i++) {
                 String foundUsername = users.getJSONObject(i).getString("username");
-                System.out.println(foundUsername + " " + username);
                 if (foundUsername.equals(username)) {
                     users.remove(i);
                 }
